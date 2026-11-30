@@ -37,14 +37,25 @@ describe("homepage borrower medians and range bars", () => {
           product.rateType === card.rateType &&
           product.insured === card.mortgageType,
       );
-      assert.ok(cell, card.key);
-      assert.ok(cell.n >= PUBLIC_MIN_N, card.key);
-      assert.equal(card.reported?.sample, "exact");
-      assert.equal(card.reported?.n, cell.n);
-      assert.equal(card.reported?.rate, roundToNickel(cell.median));
-      assert.equal(card.reported?.label, formatRate(cell.median));
-      assert.equal(card.rows[0].rate <= card.rows[card.rows.length - 1].rate, true);
-      assert.ok(card.rows.length > 0);
+    assert.ok(cell, card.key);
+    assert.equal(card.rows[0].rate <= card.rows[card.rows.length - 1].rate, true, card.key);
+    assert.ok(card.rows.length > 0, card.key);
+    if (cell.n >= PUBLIC_MIN_N) {
+      assert.equal(card.reported?.sample, "exact", card.key);
+      assert.equal(card.reported?.n, cell.n, card.key);
+      assert.equal(card.reported?.rate, roundToNickel(cell.median), card.key);
+      assert.equal(card.reported?.label, formatRate(cell.median), card.key);
+      continue;
+    }
+    const all = communityRates.distributions.find(
+      (product) =>
+        product.termMonths === 60 && product.rateType === card.rateType && product.insured === "all",
+    );
+    assert.ok(all && all.n >= PUBLIC_MIN_N, card.key);
+    assert.equal(card.reported?.sample, "all-statuses", card.key);
+    assert.equal(card.reported?.n, all.n, card.key);
+    assert.equal(card.reported?.rate, roundToNickel(all.median), card.key);
+    assert.equal(card.reported?.label, formatRate(all.median), card.key);
     }
   });
 
