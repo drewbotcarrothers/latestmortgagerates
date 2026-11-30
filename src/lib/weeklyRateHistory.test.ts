@@ -190,14 +190,15 @@ describe("weekly rate history", () => {
     }
     assert.equal(current.big_bank_prime, latestDaily.prime_rate);
 
-    const augustFile = store.weeks.find((week) => week.week_start === "2026-08-24");
-    const august = history.rows.find((row) => row.week_start === "2026-08-24");
-    const augustDaily = [...historical.data].reverse().find((row) => weekStart(row.date) === "2026-08-24");
-    assert.ok(augustFile && august && augustDaily);
-    assert.equal(augustFile.big_five_median_5y_fixed_posted, null);
-    assert.equal(august.big_five_median_5y_fixed_posted, null);
-    assert.equal(august.big_bank_prime, augustDaily.prime_rate);
-    assert.ok(august.lowest_5y_fixed_insured != null);
+    const gapWeek = "2026-09-07";
+    const gapFile = store.weeks.find((week) => week.week_start === gapWeek);
+    const gap = history.rows.find((row) => row.week_start === gapWeek);
+    const gapDaily = [...historical.data].reverse().find((row) => weekStart(row.date) === gapWeek);
+    assert.ok(gapFile && gap && gapDaily);
+    assert.equal(gapFile.big_five_median_5y_fixed_posted, null);
+    assert.equal(gap.big_five_median_5y_fixed_posted, null);
+    assert.equal(gap.big_bank_prime, gapDaily.prime_rate);
+    assert.ok(gap.lowest_5y_fixed_insured != null);
 
     const early = history.rows.find((row) => row.big_bank_prime == null && row.lowest_5y_fixed_insured != null);
     assert.ok(early);
