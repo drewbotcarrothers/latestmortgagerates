@@ -1,0 +1,28 @@
+---
+/**
+ * Lazy "click to load" YouTube player for a page, from src/content/pageVideos.ts.
+ * Wraps YouTubeEmbed, which renders VideoObject JSON-LD and keeps the
+ * youtube-nocookie iframe out of the page until the visitor presses play.
+ */
+import YouTubeEmbed from "./YouTubeEmbed.astro";
+import type { PageVideoEntry } from "../content/pageVideos";
+
+interface Props {
+  video: PageVideoEntry;
+}
+
+const { video } = Astro.props;
+---
+
+<YouTubeEmbed
+  videoId={video.videoId}
+  heading={video.heading}
+  caption={video.caption}
+  title={video.name}
+  name={video.name}
+  description={video.description}
+  uploadDate={video.uploadDate}
+  thumbnailUrl={`https://i.ytimg.com/vi/${video.videoId}/maxresdefault.jpg`}
+  embedUrl={`https://www.youtube-nocookie.com/embed/${video.videoId}`}
+  contentUrl={`https://www.youtube.com/watch?v=${video.videoId}`}
+/>

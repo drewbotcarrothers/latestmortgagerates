@@ -10,7 +10,7 @@ import FAQSection from "@/components/FAQSection";
 import { renewalOfferFaqs, renewalOfferGuide } from "@/content/calculatorGuides";
 import { communityRates, formatAsOf } from "@/lib/communityRates";
 
-export default function RenewalOfferCheckerPage() {
+export default function RenewalOfferCheckerPage({ children }: { children?: React.ReactNode }) {
   return (
     <>
       <BreadcrumbSchema
@@ -40,6 +40,7 @@ export default function RenewalOfferCheckerPage() {
         <div className="mx-auto max-w-7xl space-y-8 px-4 py-8">
           <CommunityDisclaimer />
           <RenewalOfferChecker />
+          {children != null ? <div data-page-video>{children}</div> : null}
           <CalculatorGuide sections={renewalOfferGuide()} />
           <FAQSection faqs={renewalOfferFaqs()} title="Renewal offer questions" />
           <AdUnit format="display" />

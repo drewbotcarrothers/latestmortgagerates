@@ -47,7 +47,7 @@ const STEPS = [
   },
 ];
 
-export default function NegotiateGuidePage() {
+export default function NegotiateGuidePage({ children }: { children?: React.ReactNode }) {
   const rows = bankGapRows();
   const widest = rows
     .filter((row) => row.product.n >= communityRates.thresholds.publicMinN && row.product.spreadVsPosted != null && row.product.postedRate != null)
@@ -231,6 +231,8 @@ export default function NegotiateGuidePage() {
                 <a href="/" className="font-medium text-teal-700 hover:underline">rate comparison</a>.
               </p>
             </section>
+
+            {children != null ? <div data-page-video>{children}</div> : null}
 
             <AdUnit format="display" />
 

@@ -25,7 +25,7 @@ import { realRatesDatasetJsonLd } from "@/lib/datasetSchema";
 import JsonLd from "@/components/JsonLd";
 import InsuranceStatusNote from "@/components/InsuranceStatusNote";
 
-export default function RealRatesPage() {
+export default function RealRatesPage({ children }: { children?: React.ReactNode }) {
   const takeaways = buildTakeaways();
   const faqs = buildFaqs();
   const published = publicProducts("30d");
@@ -182,6 +182,8 @@ export default function RealRatesPage() {
               <p className="mt-2 text-sm text-slate-600">How reports are kept, how medians work, and the N rule.</p>
             </a>
           </section>
+
+          {children != null ? <div data-page-video>{children}</div> : null}
 
           <AdUnit format="display" />
 

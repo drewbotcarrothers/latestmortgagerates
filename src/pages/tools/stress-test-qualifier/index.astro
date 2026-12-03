@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PageVideo from "../../../components/PageVideo.astro";
+import { PAGE_VIDEOS } from "../../../content/pageVideos";
 import Page from "../../../views/tools/stress-test-qualifier/Page";
 ---
 <BaseLayout
@@ -7,5 +9,7 @@ import Page from "../../../views/tools/stress-test-qualifier/Page";
   description="Canada mortgage stress test calculator. OSFI’s minimum qualifying rate is the greater of your contract rate plus 2% or 5.25%, with a worked GDS and TDS example."
   canonical="https://latestmortgagerates.ca/tools/stress-test-qualifier/"
 >
-  <Page client:load />
+  <Page client:load>
+    <PageVideo video={PAGE_VIDEOS.stressTest} />
+  </Page>
 </BaseLayout>
