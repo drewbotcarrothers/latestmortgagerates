@@ -12,6 +12,7 @@ import {
   lenderName,
   publicLenderProducts,
   termLabel,
+  type LenderProduct,
 } from "../../lib/communityRates";
 import rawRatesFile from "../../../data/rates.json";
 import { guideTable } from "./guideTable";
@@ -143,13 +144,127 @@ const scotiaVariable = lenderBySlug("scotiabank")?.products.find(
   (product) => product.termMonths === 60 && product.rateType === "variable",
 );
 
-const fiveYearFixedPublished = BIG5_SLUGS.every((slug) => {
-  const products = publicLenderProducts(lenderBySlug(slug) ?? { slug, matchedN: 0, medianSpreadVsOwnPosted: null, products: [] });
-  return !products.some((product) => product.termMonths === 60 && product.rateType === "fixed");
-});
+const PUBLIC_MIN_N = communityRates.thresholds.publicMinN;
 
-if (!fiveYearFixedPublished) {
-  throw new Error("A Big Five 5-year fixed cell now clears N of 10. Update the sentence that says none do.");
+function publicProductsFor(slug: string): LenderProduct[] {
+  const lender = lenderBySlug(slug);
+  return lender ? publicLenderProducts(lender) : [];
+}
+
+function isFiveYearFixed(product: LenderProduct): boolean {
+  return product.termMonths === 60 && product.rateType === "fixed";
+}
+
+const BIG5_SHORT_NAME: Record<string, string> = {
+  rbc: "RBC",
+  td: "TD",
+  scotiabank: "Scotiabank",
+  bmo: "BMO",
+  cibc: "CIBC",
+};
+
+function shortBankName(slug: string): string {
+  return BIG5_SHORT_NAME[slug] ?? lenderName(slug);
+}
+
+function listAnd(names: readonly string[]): string {
+  if (names.length <= 1) return names[0] ?? "";
+  if (names.length === 2) return `${names[0]} and ${names[1]}`;
+  return `${names.slice(0, -1).join(", ")}, and ${names[names.length - 1]}`;
+}
+
+function describeFiveYearFixedCell(name: string, product: LenderProduct): string {
+  return `${name}'s 5-year fixed, reported median ${formatRate(product.reportedMedian)} against posted ${formatRate(product.postedRate)} (N = ${product.n}), ${formatSpread(product.spreadVsPosted)} posted`;
+}
+
+function fiveYearFixedStatus(): {
+  published: { name: string; product: LenderProduct }[];
+  omittedNames: string[];
+} {
+  const published: { name: string; product: LenderProduct }[] = [];
+  const omittedNames: string[] = [];
+  for (const slug of BIG5_SLUGS) {
+    const name = shortBankName(slug);
+    const cells = publicProductsFor(slug).filter(isFiveYearFixed);
+    if (cells.length === 0) omittedNames.push(name);
+    else {
+      for (const product of cells) published.push({ name, product });
+    }
+  }
+  return { published, omittedNames };
+}
+
+function omittedFiveYearFixedSentence(omittedNames: readonly string[]): string {
+  if (omittedNames.length === 0) return "";
+  if (omittedNames.length === 1) {
+    return ` ${omittedNames[0]} is below N of ${PUBLIC_MIN_N} or missing a posted rate, so its 5-year fixed discount is left out.`;
+  }
+  if (omittedNames.length === 4) return " The other four banks do not.";
+  return ` ${listAnd(omittedNames)} do not clear both tests, so those 5-year fixed discounts are left out.`;
+}
+
+/** Borrower-reported 5-year fixed discounts, derived from the current file so the copy cannot go stale. */
+function fiveYearFixedDiscountSentence(): string {
+  const { published, omittedNames } = fiveYearFixedStatus();
+  if (published.length === 0) {
+    return `No Big Five 5-year fixed cell in the borrower-reported file has both ${PUBLIC_MIN_N} reports and a posted rate, so this page does not quote a 5-year fixed discount.`;
+  }
+  const details = published.map((row) => describeFiveYearFixedCell(row.name, row.product)).join("; ");
+  const clears = published.length === 1 ? "That cell clears" : "Those cells clear";
+  const quoted = published.length === 1 ? "that 5-year fixed discount is quoted" : "those 5-year fixed discounts are quoted";
+  return `As of ${formatAsOf()}, ${details}. ${clears} both the N of ${PUBLIC_MIN_N} test and the posted-rate test, so ${quoted}.${omittedFiveYearFixedSentence(omittedNames)}`;
+}
+
+function fiveYearFixedDiscountSentenceCompact(): string {
+  const { published, omittedNames } = fiveYearFixedStatus();
+  if (published.length === 0) return fiveYearFixedDiscountSentence();
+  const bits = published.map(
+    (row) => `${row.name} (N = ${row.product.n}, reported median ${formatRate(row.product.reportedMedian)} against posted ${formatRate(row.product.postedRate)})`,
+  );
+  const omitted = omittedNames.length === 0 ? "" : omittedNames.length === 4 ? " The other four banks do not." : ` ${listAnd(omittedNames)} do not.`;
+  return `As of ${formatAsOf()}, ${listAnd(bits)} ${published.length === 1 ? "clears" : "clear"} both the N of ${PUBLIC_MIN_N} test and the posted-rate test, so ${published.length === 1 ? "that discount is quoted" : "those discounts are quoted"}.${omitted}`;
+}
+
+function rbcVsCibcFiveYearFixedLead(): string {
+  const parts = (["rbc", "cibc"] as const).map((slug) => {
+    const name = shortBankName(slug);
+    const cells = publicProductsFor(slug).filter(isFiveYearFixed);
+    if (cells.length === 0) {
+      return `${name} has no 5-year fixed cell with ${PUBLIC_MIN_N} borrower reports beside a posted rate`;
+    }
+    return cells
+      .map((product) => `${name} has a 5-year fixed reported median ${formatRate(product.reportedMedian)} against posted ${formatRate(product.postedRate)} (N = ${product.n}), ${formatSpread(product.spreadVsPosted)} posted`)
+      .join("; ");
+  });
+  const { published } = fiveYearFixedStatus();
+  const named = new Set(published.filter((row) => row.name === shortBankName("rbc") || row.name === shortBankName("cibc")).map((row) => row.name));
+  const closer =
+    named.size === 0
+      ? ", so no borrower-reported 5-year fixed discount is quoted for either bank."
+      : named.size === 2
+        ? ", so both 5-year fixed discounts are quoted."
+        : `, so a 5-year fixed discount is quoted only for ${[...named].join(" and ")}.`;
+  return `${parts.join(". ")}${closer}`;
+}
+
+function fiveYearFixedFaqLowestTail(): string {
+  const { published } = fiveYearFixedStatus();
+  if (published.length === 0) {
+    return `No Big Five 5-year fixed cell in this file has both ${PUBLIC_MIN_N} reports and a posted rate, so no 5-year fixed discount is quoted.`;
+  }
+  const names = [...new Set(published.map((row) => row.name))];
+  const ns = published.map((row) => `N = ${row.product.n}`).join(", ");
+  return `As of ${formatAsOf()}, a 5-year fixed discount is quoted for ${listAnd(names)} (${ns}), where the cell has at least ${PUBLIC_MIN_N} reports beside a posted rate.`;
+}
+
+function fiveYearFixedFaqDiscountTail(): string {
+  const { published } = fiveYearFixedStatus();
+  if (published.length === 0) {
+    return `The 5-year fixed cells at all five banks are too small, or lack a posted rate, so they are left out on purpose.`;
+  }
+  const names = [...new Set(published.map((row) => row.name))];
+  const who = published.length === 1 ? "that cell clears" : "those cells clear";
+  return `As of ${formatAsOf()}, a 5-year fixed discount is quoted for ${listAnd(names)} because ${who} both tests.`;
 }
 
 export const bigFiveBanks: InDepthGuide = {
@@ -168,7 +283,7 @@ export const bigFiveBanks: InDepthGuide = {
   sourcesLine:
     "Sources: each bank's own pages, FCAC, the daily rate scrape, and the reported-rate file. The commitment controls your file.",
   reviewedIso: REVIEWED,
-  updatedDate: "2026-11-23",
+  updatedDate: "2026-12-03",
   howTo: {
     name: "How to compare a Big Five mortgage offer",
     description:
@@ -184,7 +299,7 @@ export const bigFiveBanks: InDepthGuide = {
       },
       {
         name: "Match the sample before you quote a discount",
-        text: "A reported median is published here only when at least 10 reports sit next to a posted rate. A smaller cell is not a bargaining number.",
+        text: `A reported median is published here only when at least ${PUBLIC_MIN_N} reports sit next to a posted rate. A smaller cell is not a bargaining number.`,
       },
       {
         name: "Decide if you want the line of credit",
@@ -197,7 +312,7 @@ export const bigFiveBanks: InDepthGuide = {
       id: "answer",
       heading: "The short answer",
       paragraphs: [
-        `RBC, TD, Scotiabank, BMO, and CIBC each publish a 5-year price. The special is the advertisement. The posted rate beside an uninsured 5-year fixed is the shelf a fixed penalty may use later. This table was scraped on ${scrapedAt}. "Not in the scrape" means that row was missing. "Not stored" means a special was captured with no posted figure. ${INSURED_UNINSURED_EXPLANATION} No Big Five 5-year fixed cell in the borrower-reported file has both 10 reports and a posted rate, so this page does not quote a 5-year fixed discount.`,
+        `RBC, TD, Scotiabank, BMO, and CIBC each publish a 5-year price. The special is the advertisement. The posted rate beside an uninsured 5-year fixed is the shelf a fixed penalty may use later. This table was scraped on ${scrapedAt}. "Not in the scrape" means that row was missing. "Not stored" means a special was captured with no posted figure. ${INSURED_UNINSURED_EXPLANATION} ${fiveYearFixedDiscountSentenceCompact()}`,
         featureTable,
         `The rate columns are uninsured 5-year fixed. Insured specials are a different product. Price a high-ratio premium in the <a href="/tools/cmhc-insurance-calculator/">CMHC calculator</a>, then read the <a href="/rates/insured/">insured</a> and <a href="/rates/uninsured/">uninsured</a> shelves. Bank pages: <a href="/lenders/rbc/">RBC</a>, <a href="/lenders/td/">TD</a>, <a href="/lenders/scotiabank/">Scotiabank</a>, <a href="/lenders/bmo/">BMO</a>, and <a href="/lenders/cibc/">CIBC</a>. Side by side: <a href="/compare/td-vs-rbc/">TD versus RBC</a> and <a href="/compare/bmo-vs-cibc/">BMO versus CIBC</a>.`,
       ],
@@ -206,9 +321,9 @@ export const bigFiveBanks: InDepthGuide = {
       id: "reported",
       heading: "Where a reported discount is large enough to print",
       paragraphs: [
-        `The file dated ${formatAsOf()} compares a rate self-reported by Canadian borrowers online with that bank's posted rate. A row is public only when N is at least ${communityRates.thresholds.publicMinN} and a posted rate is stored. Rates in this paragraph are rounded to the nearest 0.05, the same way <a href="/real-mortgage-rates/">real mortgage rates</a> rounds them. ${communityRates.disclaimer} None of the five banks currently has a 5-year fixed cell that clears both tests, so this page does not quote a 5-year fixed discount for any of them.`,
+        `The file dated ${formatAsOf()} compares a rate self-reported by Canadian borrowers online with that bank's posted rate. A row is public only when N is at least ${communityRates.thresholds.publicMinN} and a posted rate is stored. Rates in this paragraph are rounded to the nearest 0.05, the same way <a href="/real-mortgage-rates/">real mortgage rates</a> rounds them. ${communityRates.disclaimer} ${fiveYearFixedDiscountSentence()}`,
         discountLines,
-        scotiaVariable && scotiaVariable.n >= 10 && scotiaVariable.postedRate == null
+        scotiaVariable && scotiaVariable.n >= PUBLIC_MIN_N && scotiaVariable.postedRate == null
           ? `Scotiabank's 5-year variable reports reach N = ${scotiaVariable.n}, and the reported median before nickel-rounding is ${scotiaVariable.reportedMedian.toFixed(2)}%. No posted rate is stored beside them, so the discount is not published. A sample without the shelf it is being compared with is not a discount.`
           : "Scotiabank's variable sample should be re-read if a posted rate is later stored beside it.",
         `Market-wide, insured status not stated, the 5-year fixed median is ${REPORTED.fixedMedian} (N = ${REPORTED.fixedN}) against a Big Five posted median of ${REPORTED.fixedBig5}. The variable median is ${REPORTED.variableMedian} (N = ${REPORTED.variableN}) against ${REPORTED.variableBig5}. Those cells mix lenders. Put one written offer in the <a href="/tools/renewal-offer-checker/">renewal offer checker</a>. The shelf itself is explained in <a href="/guides/posted-vs-discounted-mortgage-rates/">posted versus discounted</a>.`,
@@ -280,7 +395,7 @@ export const bigFiveBanks: InDepthGuide = {
     },
     {
       question: "How do RBC mortgage discounts compare with CIBC?",
-      answer: `Neither bank has a 5-year fixed cell with 10 borrower reports beside a posted rate, so no borrower-reported discount is quoted. On the ${scrapedAt} scrape the uninsured 5-year fixed special is ${showRate(pick("rbc", "fixed", "uninsured"))} at RBC (posted ${showPosted(pick("rbc", "fixed", "uninsured"))}) and ${showRate(pick("cibc", "fixed", "uninsured"))} at CIBC (posted ${showPosted(pick("cibc", "fixed", "uninsured"))}). That gap is the special versus the posted shelf. It is not a rate someone was confirmed to have signed.`,
+      answer: `${rbcVsCibcFiveYearFixedLead()} On the ${scrapedAt} scrape the uninsured 5-year fixed special is ${showRate(pick("rbc", "fixed", "uninsured"))} at RBC (posted ${showPosted(pick("rbc", "fixed", "uninsured"))}) and ${showRate(pick("cibc", "fixed", "uninsured"))} at CIBC (posted ${showPosted(pick("cibc", "fixed", "uninsured"))}). That gap is the special versus the posted shelf. It is not a rate someone was confirmed to have signed.`,
     },
     {
       question: "How do RBC mortgage prepayment penalties compare with BMO?",
@@ -310,7 +425,7 @@ export const bigFiveBanks: InDepthGuide = {
     {
       question: "Which Big Five bank has the lowest 5-year rate?",
       answer:
-        "Whichever row is lowest that day, in the column that matches your file. A missing row is not a high rate. No Big Five 5-year fixed cell in this file has both 10 reports and a posted rate, so no 5-year fixed discount is quoted.",
+        `Whichever row is lowest that day, in the column that matches your file. A missing row is not a high rate. ${fiveYearFixedFaqLowestTail()}`,
     },
     {
       question: "Is a Homeline, FlexLine, STEP, ReadiLine, or Home Power Plan just a mortgage with a nickname?",
@@ -325,7 +440,7 @@ export const bigFiveBanks: InDepthGuide = {
     {
       question: "Are the discounts on this page the rates people got at that bank?",
       answer:
-        "They are medians self-reported by Canadian borrowers online, unverified, and shown only where at least 10 reports sit next to a posted rate. They are not an offer from the bank. The 5-year fixed cells at all five banks are too small, or lack a posted rate, so they are left out on purpose.",
+        `They are medians self-reported by Canadian borrowers online, unverified, and shown only where at least ${PUBLIC_MIN_N} reports sit next to a posted rate. They are not an offer from the bank. ${fiveYearFixedFaqDiscountTail()}`,
     },
   ],
 };
