@@ -37,6 +37,8 @@ const robotsContent =
     ? "noindex, nofollow"
     : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
 
+// Google "Add to favorites" button library (indexable pages only), per
+// https://developers.google.com/search/docs/appearance/favorites
 const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toString();
 const ogImage = "https://latestmortgagerates.ca/logo.png";
 ---
@@ -129,6 +131,9 @@ const ogImage = "https://latestmortgagerates.ca/logo.png";
         src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7909541570116920"
         crossorigin="anonymous"
       ></script>
+    )}
+    {!noIndex && (
+      <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
     )}
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-HYL8HBJY2X"></script>
     <script is:inline>

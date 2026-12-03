@@ -168,6 +168,17 @@ export default function Footer({ showDisclaimer = true }: FooterProps) {
                 {youtubeChannel.label}
               </a>
             </div>
+            {/* Google "Add to favorites" button (standard JavaScript implementation).
+                The library is loaded by BaseLayout. Dark theme to match this footer.
+                https://developers.google.com/search/docs/appearance/favorites */}
+            {/* dangerouslySetInnerHTML keeps React from reconciling the button Google injects. */}
+            <div className="mt-4" data-favorites-button>
+              <div
+                google-add-preferred-source-btn=""
+                data-theme="dark"
+                dangerouslySetInnerHTML={{ __html: "" }}
+              />
+            </div>
           </div>
           
           {/* Navigation */}
