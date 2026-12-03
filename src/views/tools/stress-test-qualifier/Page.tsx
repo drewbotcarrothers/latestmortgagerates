@@ -62,7 +62,7 @@ const faqs = [
   },
 ];
 
-export default function StressTestPage() {
+export default function StressTestPage({ children }: { children?: React.ReactNode }) {
   return (
     <>
       <HowToSchema
@@ -289,6 +289,7 @@ export default function StressTestPage() {
               </section>
 
               <InsuranceStatusNote className="mb-4" />
+              {children != null ? <div data-page-video>{children}</div> : null}
               <CalculatorGuide sections={stressTestGuide()} />
 
               <FAQSection faqs={[...faqs, ...stressTestExtraFaqs]} />

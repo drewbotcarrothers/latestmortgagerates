@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ComparePage from "../../views/compare/ComparePage";
+import PageVideo from "../../components/PageVideo.astro";
+import { compareVideo } from "../../content/pageVideos";
 import { COMPARISONS, compareContext, seoDescription, type MortgageRate } from "../../lib/compare";
 import { publishedRates as ratesData } from "../../lib/publishedRates";
 
@@ -15,6 +17,7 @@ if (!page) {
 }
 const ctx = compareContext(ratesData as MortgageRate[], page);
 const description = seoDescription(page, ctx);
+const video = compareVideo(page.slug);
 ---
 <BaseLayout
   title={page.title}
@@ -22,5 +25,11 @@ const description = seoDescription(page, ctx);
   canonical={`https://latestmortgagerates.ca/compare/${slug}/`}
   keywords={page.keywords}
 >
-  <ComparePage slug={slug!} client:load />
+  {video ? (
+    <ComparePage slug={slug!} client:load>
+      <PageVideo video={video} />
+    </ComparePage>
+  ) : (
+    <ComparePage slug={slug!} client:load />
+  )}
 </BaseLayout>

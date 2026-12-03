@@ -57,7 +57,7 @@ function ProductRateCard({
   );
 }
 
-export default function ComparePage({ slug }: { slug: string }) {
+export default function ComparePage({ slug, children }: { slug: string; children?: React.ReactNode }) {
   const page = getComparison(slug);
   if (!page) return null;
 
@@ -401,6 +401,8 @@ export default function ComparePage({ slug }: { slug: string }) {
               </li>
             </ul>
           </section>
+
+          {children != null ? <div className="mb-8" data-page-video>{children}</div> : null}
 
           <CompareLinks currentSlug={page.slug} className="mb-8" />
 

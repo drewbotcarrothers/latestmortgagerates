@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PageVideo from "../../../components/PageVideo.astro";
+import { PAGE_VIDEOS } from "../../../content/pageVideos";
 import Page from "../../../views/tools/renewal-offer-checker/Page";
 ---
 <BaseLayout
@@ -8,5 +10,7 @@ import Page from "../../../views/tools/renewal-offer-checker/Page";
   canonical="https://latestmortgagerates.ca/tools/renewal-offer-checker/"
   keywords="mortgage renewal offer, is my mortgage rate good, renewal rate checker Canada"
 >
-  <Page client:load />
+  <Page client:load>
+    <PageVideo video={PAGE_VIDEOS.renewalOfferChecker} />
+  </Page>
 </BaseLayout>

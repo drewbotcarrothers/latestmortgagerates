@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PageVideo from "../../../components/PageVideo.astro";
+import { PAGE_VIDEOS } from "../../../content/pageVideos";
 import Page from "../../../views/guides/NegotiateGuidePage";
 import { negotiateGuide } from "../../../content/guides/negotiateMeta";
 ---
@@ -9,5 +11,7 @@ import { negotiateGuide } from "../../../content/guides/negotiateMeta";
   canonical="https://latestmortgagerates.ca/guides/negotiate-mortgage-rate/"
   keywords="negotiate mortgage rate Canada, below posted mortgage rate, mortgage renewal negotiation, broker vs bank mortgage"
 >
-  <Page client:load />
+  <Page client:load>
+    <PageVideo video={PAGE_VIDEOS.negotiateRate} />
+  </Page>
 </BaseLayout>
