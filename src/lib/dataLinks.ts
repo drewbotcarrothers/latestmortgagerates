@@ -47,6 +47,11 @@ export const DATA_LINKS: DataLink[] = [
     description: "Median rates self-reported by Canadian borrowers online, versus posted rates",
   },
   {
+    href: "/blog/below-the-line-mortgage-rate-report-december-2026/",
+    title: "December 2026 rate report",
+    description: "November 2026 rates self-reported by Canadian borrowers online, versus posted rates",
+  },
+  {
     href: "/blog/below-the-line-mortgage-rate-report-november-2026/",
     title: "November 2026 rate report",
     description: "October 2026 rates self-reported by Canadian borrowers online, versus posted rates",

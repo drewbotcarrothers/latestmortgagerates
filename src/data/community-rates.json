@@ -9,6 +9,7 @@
     "chartMinN": 5
   },
   "lenderNames": {
+    "atb": "ATB Financial",
     "bmo": "Bank of Montreal",
     "butlermortgage": "Butler Mortgage",
     "cibc": "Canadian Imperial Bank of Commerce",
