@@ -31,18 +31,37 @@ import { rateSnapshot } from "./rateSnapshot.ts";
 describe("homepage borrower medians and range bars", () => {
   it("rounds each 5-year card median to the nearest nickel from the 30-day file", () => {
     for (const card of heroCards()) {
-      const cell = communityRates.windows["30d"].products.find(
-        (product) =>
-          product.termMonths === 60 &&
-          product.rateType === card.rateType &&
-          product.insured === card.mortgageType,
-      );
-      assert.ok(cell, card.key);
-      assert.ok(cell.n >= PUBLIC_MIN_N, card.key);
-      assert.equal(card.reported?.sample, "exact");
-      assert.equal(card.reported?.n, cell.n);
-      assert.equal(card.reported?.rate, roundToNickel(cell.median));
-      assert.equal(card.reported?.label, formatRate(cell.median));
+      const expected = borrowerMedianForBucket(card.rateType, card.mortgageType);
+      assert.deepEqual(card.reported, expected, card.key);
+      if (expected?.sample === "exact") {
+        const cell = communityRates.windows["30d"].products.find(
+          (product) =>
+            product.termMonths === 60 &&
+            product.rateType === card.rateType &&
+            product.insured === card.mortgageType,
+        );
+        assert.ok(cell && cell.n >= PUBLIC_MIN_N, card.key);
+        assert.equal(card.reported?.n, cell.n);
+        assert.equal(card.reported?.rate, roundToNickel(cell.median));
+        assert.equal(card.reported?.label, formatRate(cell.median));
+      } else if (expected?.sample === "all-statuses") {
+        const all = distributionFor(60, card.rateType, "all");
+        assert.ok(all && all.n >= PUBLIC_MIN_N, card.key);
+        assert.equal(card.reported?.n, all.n);
+        assert.equal(card.reported?.rate, roundToNickel(all.median));
+        assert.equal(card.reported?.label, formatRate(all.median));
+      } else if (expected?.sample === "small-sample") {
+        const cell = communityRates.windows["30d"].products.find(
+          (product) =>
+            product.termMonths === 60 &&
+            product.rateType === card.rateType &&
+            product.insured === card.mortgageType,
+        );
+        assert.ok(cell, card.key);
+        assert.equal(card.reported?.n, cell.n);
+        assert.equal(card.reported?.rate, roundToNickel(cell.median));
+        assert.equal(card.reported?.smallSample, true);
+      }
       assert.equal(card.rows[0].rate <= card.rows[card.rows.length - 1].rate, true);
       assert.ok(card.rows.length > 0);
     }
