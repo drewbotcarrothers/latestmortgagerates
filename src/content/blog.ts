@@ -2,6 +2,7 @@ import { october2026Report } from "../lib/communityReportCopy";
 import { december2026Report } from "../lib/december2026Report";
 import { november2026Report } from "../lib/november2026Report";
 import { bondYieldsBlogPost } from "../lib/bondYieldArticle";
+import { fixedVariablePost, trendPost } from "../lib/dataLedPosts";
 
 export interface BlogPost {
   slug: string;
@@ -26,8 +27,40 @@ const decemberReport = december2026Report();
 const novemberReport = november2026Report();
 const octoberReport = october2026Report();
 const bondPost = bondYieldsBlogPost();
+const trend = trendPost();
+const fixedVariable = fixedVariablePost();
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "fixed-or-variable-mortgage-december-2026",
+    title: fixedVariable.title,
+    excerpt: fixedVariable.excerpt,
+    content: fixedVariable.content,
+    author: "Andrew",
+    authorTitle: "Rate Analyst",
+    date: fixedVariable.date,
+    updatedDate: fixedVariable.updatedDate,
+    category: "market",
+    tags: fixedVariable.tags,
+    readTime: fixedVariable.readTime,
+    featured: false,
+    image: "/logo.png",
+  },
+  {
+    slug: "canadian-mortgage-rate-trend-2026",
+    title: trend.title,
+    excerpt: trend.excerpt,
+    content: trend.content,
+    author: "Andrew",
+    authorTitle: "Rate Analyst",
+    date: trend.date,
+    updatedDate: trend.updatedDate,
+    category: "market",
+    tags: trend.tags,
+    readTime: trend.readTime,
+    featured: false,
+    image: "/logo.png",
+  },
   {
     slug: decemberReport.slug,
     title: decemberReport.title,
