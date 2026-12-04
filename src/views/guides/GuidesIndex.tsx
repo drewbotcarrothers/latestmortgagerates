@@ -1,4 +1,5 @@
 import DiscoveryLinks from "@/components/DiscoveryLinks";
+import IndexingLinks from "@/components/IndexingLinks";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getPostBySlug } from "@/content/blog";
@@ -111,6 +112,7 @@ export default function GuidesIndex() {
         <section className="rounded-xl border border-slate-200 bg-white p-6">
           <h2 className="text-2xl font-bold text-slate-900">Lender pages next to these guides</h2>
           <DiscoveryLinks className="mt-3" />
+          <IndexingLinks className="mt-3" />
         </section>
 
         <section className="rounded-xl border border-slate-200 bg-white p-6">

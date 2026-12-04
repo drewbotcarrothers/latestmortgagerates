@@ -31,7 +31,8 @@ export default function EditorialPolicyPage() {
             <a href="mailto:contact@latestmortgagerates.ca" className="font-medium text-teal-700 hover:underline">
               contact@latestmortgagerates.ca
             </a>
-            . The <a href="/author/andrew/" className="font-medium text-teal-700 hover:underline">author page</a> lists the guides.
+            . The <a href="/author/andrew/" className="font-medium text-teal-700 hover:underline">author page</a> lists the guides.{" "}
+            The <a href="/experts/" className="font-medium text-teal-700 hover:underline">mortgage experts page</a> lists the outside voices we read.
           </p>
         </article>
       </div>

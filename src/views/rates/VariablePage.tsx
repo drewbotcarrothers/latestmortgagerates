@@ -13,6 +13,7 @@ import { publishedRates as ratesData } from "@/lib/publishedRates";
 import { countsTowardUninsuredHeadline } from "@/lib/uninsuredHeadline";
 import LenderLogo from "@/components/LenderLogo";
 import DiscoveryLinks from "@/components/DiscoveryLinks";
+import IndexingLinks from "@/components/IndexingLinks";
 import RateAnswer from "@/components/RateAnswer";
 import InsuranceStatusNote from "@/components/InsuranceStatusNote";
 import { INSURED_SHORT_LABEL, UNINSURED_SHORT_LABEL, mortgageTypeShortLabel } from "@/lib/mortgageTypeCopy";
@@ -80,6 +81,7 @@ export default function VariableRatesPage({ buildDateIso }: { buildDateIso: stri
 
         <div className="max-w-7xl mx-auto px-4 py-8">
           <DiscoveryLinks className="mb-6" />
+          <IndexingLinks className="mb-6" />
           <RateAnswer focus="variable" />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
             <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6">

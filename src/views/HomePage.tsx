@@ -17,6 +17,7 @@ import CompareLinks from "@/components/CompareLinks";
 import GuideCTA from "@/components/GuideCTA";
 import AdUnit from "@/components/AdUnit";
 import DiscoveryLinks from "@/components/DiscoveryLinks";
+import IndexingLinks from "@/components/IndexingLinks";
 import StrikingDistanceLenderLinks from "@/components/StrikingDistanceLenderLinks";
 import RateAnswer from "@/components/RateAnswer";
 import HeroRateCards from "@/components/homepage/HeroRateCards";
@@ -246,8 +247,9 @@ export default function Home() {
           <CommunityCallout className="mt-8" />
           <CompareLinks className="mt-8" />
           <section className="card-default mt-8 p-6">
-            <h2 className="mb-2 text-xl font-bold text-slate-900">Lender and HELOC pages</h2>
+            <h2 className="mb-2 text-xl font-bold text-slate-900">Lender, calculator, and city pages</h2>
             <DiscoveryLinks />
+            <IndexingLinks className="mt-3" />
           </section>
           <StrikingDistanceLenderLinks className="mt-8" />
           <AdUnit format="display" className="mt-8" />

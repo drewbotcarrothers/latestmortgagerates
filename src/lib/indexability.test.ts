@@ -332,3 +332,35 @@ describe("expanded page depth", () => {
     }
   });
 });
+
+describe("December 2026 indexing links", () => {
+  it("links every not-yet-indexed page from indexable hubs and keeps each one indexable", async () => {
+    const { INDEXING_LINK_HREFS } = await import("./discoveryLinks.ts");
+    assert.equal(INDEXING_LINK_HREFS.length, 17);
+    for (const href of INDEXING_LINK_HREFS) {
+      assert.equal(isIndexablePath(href), true, href);
+      assert.match(href, /^\/.*\/$/, href);
+    }
+    for (const file of [
+      "src/views/HomePage.tsx",
+      "src/views/guides/GuidesIndex.tsx",
+      "src/views/rates/FiveYearFixedPage.tsx",
+      "src/views/rates/VariablePage.tsx",
+      "src/views/rates/InsuredPage.tsx",
+      "src/views/rates/UninsuredPage.tsx",
+      "src/views/tools/ToolsIndex.tsx",
+      "src/views/lenders/LendersIndex.tsx",
+      "src/components/CalculatorRelatedTools.tsx",
+    ]) {
+      assert.match(readFileSync(join(root, file), "utf8"), /<IndexingLinks\b/, file);
+    }
+  });
+
+  it("gives /experts/ its own title and description and links it from the trust pages", () => {
+    const experts = readFileSync(join(root, "src/pages/experts/index.astro"), "utf8");
+    assert.match(experts, /title="Canadian Mortgage Experts to Follow \| Latest Mortgage Rates Canada"/);
+    assert.doesNotMatch(experts, /Compare the latest mortgage rates from Canada's top lenders/);
+    assert.match(readFileSync(join(root, "src/views/about/AboutPage.tsx"), "utf8"), /href="\/experts\/"/);
+    assert.match(readFileSync(join(root, "src/views/editorial/EditorialPolicyPage.tsx"), "utf8"), /href="\/experts\/"/);
+  });
+});
