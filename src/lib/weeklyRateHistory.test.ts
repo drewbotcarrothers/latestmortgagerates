@@ -208,7 +208,7 @@ describe("weekly rate history", () => {
     const csv = toCsv(history.rows);
     assert.match(
       csv.split("\n")[0],
-      /^week_start,lowest_5y_fixed_insured_under_20_down,lowest_5y_fixed_uninsured_20_plus_down,lowest_5y_variable_insured_under_20_down,lowest_5y_variable_uninsured_20_plus_down,big_five_median_5y_fixed_posted,big_bank_prime,source_note$/,
+      /^week_start,lowest_5y_fixed_insured_under_20_down,lowest_5y_fixed_uninsured_20_plus_down,lowest_5y_variable_insured_under_20_down,lowest_5y_variable_uninsured_20_plus_down,big_five_median_5y_fixed_posted,big_bank_prime,source_note,reported_median_5y_fixed,reported_n_5y_fixed,reported_median_5y_variable,reported_n_5y_variable$/,
     );
     const earlyCells = parseCsvLine(csv.split("\n").find((line) => line.startsWith(`${early.week_start},`)) ?? "");
     assert.equal(earlyCells[6], "");
@@ -235,7 +235,7 @@ describe("weekly rate history", () => {
   it("uses the citeable labels and the credit anchor, with no surname", () => {
     const snippet = embedSnippet();
     assert.match(snippet, /<a href="https:\/\/latestmortgagerates\.ca\/mortgage-rate-history\/">Latest Mortgage Rates<\/a>/);
-    assert.equal(INSURED_HISTORY_LABEL, "Insured (under 20% down)");
+    assert.equal(INSURED_HISTORY_LABEL, "Insured (<20% down)");
     assert.equal(UNINSURED_HISTORY_LABEL, "Uninsured (20%+ down)");
     const files = [
       "src/lib/weeklyRateHistory.mjs",
@@ -251,7 +251,7 @@ describe("weekly rate history", () => {
       assert.equal(forbidden.test(source), false, file);
     }
     const page = readFileSync(join(root, "src/views/data/RateHistoryPage.tsx"), "utf8");
-    assert.match(page, /Insured \(under 20% down\)/);
+    assert.match(page, /Insured \(<20% down\)/);
     assert.match(page, /Uninsured \(20%\+ down\)/);
     assert.match(page, /\/trends\//);
     assert.match(page, /\/rate-data\//);

@@ -1,8 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Page, { rateHistoryLead } from "../../views/data/RateHistoryPage";
-import { datasetJsonLd } from "../../lib/datasetSchema";
-import { CSV_URL, HISTORY_PAGE_URL, SERIES_META, loadWeeklyHistory } from "../../lib/weeklyRateHistory.mjs";
+import Page, { rateHistoryCitation, rateHistoryLead } from "../../views/data/RateHistoryPage";
+import { datasetJsonLd, MEASUREMENT_TECHNIQUE } from "../../lib/datasetSchema";
+import { COMMUNITY_COLUMNS, CSV_URL, HISTORY_PAGE_URL, SERIES_META, loadWeeklyHistory } from "../../lib/weeklyRateHistory.mjs";
 
 const history = loadWeeklyHistory();
 const pageHistory = {
@@ -15,6 +15,8 @@ const pageHistory = {
   chartSvg: history.chartSvg,
   embedSnippet: history.embedSnippet,
   series: SERIES_META,
+  communityAsOf: history.communityAsOf,
+  citation: rateHistoryCitation(history.asOf),
 };
 const lead = rateHistoryLead(pageHistory);
 const firstSnapshot = history.rows.find((row) => row.lowest_snapshot_date)?.lowest_snapshot_date ?? history.asOf;
@@ -24,8 +26,22 @@ const dataset = datasetJsonLd({
   url: HISTORY_PAGE_URL,
   temporalCoverage: firstSnapshot && history.asOf ? `${firstSnapshot}/${history.asOf}` : history.asOf ?? "",
   dateModified: history.asOf ?? "",
-  variableMeasured: SERIES_META.map((series) => series.label),
+  variableMeasured: [
+    ...SERIES_META.map((series) => series.label),
+    ...COMMUNITY_COLUMNS.map((column) => column.label),
+  ],
   distribution: { contentUrl: CSV_URL, encodingFormat: "text/csv" },
+  keywords: [
+    "Canadian mortgage rates",
+    "mortgage rate history",
+    "5-year fixed mortgage rate",
+    "5-year variable mortgage rate",
+    "Big Five bank posted rate",
+    "prime rate",
+    "borrower-reported mortgage rates",
+  ],
+  measurementTechnique: MEASUREMENT_TECHNIQUE,
+  citation: rateHistoryCitation(history.asOf),
 });
 ---
 

@@ -13,6 +13,10 @@ export interface DatasetSchemaInput {
   variableMeasured: string[];
   /** Public download, when this dataset has a file. */
   distribution?: { contentUrl: string; encodingFormat?: string };
+  keywords?: string[];
+  measurementTechnique?: string;
+  /** Plain-text citation shown on the page. */
+  citation?: string;
 }
 
 /**
@@ -38,6 +42,9 @@ export function datasetJsonLd(input: DatasetSchemaInput) {
       },
     ],
     variableMeasured: input.variableMeasured,
+    ...(input.keywords ? { keywords: input.keywords } : {}),
+    ...(input.measurementTechnique ? { measurementTechnique: input.measurementTechnique } : {}),
+    ...(input.citation ? { citation: input.citation, license: `${SITE_ORIGIN}/terms/`, spatialCoverage: { "@type": "Place", name: "Canada" } } : {}),
     ...(input.distribution
       ? {
           distribution: {

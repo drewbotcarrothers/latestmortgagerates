@@ -13,9 +13,19 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { metricsFromRates, upsertSnapshot } from "../src/lib/weeklyRateHistory.mjs";
+import { upsertCommunityStore } from "./update-community-weekly-history.mjs";
 
 const OUT = "data/weekly-rate-file-snapshots.json";
 const fromGit = process.argv.includes("--from-git");
+
+// Borrower-reported weekly medians ride along with the scrape commit. A failure
+// here must not stop the rate snapshot.
+try {
+  const communityWeeks = upsertCommunityStore();
+  console.log(`community weekly medians: ${communityWeeks.length} weeks`);
+} catch (error) {
+  console.warn(`community weekly medians skipped: ${error instanceof Error ? error.message : error}`);
+}
 
 function readStore() {
   try {
