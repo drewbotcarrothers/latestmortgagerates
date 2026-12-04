@@ -1,4 +1,5 @@
 import { october2026Report } from "../lib/communityReportCopy";
+import { december2026Report } from "../lib/december2026Report";
 import { november2026Report } from "../lib/november2026Report";
 import { bondYieldsBlogPost } from "../lib/bondYieldArticle";
 
@@ -21,11 +22,27 @@ export interface BlogPost {
   noIndex?: boolean;
 }
 
+const decemberReport = december2026Report();
 const novemberReport = november2026Report();
 const octoberReport = october2026Report();
 const bondPost = bondYieldsBlogPost();
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: decemberReport.slug,
+    title: decemberReport.title,
+    excerpt: decemberReport.excerpt,
+    content: decemberReport.content,
+    author: decemberReport.author,
+    authorTitle: decemberReport.authorTitle,
+    date: decemberReport.date,
+    updatedDate: decemberReport.updatedDate,
+    category: decemberReport.category,
+    tags: decemberReport.tags,
+    readTime: decemberReport.readTime,
+    featured: decemberReport.featured,
+    image: decemberReport.image,
+  },
   {
     slug: "best-5-year-fixed-rates-week-48-2026",
     title: "Best 5-Year Fixed Mortgage Rates This Week (Nov 23–29, 2026)",
@@ -368,7 +385,7 @@ export const blogPosts: BlogPost[] = [
   <li>Don't forget to negotiate - even published rates often have room</li>
 </ol>
 
-<p class="mb-4">More context: the <a href="/mortgage-guide/" class="text-teal-600 hover:underline font-medium">mortgage guide</a> covers product choice, qualification, and closing costs alongside these weekly numbers. If a renewal is coming up, the <a href="/guides/2026-mortgage-renewal-playbook/" class="text-teal-600 hover:underline font-medium">2026 mortgage renewal playbook</a> walks through the timeline, and <a href="/guides/negotiate-mortgage-rate/" class="text-teal-600 hover:underline font-medium">how much below posted you can negotiate</a> is the conversation with the lender. Rates self-reported by Canadian borrowers online are aggregated on the <a href="/real-mortgage-rates/" class="text-teal-600 hover:underline font-medium">real mortgage rates</a> page. The <a href="/blog/below-the-line-mortgage-rate-report-november-2026/" class="text-teal-600 hover:underline font-medium">November 2026 below-the-line report</a> covers those reported rates for October 2026. To place one renewal offer on that distribution, use the <a href="/tools/renewal-offer-checker/" class="text-teal-600 hover:underline font-medium">renewal offer checker</a>.</p>`,
+<p class="mb-4">More context: the <a href="/mortgage-guide/" class="text-teal-600 hover:underline font-medium">mortgage guide</a> covers product choice, qualification, and closing costs alongside these weekly numbers. If a renewal is coming up, the <a href="/guides/2026-mortgage-renewal-playbook/" class="text-teal-600 hover:underline font-medium">2026 mortgage renewal playbook</a> walks through the timeline, and <a href="/guides/negotiate-mortgage-rate/" class="text-teal-600 hover:underline font-medium">how much below posted you can negotiate</a> is the conversation with the lender. Rates self-reported by Canadian borrowers online are aggregated on the <a href="/real-mortgage-rates/" class="text-teal-600 hover:underline font-medium">real mortgage rates</a> page. The <a href="/blog/below-the-line-mortgage-rate-report-december-2026/" class="text-teal-600 hover:underline font-medium">December 2026 below-the-line report</a> covers those reported rates for November 2026. The <a href="/blog/below-the-line-mortgage-rate-report-november-2026/" class="text-teal-600 hover:underline font-medium">November 2026 below-the-line report</a> covers October 2026. To place one renewal offer on that distribution, use the <a href="/tools/renewal-offer-checker/" class="text-teal-600 hover:underline font-medium">renewal offer checker</a>.</p>`,
     author: "Andrew",
     authorTitle: "Rate Analyst",
     date: "2026-11-23",

@@ -190,9 +190,11 @@ describe("weekly rate history", () => {
     }
     assert.equal(current.big_bank_prime, latestDaily.prime_rate);
 
-    const augustFile = store.weeks.find((week) => week.week_start === "2026-08-24");
-    const august = history.rows.find((row) => row.week_start === "2026-08-24");
-    const augustDaily = [...historical.data].reverse().find((row) => weekStart(row.date) === "2026-08-24");
+    // Daily history now starts 2026-09-01, so the August 24 week no longer overlaps it.
+    // August 31 still has a null Big Five posted median and a daily row (September 1–6).
+    const augustFile = store.weeks.find((week) => week.week_start === "2026-08-31");
+    const august = history.rows.find((row) => row.week_start === "2026-08-31");
+    const augustDaily = [...historical.data].reverse().find((row) => weekStart(row.date) === "2026-08-31");
     assert.ok(augustFile && august && augustDaily);
     assert.equal(augustFile.big_five_median_5y_fixed_posted, null);
     assert.equal(august.big_five_median_5y_fixed_posted, null);

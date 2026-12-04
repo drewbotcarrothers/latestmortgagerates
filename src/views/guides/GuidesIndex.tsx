@@ -6,7 +6,7 @@ import { IN_DEPTH_GUIDES } from "@/content/inDepthGuides";
 import { buildGuidePageUrl } from "@/lib/guide";
 import { COMPARE_PAGES } from "@/lib/siteLinks";
 
-const report = getPostBySlug("below-the-line-mortgage-rate-report-november-2026");
+const report = getPostBySlug("below-the-line-mortgage-rate-report-december-2026");
 
 const featured = [
   {
@@ -119,6 +119,13 @@ export default function GuidesIndex() {
             <li><a href="/methodology/" className="text-teal-700 hover:underline">How reported rates are compiled</a></li>
             <li><a href="/tools/" className="text-teal-700 hover:underline">Calculators</a>, including the renewal offer checker, CMHC premium, and rent versus buy</li>
             <li><a href="/blog/" className="text-teal-700 hover:underline">Blog</a> for the weekly 5-year fixed roundup and Bank of Canada recaps</li>
+            <li>
+              Earlier monthly reports: the{" "}
+              <a href="/blog/below-the-line-mortgage-rate-report-november-2026/" className="text-teal-700 hover:underline">November 2026 rate report</a>
+              {" "}covers October 2026, and the{" "}
+              <a href="/blog/below-the-line-mortgage-rate-report-october-2026/" className="text-teal-700 hover:underline">October 2026 rate report</a>
+              {" "}is the edition before that.
+            </li>
             <li><a href="/author/andrew/" className="text-teal-700 hover:underline">Andrew</a>, the author of the guides and articles</li>
           </ul>
         </section>
