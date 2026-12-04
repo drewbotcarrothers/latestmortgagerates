@@ -8,6 +8,8 @@
  *   week, taken from the rate files the daily scrape commits
  * - data/rates.json — the current rate file, applied on top when it is newer
  *   than the stored snapshot for its week
+ * - data/community-weekly-medians.json plus src/data/community-rates.json —
+ *   weekly medians self-reported by borrowers (aggregates only, N >= 10)
  *
  * A week is Monday–Sunday. The point is the latest snapshot dated inside that
  * week. Missing weeks and missing series stay null. Nothing is interpolated,
@@ -15,6 +17,7 @@
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { loadCommunityWeekly, publishedMedian } from "./communityWeeklyHistory.mjs";
 
 export const HISTORY_PATH = "/mortgage-rate-history/";
 export const EMBED_PATH = "/embed/mortgage-rate-history/";
@@ -23,7 +26,7 @@ export const HISTORY_PAGE_URL = "https://latestmortgagerates.ca/mortgage-rate-hi
 export const EMBED_PAGE_URL = "https://latestmortgagerates.ca/embed/mortgage-rate-history/";
 export const CSV_URL = "https://latestmortgagerates.ca/data/mortgage-rate-history.csv";
 
-export const INSURED_HISTORY_LABEL = "Insured (under 20% down)";
+export const INSURED_HISTORY_LABEL = "Insured (<20% down)";
 export const UNINSURED_HISTORY_LABEL = "Uninsured (20%+ down)";
 
 export const BIG_FIVE = [
@@ -42,6 +45,14 @@ export const SERIES_KEYS = [
   "lowest_5y_variable_uninsured",
   "big_five_median_5y_fixed_posted",
   "big_bank_prime",
+];
+
+/** Borrower-reported columns, appended after source_note so older CSV readers keep working. */
+export const COMMUNITY_COLUMNS = [
+  { key: "reported_median_5y_fixed", csv: "reported_median_5y_fixed", label: "Borrower-reported median 5-year fixed" },
+  { key: "reported_n_5y_fixed", csv: "reported_n_5y_fixed", label: "N (5-year fixed)" },
+  { key: "reported_median_5y_variable", csv: "reported_median_5y_variable", label: "Borrower-reported median 5-year variable" },
+  { key: "reported_n_5y_variable", csv: "reported_n_5y_variable", label: "N (5-year variable)" },
 ];
 
 export const SERIES_META = [
@@ -430,13 +441,22 @@ export function csvEscape(value) {
 }
 
 export function toCsv(rows) {
-  const header = ["week_start", ...SERIES_META.map((series) => series.csv), "source_note"];
+  const header = [
+    "week_start",
+    ...SERIES_META.map((series) => series.csv),
+    "source_note",
+    ...COMMUNITY_COLUMNS.map((column) => column.csv),
+  ];
   const lines = [header.join(",")];
   for (const row of rows) {
     const cells = [
       row.week_start,
       ...SERIES_META.map((series) => formatSeriesNumber(row[series.key])),
       row.source_note,
+      formatSeriesNumber(row.reported_median_5y_fixed ?? null),
+      row.reported_n_5y_fixed ?? "",
+      formatSeriesNumber(row.reported_median_5y_variable ?? null),
+      row.reported_n_5y_variable ?? "",
     ];
     lines.push(cells.map(csvEscape).join(","));
   }
@@ -519,6 +539,27 @@ export function weeklyHistoryChartSvg(rows, options = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="100%" role="img" aria-label="Weekly Canadian mortgage rates. Each line is one series. A break means that week has no stored observation."><rect width="${width}" height="${height}" fill="#ffffff"></rect>${grid}${paths}${labels}</svg>`;
 }
 
+/**
+ * Add borrower-reported medians to the matching weeks. N is always shown.
+ * The median is blank below N = 10. Weeks outside the rate rows are dropped.
+ */
+export function attachCommunity(rows, weeks = []) {
+  const byWeek = new Map(weeks.map((week) => [week.week_start, week]));
+  return rows.map((row) => {
+    const week = byWeek.get(row.week_start);
+    if (!week) {
+      return { ...row, reported_median_5y_fixed: null, reported_n_5y_fixed: null, reported_median_5y_variable: null, reported_n_5y_variable: null };
+    }
+    return {
+      ...row,
+      reported_median_5y_fixed: publishedMedian(week.fixed_5y_n, week.fixed_5y_median),
+      reported_n_5y_fixed: week.fixed_5y_n,
+      reported_median_5y_variable: publishedMedian(week.variable_5y_n, week.variable_5y_median),
+      reported_n_5y_variable: week.variable_5y_n,
+    };
+  });
+}
+
 let cache;
 
 /** Weekly rows for the page, the embed, and the CSV. Reads committed data files only. */
@@ -530,7 +571,8 @@ export function loadWeeklyHistory() {
   const live = metricsFromRates(rates);
   const fileSnapshots = upsertSnapshot(stored.weeks ?? [], live);
   const dailyRows = Array.isArray(historical?.data) ? historical.data : [];
-  const rows = buildWeeklyRows({ fileSnapshots, dailyRows });
+  const community = loadCommunityWeekly();
+  const rows = attachCommunity(buildWeeklyRows({ fileSnapshots, dailyRows }), community.weeks);
   cache = {
     rows,
     lenders: lenderNames(rowsOf(rates)),
@@ -540,6 +582,8 @@ export function loadWeeklyHistory() {
     dailyCount: dailyRows.length,
     chartSvg: weeklyHistoryChartSvg(rows),
     embedSnippet: embedSnippet(),
+    communityAsOf: community.asOf,
+    communityWeeks: community.weeks.length,
     csv: toCsv(rows),
   };
   return cache;

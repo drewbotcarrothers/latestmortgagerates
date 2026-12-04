@@ -150,6 +150,9 @@ if (!historyBody.startsWith("week_start,lowest_5y_fixed_insured_under_20_down,")
 if (!historyBody.includes("big_five_median_5y_fixed_posted,big_bank_prime,source_note")) {
   fail("mortgage-rate-history.csv is missing series columns");
 }
+if (!historyBody.split("\n")[0].endsWith(",source_note,reported_median_5y_fixed,reported_n_5y_fixed,reported_median_5y_variable,reported_n_5y_variable")) {
+  fail("mortgage-rate-history.csv is missing the borrower-reported columns");
+}
 const historyRows = historyBody.trim().split("\n");
 if (historyRows.length < 2) fail("mortgage-rate-history.csv has no data rows");
 for (const loc of locs) {
