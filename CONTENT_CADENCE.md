@@ -26,3 +26,12 @@ Do not invent percentages. Pull live rates from `https://latestmortgagerates.ca/
 ## Featured
 
 Set `featured: true` on the newest / most important post(s). Unfeature stale weekly and prior-decision posts so the blog index highlights current rates and the latest BoC call.
+
+## Tuesdays and Fridays — data-led post
+
+- `category: "market"`, author `Andrew`. Literal `slug: "..."` in `src/content/blog.ts` (the sitemap reads literal slugs).
+- Build the numbers in a function, like `src/lib/dataLedPosts.ts`, from `loadWeeklyHistory()` (the `/mortgage-rate-history/` rows), `data/rates.json`, and `src/data/community-rates.json`. Do not type rates into the HTML. Set `updatedDate` from the data's as-of date, so the post shows a visible Updated date and refreshes with each deploy.
+- Pick the topic from Search Console: a query with impressions and an average position of about 5–40 that no indexed page answers with data. Do not write templated "X vs Y" pages or per-lender, per-city, or per-bank-pair posts.
+- Borrower-reported figures are aggregates only. Quote a median only when N is at least 10, and never name where reports were posted.
+- Use the labels "Insured (<20% down)" and "Uninsured (20%+ down)" (`&lt;` in HTML). No forecasts. Arithmetic scenarios must say they are not forecasts.
+- Link `/mortgage-rate-history/`, `/trends/`, the relevant rate table, and one calculator or guide. Add a test that checks the quoted numbers against the data files.
