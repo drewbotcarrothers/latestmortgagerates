@@ -20,6 +20,8 @@ export default function AboutPage() {
           <p className="text-slate-600 mt-2">Who runs this site, what it is for, and how the rate tables are built.</p>
           <p className="mt-3">
             <a href="/editorial-policy/" className="font-medium text-teal-700 hover:underline">Editorial policy</a>
+            {" · "}
+            <a href="/experts/" className="font-medium text-teal-700 hover:underline">Mortgage experts we follow</a>
           </p>
         </div>
       </header>

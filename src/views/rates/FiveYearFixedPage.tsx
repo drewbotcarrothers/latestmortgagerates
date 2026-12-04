@@ -15,6 +15,7 @@ import LenderLogo from "@/components/LenderLogo";
 import InsuranceStatusNote from "@/components/InsuranceStatusNote";
 import { INSURED_SHORT_LABEL, UNINSURED_SHORT_LABEL, mortgageTypeShortLabel } from "@/lib/mortgageTypeCopy";
 import DiscoveryLinks from "@/components/DiscoveryLinks";
+import IndexingLinks from "@/components/IndexingLinks";
 import RateAnswer from "@/components/RateAnswer";
 
 
@@ -80,6 +81,7 @@ export default function FiveYearFixedPage({ buildDateIso }: { buildDateIso: stri
 
         <div className="max-w-7xl mx-auto px-4 py-8">
           <DiscoveryLinks className="mb-6" />
+          <IndexingLinks className="mb-6" />
           <RateAnswer focus="fixed" />
           {/* Stats */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">

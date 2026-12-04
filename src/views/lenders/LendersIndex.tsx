@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { DISCOVERY_LINKS } from "@/lib/discoveryLinks";
+import IndexingLinks from "@/components/IndexingLinks";
 import { publishedRates } from "@/lib/publishedRates";
 import { INSURED_UNINSURED_EXPLANATION } from "@/lib/mortgageTypeCopy";
 
@@ -35,6 +36,7 @@ export default function LendersIndex() {
             <a href="/lenders/nesto/" className="text-teal-700 font-medium hover:underline"> nesto mortgage rates</a> and <a href="/lenders/cmls/" className="text-teal-700 font-medium hover:underline">CMLS mortgage rates</a> are broker-channel lenders; nesto has owned CMLS since June 2024.
             Home-equity lines are not rows in these mortgage tables. Read the <a href="/guides/heloc-rates-canada/" className="text-teal-700 font-medium hover:underline">HELOC rates guide</a>, then compare a closed term on the <a href="/rates/5-year-fixed/" className="text-teal-700 font-medium hover:underline">5-year fixed</a> or <a href="/rates/variable/" className="text-teal-700 font-medium hover:underline">variable</a> table.
           </p>
+          <IndexingLinks className="mt-3" />
           <ul className="mt-4 flex flex-wrap gap-3">
             {DISCOVERY_LINKS.map((link) => (
               <li key={link.href}>

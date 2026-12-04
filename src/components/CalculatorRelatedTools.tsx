@@ -1,5 +1,6 @@
 import RateHubLinks from "@/components/RateHubLinks";
 import { TOOL_LINKS, filterCurrent } from "@/lib/siteLinks";
+import IndexingLinks from "@/components/IndexingLinks";
 
 interface CalculatorRelatedToolsProps {
   currentTool?: string;
@@ -38,6 +39,10 @@ export default function CalculatorRelatedTools({
             </a>
           ))}
         </div>
+        <IndexingLinks
+          className="mt-4 text-sm"
+          currentPath={currentTool ? `${currentTool.replace(/\/$/, "")}/` : undefined}
+        />
         <p className="mt-4 text-sm">
           <a href="/tools/" className="text-teal-600 hover:underline font-medium">
             Browse all mortgage calculators →

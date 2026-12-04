@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import RateHubLinks from "@/components/RateHubLinks";
 import GuideCTA from "@/components/GuideCTA";
+import IndexingLinks from "@/components/IndexingLinks";
 import { lenderCountLabel } from "@/lib/lenderCount";
 
 
@@ -311,6 +312,10 @@ export default function ToolsPage() {
 
       <div className="max-w-7xl mx-auto px-4 pb-12 space-y-6">
         <GuideCTA variant="compact" utmMedium="cta_compact" utmContent="tool_index" />
+        <section className="card-default p-6">
+          <h2 className="mb-2 text-xl font-bold text-slate-900">Rate history, bank, and city pages</h2>
+          <IndexingLinks />
+        </section>
         <RateHubLinks
           title="Compare the rates behind these calculators"
           description="Use a payment or affordability estimate, then shop 5-year fixed, variable, insured, and uninsured rates."
