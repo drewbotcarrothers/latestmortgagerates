@@ -1,8 +1,8 @@
 {
-  "last_updated": "2026-12-07T10:52:49Z",
-  "total_rates": 283,
+  "last_updated": "2026-12-08T11:15:20Z",
+  "total_rates": 289,
   "total_lenders": 24,
-  "live_rates": 283,
+  "live_rates": 289,
   "fallback_rates": 0,
   "scrapers_run": 29,
   "scrapers_successful": 24,
@@ -39,203 +39,203 @@
       "lender": "rbc",
       "success": true,
       "rates_found": 11,
-      "duration": 0.23450613021850586,
+      "duration": 0.25615596771240234,
       "error": null
     },
     {
       "lender": "td",
       "success": true,
       "rates_found": 24,
-      "duration": 0.42754292488098145,
+      "duration": 0.5663430690765381,
       "error": null
     },
     {
       "lender": "bmo",
       "success": true,
       "rates_found": 10,
-      "duration": 0.7558457851409912,
+      "duration": 0.6557729244232178,
       "error": null
     },
     {
       "lender": "scotiabank",
       "success": true,
       "rates_found": 8,
-      "duration": 0.4162712097167969,
+      "duration": 0.38287878036499023,
       "error": null
     },
     {
       "lender": "cibc",
       "success": true,
       "rates_found": 11,
-      "duration": 0.7906386852264404,
+      "duration": 1.7686588764190674,
       "error": null
     },
     {
       "lender": "nationalbank",
       "success": true,
       "rates_found": 3,
-      "duration": 5.026582956314087,
+      "duration": 3.4833900928497314,
       "error": null
     },
     {
       "lender": "nesto",
       "success": true,
       "rates_found": 4,
-      "duration": 2.812295913696289,
+      "duration": 2.6380720138549805,
       "error": null
     },
     {
       "lender": "tangerine",
       "success": true,
       "rates_found": 16,
-      "duration": 4.887028932571411,
+      "duration": 3.338869333267212,
       "error": null
     },
     {
       "lender": "eqbank",
       "success": true,
       "rates_found": 0,
-      "duration": 0.09397459030151367,
+      "duration": 0.09452700614929199,
       "error": "skipped: EQ Bank no longer publishes direct mortgage rates"
     },
     {
       "lender": "simplii",
       "success": true,
       "rates_found": 5,
-      "duration": 2.2122018337249756,
+      "duration": 0.6178240776062012,
       "error": null
     },
     {
       "lender": "alterna",
       "success": true,
       "rates_found": 16,
-      "duration": 0.5789611339569092,
+      "duration": 0.30972981452941895,
       "error": null
     },
     {
       "lender": "wealthsimple",
       "success": true,
       "rates_found": 2,
-      "duration": 3.7462501525878906,
+      "duration": 3.607901096343994,
       "error": null
     },
     {
       "lender": "meridian",
       "success": true,
       "rates_found": 15,
-      "duration": 0.4173920154571533,
+      "duration": 0.38836121559143066,
       "error": null
     },
     {
       "lender": "desjardins",
       "success": true,
       "rates_found": 19,
-      "duration": 0.3667600154876709,
+      "duration": 0.3205409049987793,
       "error": null
     },
     {
       "lender": "vancity",
       "success": true,
       "rates_found": 3,
-      "duration": 0.569594144821167,
+      "duration": 1.0313339233398438,
       "error": null
     },
     {
       "lender": "coastcapital",
       "success": true,
       "rates_found": 4,
-      "duration": 0.4254128932952881,
+      "duration": 0.5536770820617676,
       "error": null
     },
     {
       "lender": "atb",
       "success": true,
       "rates_found": 26,
-      "duration": 0.2643918991088867,
+      "duration": 0.4448115825653076,
       "error": null
     },
     {
       "lender": "firstnational",
       "success": true,
       "rates_found": 28,
-      "duration": 4.319809198379517,
+      "duration": 4.242664813995361,
       "error": null
     },
     {
       "lender": "mcap",
       "success": true,
       "rates_found": 0,
-      "duration": 0.09102010726928711,
+      "duration": 0.09039998054504395,
       "error": "skipped: MCAP does not publish public consumer mortgage rates"
     },
     {
       "lender": "laurentian",
       "success": false,
       "rates_found": 0,
-      "duration": 4.496547222137451,
+      "duration": 4.516963958740234,
       "error": "Scraper returned no rates; previous rows will be kept"
     },
     {
       "lender": "manulife",
       "success": true,
-      "rates_found": 11,
-      "duration": 0.6184329986572266,
+      "rates_found": 17,
+      "duration": 0.7024388313293457,
       "error": null
     },
     {
       "lender": "rfa",
       "success": true,
       "rates_found": 11,
-      "duration": 0.8339419364929199,
+      "duration": 1.240492820739746,
       "error": null
     },
     {
       "lender": "cmls",
       "success": true,
       "rates_found": 16,
-      "duration": 0.32965993881225586,
+      "duration": 0.3317399024963379,
       "error": null
     },
     {
       "lender": "butlermortgage",
       "success": true,
       "rates_found": 9,
-      "duration": 0.242692232131958,
+      "duration": 0.30426692962646484,
       "error": null
     },
     {
       "lender": "streetcapital",
       "success": true,
       "rates_found": 0,
-      "duration": 0.09345626831054688,
+      "duration": 0.09692215919494629,
       "error": "skipped: Street Capital no longer publishes rates"
     },
     {
       "lender": "centum",
       "success": true,
       "rates_found": 0,
-      "duration": 0.08833909034729004,
+      "duration": 0.0885930061340332,
       "error": "skipped: Centum is a brokerage, not a direct lender"
     },
     {
       "lender": "truenorth",
       "success": true,
       "rates_found": 16,
-      "duration": 5.770248889923096,
+      "duration": 6.169466018676758,
       "error": null
     },
     {
       "lender": "equitable",
       "success": true,
       "rates_found": 5,
-      "duration": 0.6266188621520996,
+      "duration": 0.5381460189819336,
       "error": null
     },
     {
       "lender": "hometrust",
       "success": true,
       "rates_found": 10,
-      "duration": 1.4515941143035889,
+      "duration": 0.5079641342163086,
       "error": null
     }
   ]
