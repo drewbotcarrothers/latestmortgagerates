@@ -2,7 +2,7 @@ import { october2026Report } from "../lib/communityReportCopy";
 import { december2026Report } from "../lib/december2026Report";
 import { november2026Report } from "../lib/november2026Report";
 import { bondYieldsBlogPost } from "../lib/bondYieldArticle";
-import { fixedVariablePost, trendPost } from "../lib/dataLedPosts";
+import { fixedVariablePost, renewalRatesPost, trendPost } from "../lib/dataLedPosts";
 
 export interface BlogPost {
   slug: string;
@@ -29,8 +29,24 @@ const octoberReport = october2026Report();
 const bondPost = bondYieldsBlogPost();
 const trend = trendPost();
 const fixedVariable = fixedVariablePost();
+const renewalRates = renewalRatesPost();
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "mortgage-renewal-rates-december-2026",
+    title: renewalRates.title,
+    excerpt: renewalRates.excerpt,
+    content: renewalRates.content,
+    author: "Andrew",
+    authorTitle: "Rate Analyst",
+    date: renewalRates.date,
+    updatedDate: renewalRates.updatedDate,
+    category: "market",
+    tags: renewalRates.tags,
+    readTime: renewalRates.readTime,
+    featured: false,
+    image: "/logo.png",
+  },
   {
     slug: "fixed-or-variable-mortgage-december-2026",
     title: fixedVariable.title,
