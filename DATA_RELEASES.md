@@ -1,6 +1,6 @@
 # Monthly data release (draft plan)
 
-The rate-history dataset at `/mortgage-rate-history/` is the site's citable asset. The page, its CSV (`/data/mortgage-rate-history.csv`) and its Dataset schema rebuild on every deploy, including the twice-daily scrape deploy, so the "Updated" date tracks the latest snapshot.
+The rate-history dataset at `/mortgage-rate-history/` is the site's citable asset. The page, its CSV (`/data/mortgage-rate-history.csv`) and its Dataset schema rebuild on every deploy, including the once-daily scrape deploy at 6 AM ET, so the "Updated" date tracks the latest snapshot.
 
 The monthly release does not add a new data pipeline. It gives journalists, bloggers and AI answer engines a dated reason to cite the data once a month, on the same day as the Below-the-Line report.
 

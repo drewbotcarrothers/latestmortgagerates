@@ -1,6 +1,6 @@
 # Scraper Status — September 14, 2026
 
-Live vs fallback still changes with each twice-daily run. This note covers **Big 5 live accuracy** after the first-party API work.
+Live vs fallback still changes with each run (once daily at 6 AM ET). This note covers **Big 5 live accuracy** after the first-party API work.
 
 ## Big 5 (this task)
 

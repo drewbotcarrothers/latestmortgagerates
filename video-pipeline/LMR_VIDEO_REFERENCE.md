@@ -393,7 +393,7 @@ An **8-9 minute** Monday show: **"Canada's Lowest Mortgage Rates This Week."** I
 
 | Item | Standard (D2: confirmed) | Rationale |
 |------|----------------|-----------|
-| Data freeze | **Monday**, the latest scrape committed to `master` **before 9:00 AM ET** | The scrape runs on the self-hosted Mac runner (`runs-on: [self-hosted, macOS, lmr-home]`, runner name `andrews-mbp-lmr`). Cron `0 11 * * *` and `0 23 * * *` UTC (7 AM / 7 PM EDT; the workflow comment says "6 AM / 6 PM EST"). Recent auto-update commits landed around 06:00 ET, with some off-schedule runs (e.g. 2026-09-25 11:39 UTC). Always record the exact `scraped_at` used. Video automation itself runs on the box (D12) |
+| Data freeze | **Monday**, the latest scrape committed to `master` **before 9:00 AM ET** | The scrape runs on the self-hosted Mac runner (`runs-on: [self-hosted, macOS, lmr-home]`, runner name `andrews-mbp-lmr`). Cron `0 11 * * *` UTC, once daily at 6 AM ET. Recent auto-update commits landed around 06:00 ET, with some off-schedule runs (e.g. 2026-09-25 11:39 UTC). Always record the exact `scraped_at` used. Video automation itself runs on the box (D12) |
 | Long-form publish | **Monday 12:00 PM ET** | Same day as the blog roundup. Midday ET catches Canadian lunch-break viewing and the afternoon Pacific audience. Leaves 3 h for build + QA after the freeze |
 | Short publish | **Tuesday 2:00 PM ET** (≈ 26 h later, inside the 24-48 h window) | Mirrors StockSummarizer §7.5 |
 | Holiday Mondays | Publish Tuesday 12:00 PM ET (e.g. Thanksgiving **Mon Oct 12, 2026**) | |
@@ -403,7 +403,7 @@ An **8-9 minute** Monday show: **"Canada's Lowest Mortgage Rates This Week."** I
 
 1. **Pull the snapshot.** `data/rates.json` from `origin/master` (or live `https://latestmortgagerates.ca/rates.json`; both had 230 rows on 2026-09-27). Record the commit SHA and the max `scraped_at`.
    - **Normalise timestamps:** `scraped_at` mixes offsets (`2026-09-26T06:00:47-04:00`) and naive/UTC values (`2026-09-26T10:02:10+00:00`). Convert all to America/Toronto.
-2. **Pull the comparison snapshot** for week-over-week (WoW): the `data/rates.json` from the last commit **on or before the same time 7 days earlier**, e.g. `git log -1 --before="2026-09-21 09:00 -0400" --format=%H -- data/rates.json`, then `git show <sha>:data/rates.json`. The rates auto-commit twice daily, so git history is a free per-lender, per-term archive. `data/historical_rates.json` is **not** enough: it only stores daily best/avg for fixed/variable × insured/uninsured **with no term split** (fields like `fixed_uninsured_best_rate`), and only 90 days.
+2. **Pull the comparison snapshot** for week-over-week (WoW): the `data/rates.json` from the last commit **on or before the same time 7 days earlier**, e.g. `git log -1 --before="2026-09-21 09:00 -0400" --format=%H -- data/rates.json`, then `git show <sha>:data/rates.json`. The rates auto-commit once daily at 6 AM ET, so git history is a free per-lender, per-term archive. `data/historical_rates.json` is **not** enough: it only stores daily best/avg for fixed/variable × insured/uninsured **with no term split** (fields like `fixed_uninsured_best_rate`), and only 90 days.
 3. **Exclude rows that must never appear on camera (D4, §13.1):**
    - `mortgage_type == "insurable"` (1 row on 2026-09-26, Manulife).
    - **Estimated rates:** nesto rows with `raw_data.rate_type == "estimated_uninsured"`, and True North `uninsured` rows (the scraper derives them as the insured "from" rate + 0.20). Keep excluding them until the scrapers are fixed.
@@ -518,7 +518,7 @@ Timings are targets. Sections **shrink with N and with merges** (§5.3a). The ti
 | B | 5:43-6:18 | **Big 5 vs the best** | `comparison` card: lowest Big-5 5-yr fixed vs overall best, then `stat_card` "≈ ${X}/month on $500,000, 25-yr amortization" (calculator formula) | "If you only ask your big bank, here's what that could cost: {Big-5 lender} at {rate} vs {best} at {rate}. That's about {X} dollars a month on a five-hundred-thousand-dollar mortgage." |
 | F | 6:18-6:53 | **Fixed vs variable, and prime** | `comparison` card: best 5-yr fixed vs best 5-yr variable. Chip: "Prime 4.45% · BoC 2.25% · next decision {date}" (prime confirmed this week) | "Variable is {x} points below fixed this week. With prime at {p}, the best variable works out to prime minus {s}. The next Bank of Canada decision is {date}." **⏸ break 3 ≈ 6:53** |
 | R | 6:53-7:19 | Recap: lowest per term | 3-row `data_table`: best 5-yr / 3-yr / 1-yr (fixed & variable, labelled) | "Quick recap. Lowest 5-year: {…}. 3-year: {…}. 1-year: {…}." |
-| C | 7:19-7:39 | CTA | `hero_title` "latestmortgagerates.ca", subtitle "Full rate board · 10 free calculators", **hero logo**; then chip "Free: Mortgage Renewal Calculator" | "Compare every lender, updated twice daily, at latestmortgagerates.ca. Renewing? Run the renewal calculator. Link below." |
+| C | 7:19-7:39 | CTA | `hero_title` "latestmortgagerates.ca", subtitle "Full rate board · 10 free calculators", **hero logo**; then chip "Free: Mortgage Renewal Calculator" | "Compare every lender, updated once daily at 6 AM ET, at latestmortgagerates.ca. Renewing? Run the renewal calculator. Link below." |
 | D | 7:39-7:47 | Disclaimer | `text_card` with the §3.8 disclaimer text + as-of timestamp | "Rates change fast, so always confirm with the lender. This is educational, not financial advice." |
 | E | 7:47-8:07 | End screen (20 s) | Clean white card with space for 2 video elements + subscribe | (silent, or a single line: "Watch last week's show or our renewal calculator walkthrough next.") |
 
@@ -880,7 +880,7 @@ Per YouTube Help (answer 13861714): test **up to 3** thumbnails, titles, or titl
 
 ```
 {Line 1: hook sentence with the headline number + date, ≤ 110 chars}
-Compare every lender, updated twice daily → https://latestmortgagerates.ca/?utm_source=youtube&utm_medium=video&utm_campaign={series}&utm_content={yyyy-mm-dd}-desc
+Compare every lender, updated once daily at 6 AM ET → https://latestmortgagerates.ca/?utm_source=youtube&utm_medium=video&utm_campaign={series}&utm_content={yyyy-mm-dd}-desc
 
 📘 The Guide to Getting the Best Deal on Your Next Mortgage (negotiation scripts, renewal playbook):
 https://latestmortgagerates.ca/mortgage-guide/?ref=youtube&utm_source=youtube&utm_medium=video&utm_campaign={series}&utm_content={yyyy-mm-dd}-guide
@@ -941,7 +941,7 @@ Hashtags: max 3 (YouTube shows the first 3 above the title). Weekly `#MortgageRa
 - **End screen (last 20 s):** element 1 "Best for viewer". Element 2 = the relevant series playlist (weekly → the Weekly playlist; news → the latest weekly; tool → the next tool in production order). A subscribe button. **After YPP (§4.4):** add an external website element to `/mortgage-guide/?ref=youtube&utm_…-endscreen` (needs YPP + latestmortgagerates.ca as the associated website).
 - **Cards (≤ 3):** weekly → the renewal tool demo at the recap, the latest BoC video at the variable section. News → the latest weekly at the fixed-rate segment, the stress-test demo at "what to do". Tool → the related tool demo.
 - **Pinned comment templates:**
-  - Weekly: "Which rate are you watching this week: 5-year fixed or variable? 👇 Full board (updated twice daily): latestmortgagerates.ca/rates/5-year-fixed/?utm_source=youtube&utm_medium=video&utm_campaign=weekly-rates&utm_content={date}-pinned"
+  - Weekly: "Which rate are you watching this week: 5-year fixed or variable? 👇 Full board (updated once daily at 6 AM ET): latestmortgagerates.ca/rates/5-year-fixed/?utm_source=youtube&utm_medium=video&utm_campaign=weekly-rates&utm_content={date}-pinned"
   - News: "Next Bank of Canada decision: {date}. Are you renewing before then? Compare rates: …&utm_campaign=rate-news…"
   - Tool: "Try it with your own numbers (free, no sign-up): latestmortgagerates.ca/tools/{slug}/?utm_…&utm_campaign=tool-demo…"
   - Short: "Full breakdown: '{long-form title}', tap the related video above. All rates: latestmortgagerates.ca" (plain text. Shorts links aren't clickable)
@@ -969,7 +969,7 @@ Example: `https://latestmortgagerates.ca/mortgage-guide/?ref=youtube&utm_source=
 
 | Stage | Exists today | Missing / to build |
 |------|--------------|--------------------|
-| **Data** | Daily scrape on the self-hosted Mac runner `andrews-mbp-lmr` (labels `self-hosted, macOS, lmr-home`), workflow `scrape-and-deploy.yml`, twice daily. Auto-commits `data/rates.json` to `master`. Live `https://latestmortgagerates.ca/rates.json` (230 rows). Builder data fallbacks: live full → live slim → local `data/rates.json` → GitHub via `gh` | Weekly WoW snapshot pull from git history. Exclusions (insurable, estimated, fallback, posted/open). Merge rule + N = min(5, available). Single-lender and skip handling. † flags for defaulted labels. Timestamp normalisation. 8-week trend series. A `weekly_rankings_*.json` artifact |
+| **Data** | Daily scrape on the self-hosted Mac runner `andrews-mbp-lmr` (labels `self-hosted, macOS, lmr-home`), workflow `scrape-and-deploy.yml`, once daily at 6 AM ET. Auto-commits `data/rates.json` to `master`. Live `https://latestmortgagerates.ca/rates.json` (230 rows). Builder data fallbacks: live full → live slim → local `data/rates.json` → GitHub via `gh` | Weekly WoW snapshot pull from git history. Exclusions (insurable, estimated, fallback, posted/open). Merge rule + N = min(5, available). Single-lender and skip handling. † flags for defaulted labels. Timestamp normalisation. 8-week trend series. A `weekly_rankings_*.json` artifact |
 | **Script** | `build_script_sections()` in `build_top5_by_term.py` (3 terms: 5y fixed, 5y variable, 3y fixed + Big-5 gap + CTA) | Dynamic section template (§5.3a, §5.5) incl. trend, Big-5 and fixed-vs-variable segments and ⏸ break markers. Hook formula rotation. Concise VO (top 3 + insight). Interludes. News/tool script templates |
 | **VO** | edge-tts AndrewNeural +12% per section. VTT word timings → `captions.json`. ffmpeg concat → `narration_full.mp3` | Caption **display-numeral rewrite** + **sentence-boundary chunking** (`pageBreakAfter`). Pronunciation substitutions |
 | **Render** | Remotion Explainer via `npx remotion render`, 1920×1080, `data_table`/`hero_title`/`stat_card`/`comparison`/`text_card` cuts, logo hero/badge | Caption settings fixed to the SS values (56px, 0.015em, 0.95). Grok image cuts. 4-column WoW table. `styles/latestmortgagerates.yaml`. **The 9:16 Short renderer** (port `render_short.py`). Screen-demo compose for tools |
@@ -983,7 +983,7 @@ Example: `https://latestmortgagerates.ca/mortgage-guide/?ref=youtube&utm_source=
 ```mermaid
 flowchart TD
   subgraph MAC["Andrew's Mac (self-hosted runner andrews-mbp-lmr)"]
-    S1[scrape-and-deploy.yml<br/>cron 11:00 & 23:00 UTC] --> S2[(data/rates.json<br/>auto-commit to master)]
+    S1[scrape-and-deploy.yml<br/>cron 11:00 UTC, once daily at 6 AM ET] --> S2[(data/rates.json<br/>auto-commit to master)]
   end
   S2 --> D1[Data step<br/>exclusions + merge rule + WoW from git history]
   S2 -.live.-> L1[latestmortgagerates.ca/rates.json]

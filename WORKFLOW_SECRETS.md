@@ -27,7 +27,7 @@ The following secrets are **REQUIRED** for the scrape-and-deploy workflow to fun
 
 **Scrape Rates & Deploy** runs on Andrew’s home Mac (`runs-on: [self-hosted, macOS, lmr-home]`). BMO still fingerprint-blocks Chromium and curl from that residential IP; Safari loads. The scraper uses Safari TLS impersonation (`curl_cffi`) against BMO’s public-data JSON, then Playwright WebKit. A paid proxy is **not** required.
 
-See **`RUNNER.md`** for labels, keeping the Mac awake at 6 AM / 6 PM Eastern, public-repo security (never `pull_request` + self-hosted), and how to re-run via `workflow_dispatch`.
+See **`RUNNER.md`** for labels, keeping the Mac awake once daily at 6 AM ET, public-repo security (never `pull_request` + self-hosted), and how to re-run via `workflow_dispatch`.
 
 ### Scraper proxy secrets (OPTIONAL fallback)
 

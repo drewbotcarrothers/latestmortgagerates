@@ -13,7 +13,7 @@ Astro website for comparing Canadian mortgage rates from major banks, credit uni
 - Responsive design with Tailwind CSS
 - Fully automated deployment via GitHub Actions
 
-Rates are scraped twice daily from first-party bank sources. CIBC, TD, and Scotiabank use official public rate APIs; RBC uses first-party HTML. **BMO’s public page is blocked from GitHub Actions / datacenter IPs** — the scrape job runs on the self-hosted Mac runner `lmr-home` (see `RUNNER.md`). EQ Bank, MCAP, Street Capital, and Centum are not shown as direct lenders (no public consumer rates, wholesale-only, or retired).
+Rates are scraped once daily at 6 AM ET from first-party bank sources. CIBC, TD, and Scotiabank use official public rate APIs; RBC uses first-party HTML. **BMO’s public page is blocked from GitHub Actions / datacenter IPs** — the scrape job runs on the self-hosted Mac runner `lmr-home` (see `RUNNER.md`). EQ Bank, MCAP, Street Capital, and Centum are not shown as direct lenders (no public consumer rates, wholesale-only, or retired).
 
 ## Tech Stack
 
