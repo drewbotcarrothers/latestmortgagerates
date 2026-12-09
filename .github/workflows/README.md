@@ -7,7 +7,7 @@ This directory contains all GitHub Actions workflows for the LatestMortgageRates
 | Workflow | File | Trigger | Purpose |
 |----------|------|---------|---------|
 | **CI/CD Pipeline** | `ci-cd.yml` | Push to master, PRs | Lint, build, and deploy on code changes |
-| **Scrape & Deploy** | `scrape-and-deploy.yml` | Schedule (2x/day), manual — **self-hosted `lmr-home` Mac only** (no `pull_request`) | Scrape rates, commit changes, auto-deploy |
+| **Scrape & Deploy** | `scrape-and-deploy.yml` | Schedule (once daily at 6 AM ET), manual — **self-hosted `lmr-home` Mac only** (no `pull_request`) | Scrape rates, commit changes, auto-deploy |
 | **Post to Social** | `post-to-social.yml` | Schedule (daily), push of `src/content/blog.ts` to master, manual | Rate tweets plus blog amplify to X/Facebook |
 | **Send Email Alerts** | `send-email-alerts.yml` | Schedule (daily/weekly/monthly), manual | Send subscriber email alerts |
 
@@ -44,7 +44,7 @@ By default the script submits every URL in the built sitemap (`dist/sitemap-inde
 **Runner**: Self-hosted home Mac — `[self-hosted, macOS, lmr-home]` (Canadian residential ISP IP for live BMO). See `RUNNER.md`. **Do not add `pull_request` triggers** (public repo + self-hosted).
 
 **Triggers** (keep these only):
-- Schedule: 6:00 AM EST and 6:00 PM EST (11:00 & 23:00 UTC) — Mac must be awake
+- Schedule: once daily at 6 AM ET (11:00 UTC) — Mac must be awake
 - Manual `workflow_dispatch`
 
 **Jobs**:

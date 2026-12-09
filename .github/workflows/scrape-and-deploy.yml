@@ -3,7 +3,6 @@ name: Scrape Rates & Deploy
 on:
   schedule:
     - cron: '0 11 * * *'  # 6 AM EST
-    - cron: '0 23 * * *'  # 6 PM EST
   workflow_dispatch:
 
 env:

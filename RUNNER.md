@@ -80,12 +80,11 @@ Then restart the runner.
 
 ## Keep the Mac awake for cron
 
-Scheduled runs (UTC):
+The lender-page rate scrape runs once daily at 6 AM ET (UTC):
 
-- `0 11 * * *` → **6:00 AM Eastern**
-- `0 23 * * *` → **6:00 PM Eastern**
+- `0 11 * * *` → **6:00 AM ET**
 
-The Mac must be **powered on, awake, and connected to the internet** at those times, with the GitHub Actions runner app/service running. Sleep, lid-close sleep, or a stopped runner means the cron job never starts (GitHub does not retry missed `schedule` events).
+The Mac must be **powered on, awake, and connected to the internet** at that time, with the GitHub Actions runner app/service running. Sleep, lid-close sleep, or a stopped runner means the cron job never starts (GitHub does not retry missed `schedule` events).
 
 Practical options:
 
@@ -103,7 +102,7 @@ A pull request from a fork can run untrusted workflow YAML. On a self-hosted run
 
 Keep scrape triggers as they are today:
 
-- `schedule` (twice daily)
+- `schedule` (once daily at 6 AM ET)
 - `workflow_dispatch` (manual)
 
 Do not commit runner registration tokens or any other secrets.
