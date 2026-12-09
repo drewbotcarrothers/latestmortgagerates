@@ -68,7 +68,7 @@ describe("trust pages and search metadata", () => {
     assert.match(policy, /contact@latestmortgagerates\.ca/);
     assert.match(policy, /Independence/);
     assert.match(policy, /fact-check|Fact-checking/i);
-    assert.match(policy, /twice a day/i);
+    assert.match(policy, /once a day, each morning, around 6 AM ET/i);
     assert.match(policy, /Advertising and affiliate disclosure/);
     assert.match(policy, /Bank of Canada/);
     assert.ok(editorialWordCount(editorialPolicySections) >= 400);
@@ -77,7 +77,7 @@ describe("trust pages and search metadata", () => {
 
   it("states the borrower-reported rules on the methodology page", () => {
     const page = read("src/views/community/MethodologyPage.tsx");
-    assert.match(page, /twice a day/i);
+    assert.match(page, /once a day, each morning, around 6 AM ET/i);
     assert.match(page, /N is shown/);
     assert.match(page, /publicMinN/);
     assert.match(page, /0\.05/);

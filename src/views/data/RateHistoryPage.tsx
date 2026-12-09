@@ -123,7 +123,7 @@ export default function RateHistoryPage({ history }: { history: RateHistoryInput
       <section>
         <h2 className="text-2xl font-bold text-slate-900">How this series is built</h2>
         <p className="mt-3">
-          Lender websites are scraped twice a day, once in the morning and once in the evening, Eastern time. A lender counts toward a week&apos;s lowest rate only when that snapshot includes a 5-year rate for the product. If a page fails, that lender is missing until the next successful read. The current rate file includes {history.lenders.length} lenders: {history.lenders.join(", ")}.
+          Lender websites are scraped once a day, each morning, around 6 AM ET. A lender counts toward a week&apos;s lowest rate only when that snapshot includes a 5-year rate for the product. If a page fails, that lender is missing until the next successful read. The current rate file includes {history.lenders.length} lenders: {history.lenders.join(", ")}.
         </p>
         <p className="mt-3">
           Lowest is the minimum advertised rate among rows with a 60-month term, that rate type, and that insurance status. {INSURED_HISTORY_LABEL} is a mortgage with less than 20% down. {UNINSURED_HISTORY_LABEL} is 20% or more down. The series does not treat a missing insurance status as either one.
@@ -255,7 +255,7 @@ export default function RateHistoryPage({ history }: { history: RateHistoryInput
           <a href="/data/mortgage-rate-history.csv" className="font-medium text-teal-700 hover:underline">
             Download the weekly CSV
           </a>
-          . Columns are week_start, each series, a source note, then the borrower-reported medians and their N. The file is rebuilt on every site build, including the twice-daily scrape deploy. Empty cells are blank, not zero.
+          . Columns are week_start, each series, a source note, then the borrower-reported medians and their N. The file is rebuilt on every site build, including the once-daily morning scrape around 6 AM ET. Empty cells are blank, not zero.
         </p>
       </section>
 

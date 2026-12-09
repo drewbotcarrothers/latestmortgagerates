@@ -132,7 +132,7 @@ function jsonApiFiles() {
         copyFileSync(join(root, "data/metadata.json"), join(out, "metadata.json"));
 
         // Rebuilt every deploy from the committed snapshots, so the CSV tracks
-        // the twice-daily scrape without a hand-edited file.
+        // the once-daily morning scrape without a hand-edited file.
         const dataOut = join(out, "data");
         mkdirSync(dataOut, { recursive: true });
         writeFlatFile(dataOut, "mortgage-rate-history.csv", mortgageRateHistoryCsv());

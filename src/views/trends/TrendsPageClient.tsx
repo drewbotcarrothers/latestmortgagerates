@@ -102,8 +102,8 @@ export default function TrendsPageClient() {
                 <p className="text-sm text-slate-500">All terms and types monitored</p>
               </div>
               <div className="p-4 bg-slate-50 rounded-lg">
-                <p className="font-semibold text-slate-900">2x Daily</p>
-                <p className="text-sm text-slate-500">Updated at 6 AM & 6 PM EST</p>
+                <p className="font-semibold text-slate-900">Once a day</p>
+                <p className="text-sm text-slate-500">Each morning, around 6 AM ET</p>
               </div>
               <div className="p-4 bg-slate-50 rounded-lg">
                 <p className="font-semibold text-slate-900">Historical</p>
