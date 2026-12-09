@@ -13,12 +13,16 @@
 import { loadWeeklyHistory } from "./weeklyRateHistory.mjs";
 import { communityRates, PUBLIC_MIN_N } from "./communityRates";
 import { calculateMonthlyPayment } from "./mortgageMath";
-import { formatCad, formatLongDate, formatPct } from "./dataFormat";
+import { formatCad, formatLongDate, formatPct, latestScrapeDate } from "./dataFormat";
+import { publishedRates } from "./publishedRates";
 
 export const TREND_SLUG = "canadian-mortgage-rate-trend-2026";
 export const FIXED_VARIABLE_SLUG = "fixed-or-variable-mortgage-december-2026";
 /** First publish date. The Updated date comes from the data. */
 export const DATA_LED_PUBLISH_DATE = "2026-12-04";
+export const RENEWAL_SLUG = "mortgage-renewal-rates-december-2026";
+/** First publish date of the renewal post. The Updated date comes from the data. */
+export const RENEWAL_PUBLISH_DATE = "2026-12-08";
 
 const INSURED = "Insured (&lt;20% down)";
 const UNINSURED = "Uninsured (20%+ down)";
@@ -343,6 +347,255 @@ export function fixedVariablePost(): DataLedPost {
     excerpt,
     content,
     date: DATA_LED_PUBLISH_DATE,
+    updatedDate,
+    tags,
+    readTime: readTime(content),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Post 3: current mortgage renewal rates, by term
+// ---------------------------------------------------------------------------
+
+const BIG_FIVE_SLUGS = ["td", "rbc", "cibc", "bmo", "scotiabank"];
+/** Renewal example: balance left and amortization left at a typical first renewal. */
+export const RENEWAL_BALANCE = 400_000;
+export const RENEWAL_YEARS_LEFT = 20;
+
+export interface RenewalTerm {
+  label: string;
+  termMonths: number;
+  rateType: "fixed" | "variable";
+}
+
+export const RENEWAL_TERMS: RenewalTerm[] = [
+  { label: "1-year fixed", termMonths: 12, rateType: "fixed" },
+  { label: "2-year fixed", termMonths: 24, rateType: "fixed" },
+  { label: "3-year fixed", termMonths: 36, rateType: "fixed" },
+  { label: "4-year fixed", termMonths: 48, rateType: "fixed" },
+  { label: "5-year fixed", termMonths: 60, rateType: "fixed" },
+  { label: "5-year variable", termMonths: 60, rateType: "variable" },
+];
+
+interface RateRow {
+  lender_slug?: string;
+  term_months: number;
+  rate_type: string;
+  rate: number;
+  mortgage_type?: string | null;
+  posted_rate?: number | null;
+  scraped_at?: string | null;
+}
+
+export interface RenewalTermRow extends RenewalTerm {
+  lowestInsured: number | null;
+  lowestUninsured: number | null;
+  lenders: number;
+  /** Median of one posted rate per Big Five bank, the same rule the rate history uses for 5-year fixed. */
+  bigFivePosted: number | null;
+  bigFiveBanks: number;
+}
+
+function medianOf(values: number[]): number | null {
+  if (!values.length) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  if (sorted.length % 2 === 1) return sorted[mid];
+  return Math.round(((sorted[mid - 1] + sorted[mid]) / 2) * 10000) / 10000;
+}
+
+function minOf(values: number[]): number | null {
+  return values.length ? Math.min(...values) : null;
+}
+
+/** Lowest advertised rate per term and group, and the Big Five posted median, from today's rate file. */
+export function renewalTermRows(rates: readonly RateRow[] = publishedRates as RateRow[]): RenewalTermRow[] {
+  return RENEWAL_TERMS.map((term) => {
+    const rows = rates.filter(
+      (row) => Number(row.term_months) === term.termMonths && row.rate_type === term.rateType && row.rate > 0,
+    );
+    const posted: number[] = [];
+    for (const slug of BIG_FIVE_SLUGS) {
+      const bankRows = rows.filter((row) => row.lender_slug === slug && (row.posted_rate ?? 0) > 0);
+      if (!bankRows.length) continue;
+      const uninsured = bankRows.filter((row) => row.mortgage_type === "uninsured");
+      const pool = uninsured.length ? uninsured : bankRows;
+      posted.push([...pool].sort((a, b) => a.rate - b.rate)[0].posted_rate as number);
+    }
+    return {
+      ...term,
+      lowestInsured: minOf(rows.filter((row) => row.mortgage_type === "insured").map((row) => row.rate)),
+      lowestUninsured: minOf(rows.filter((row) => row.mortgage_type === "uninsured").map((row) => row.rate)),
+      lenders: new Set(rows.map((row) => row.lender_slug).filter(Boolean)).size,
+      bigFivePosted: medianOf(posted),
+      bigFiveBanks: posted.length,
+    };
+  });
+}
+
+export interface ReportedCell {
+  median: number | null;
+  n: number;
+}
+
+/** Borrower-reported 30-day median for one term and group. Median is null below N = 10. */
+export function reportedCell(
+  termMonths: number,
+  rateType: "fixed" | "variable",
+  insured: "insured" | "uninsured" | "all",
+  payload = communityRates,
+): ReportedCell {
+  const cell = payload.distributions.find(
+    (item) => item.termMonths === termMonths && item.rateType === rateType && item.insured === insured,
+  );
+  const n = cell?.n ?? 0;
+  return { median: cell && n >= PUBLIC_MIN_N ? cell.median : null, n };
+}
+
+function reportedText(cell: ReportedCell): string {
+  return cell.median == null ? "—" : `${formatPct(cell.median)} (N = ${cell.n})`;
+}
+
+export function renewalRatesPost(): DataLedPost {
+  const terms = renewalTermRows();
+  const dataDate = latestScrapeDate(publishedRates as RateRow[]);
+  const { rows } = historyRows();
+  const window = completeWeeks(rows);
+  const asOf = dataDate ?? null;
+  const asOfLabel = asOf ? formatLongDate(asOf) : "the latest snapshot";
+  const updatedDate = laterOf(RENEWAL_PUBLISH_DATE, asOf);
+  const reportWindow = communityRates.windows["30d"];
+  const reportRange = `${formatLongDate(reportWindow.from)} to ${formatLongDate(reportWindow.to)}`;
+  const title = "Current mortgage renewal rates in Canada: December 2026 numbers by term";
+  const tags = ["mortgage renewal", "renewal rates", "3-year fixed", "5-year fixed", "posted rates"];
+
+  const five = terms.find((term) => term.termMonths === 60 && term.rateType === "fixed");
+  const three = terms.find((term) => term.termMonths === 36 && term.rateType === "fixed");
+  const fiveReported = reportedCell(60, "fixed", "all");
+  const threeReported = reportedCell(36, "fixed", "all");
+
+  if (!five || five.bigFivePosted == null || five.lowestUninsured == null || !three || three.bigFivePosted == null) {
+    return {
+      slug: RENEWAL_SLUG,
+      title,
+      excerpt: "Renewal rates by term are published when the rate file has today's posted and advertised rates.",
+      content: `<p class="mb-4">Compare a renewal offer on the <a href="/rates/5-year-fixed/">5-year fixed</a> table and the <a href="/mortgage-rate-history/">mortgage rate history</a>.</p>`,
+      date: RENEWAL_PUBLISH_DATE,
+      updatedDate,
+      tags,
+      readTime: 3,
+    };
+  }
+
+  const pay = (rate: number) => calculateMonthlyPayment(RENEWAL_BALANCE, rate, RENEWAL_YEARS_LEFT);
+  const postedGap5 = five.bigFivePosted - five.lowestUninsured;
+  const postedGap3 = three.bigFivePosted - (three.lowestUninsured ?? three.bigFivePosted);
+  const payPosted = pay(five.bigFivePosted);
+  const payLowest = pay(five.lowestUninsured);
+  const payReported = fiveReported.median != null ? pay(fiveReported.median) : null;
+
+  const termRows = terms
+    .map(
+      (term) =>
+        `<tr><td>${term.label}</td><td>${formatPct(term.lowestInsured)}</td><td>${formatPct(term.lowestUninsured)}</td><td>${formatPct(term.bigFivePosted)}${term.bigFiveBanks && term.bigFiveBanks < 5 ? ` (${term.bigFiveBanks} of 5 banks)` : ""}</td><td>${term.lenders}</td></tr>`,
+    )
+    .join("");
+
+  const reportedRows = terms
+    .map((term) => {
+      const ins = reportedCell(term.termMonths, term.rateType, "insured");
+      const unins = reportedCell(term.termMonths, term.rateType, "uninsured");
+      const all = reportedCell(term.termMonths, term.rateType, "all");
+      return `<tr><td>${term.label}</td><td>${reportedText(ins)}</td><td>${reportedText(unins)}</td><td>${reportedText(all)}</td></tr>`;
+    })
+    .join("");
+
+  const recent = window.slice(-6);
+  const weeklyRows = recent
+    .map((row) => {
+      const reported = reportedWeeks().find((week) => week.weekStarting === row.week_start);
+      const reportedFixed = reported?.fixed != null ? `${formatPct(reported.fixed)} (N = ${reported.fixedN})` : "—";
+      return `<tr><td>${formatLongDate(row.week_start)}</td><td>${formatPct(row.lowest_5y_fixed_insured)}</td><td>${formatPct(row.lowest_5y_fixed_uninsured)}</td><td>${formatPct(row.big_five_median_5y_fixed_posted)}</td><td>${reportedFixed}</td></tr>`;
+    })
+    .join("");
+  const firstRecent = recent[0];
+  const lastRecent = recent[recent.length - 1];
+  const moved = (from: number, to: number) =>
+    Math.abs(to - from) < 0.005 ? `stayed at ${formatPct(to)}` : `went ${signedPts(to - from)}, from ${formatPct(from)} to ${formatPct(to)}`;
+  const recentLine =
+    firstRecent && lastRecent && firstRecent !== lastRecent
+      ? `<p class="mb-4">Over these ${recent.length} weeks the lowest 5-year fixed for ${UNINSURED} borrowers ${moved(firstRecent.lowest_5y_fixed_uninsured as number, lastRecent.lowest_5y_fixed_uninsured as number)}, and the Big Five posted median ${moved(firstRecent.big_five_median_5y_fixed_posted as number, lastRecent.big_five_median_5y_fixed_posted as number)}. The full weekly series${rows[0] ? ` from the week of ${formatLongDate(rows[0].week_start)}` : ""} is on the <a href="/mortgage-rate-history/">mortgage rate history</a> page.</p>`
+      : "";
+
+  const reportedFiveLine =
+    fiveReported.median != null && payReported != null
+      ? ` At the borrower-reported 30-day median 5-year fixed of ${formatPct(fiveReported.median)} (N = ${fiveReported.n}), it is ${formatCad(payReported)}, or ${formatCad(payPosted - payReported)} a month less than the posted median.`
+      : "";
+  const reportedThreeLine =
+    threeReported.median != null
+      ? ` Borrowers self-reported a median 3-year fixed of ${formatPct(threeReported.median)} (N = ${threeReported.n}) over the same 30 days.`
+      : "";
+
+  const excerpt = `As of ${asOfLabel}, the Big Five banks' median posted 5-year fixed is ${formatPct(five.bigFivePosted)}, while the lowest advertised 5-year fixed is ${formatPct(five.lowestInsured)} for ${INSURED.replace("&lt;", "<")} borrowers and ${formatPct(five.lowestUninsured)} for ${UNINSURED} borrowers. Here are renewal rates for every common term, what borrowers report actually getting, and what the gap costs a month.`;
+
+  const content = `<p class="mb-4"><strong>Rates as of ${asOfLabel}.</strong> This post is rebuilt from the site's rate files on every deploy. Advertised and posted rates come from the same daily scrape as the <a href="/rates/5-year-fixed/">rate tables</a>. Borrower figures are medians of rates ${communityRates.attribution} from ${reportRange}.</p>
+
+<h2>The short version</h2>
+<ul class="mb-4">
+  <li>Big Five median posted 5-year fixed: ${formatPct(five.bigFivePosted)}. Lowest advertised 5-year fixed: ${formatPct(five.lowestInsured)} ${INSURED}, ${formatPct(five.lowestUninsured)} ${UNINSURED}. That is ${pts(postedGap5)} between the posted median and the lowest ${UNINSURED} rate.</li>
+  <li>Big Five median posted 3-year fixed: ${formatPct(three.bigFivePosted)}. Lowest advertised 3-year fixed: ${formatPct(three.lowestInsured)} ${INSURED}, ${formatPct(three.lowestUninsured)} ${UNINSURED}, a gap of ${pts(postedGap3)} for the ${UNINSURED} group.${reportedThreeLine}</li>
+  <li>On a ${formatCad(RENEWAL_BALANCE)} balance with ${RENEWAL_YEARS_LEFT} years left, renewing at the posted median 5-year fixed costs ${formatCad(payPosted)} a month. At the lowest ${UNINSURED} 5-year fixed it is ${formatCad(payLowest)}, ${formatCad(payPosted - payLowest)} a month less.${reportedFiveLine}</li>
+</ul>
+
+<h2>Renewal rates by term today</h2>
+<table>
+  <thead><tr><th>Term</th><th>Lowest advertised, ${INSURED}</th><th>Lowest advertised, ${UNINSURED}</th><th>Big Five median posted</th><th>Lenders quoting</th></tr></thead>
+  <tbody>${termRows}</tbody>
+</table>
+<p class="mb-4">"Lowest advertised" is the minimum rate in the scrape for that term and group. "Big Five median posted" takes one posted rate from each of TD, RBC, CIBC, BMO, and Scotiabank and reports the median. Posted rates are the figures a first renewal letter often starts from, and they are what big-bank prepayment penalties are based on. A dash means no lender in the scrape quoted that cell today.</p>
+
+<h2>What borrowers report getting</h2>
+<table>
+  <thead><tr><th>Term</th><th>Reported median, ${INSURED}</th><th>Reported median, ${UNINSURED}</th><th>Reported median, all reports</th></tr></thead>
+  <tbody>${reportedRows}</tbody>
+</table>
+<p class="mb-4">Medians of rates ${communityRates.attribution} from ${reportRange}. A median is shown only when at least ${PUBLIC_MIN_N} reports fall in that cell, and a dash means fewer. Many reports do not say whether the mortgage is insured, so the "all reports" column is the largest sample. The reports are not split by renewal, switch, or purchase. ${communityRates.disclaimer}</p>
+
+<h2>What the gap costs a month</h2>
+<p class="mb-4">The arithmetic below uses a ${formatCad(RENEWAL_BALANCE)} balance with ${RENEWAL_YEARS_LEFT} years of amortization left, a common position at a first renewal. It shows today's rates side by side. It is arithmetic, not a forecast of any rate.</p>
+<table>
+  <thead><tr><th>5-year fixed rate used</th><th>Rate</th><th>Monthly payment</th></tr></thead>
+  <tbody>
+    <tr><td>Big Five median posted</td><td>${formatPct(five.bigFivePosted)}</td><td>${formatCad(payPosted)}</td></tr>
+    ${fiveReported.median != null && payReported != null ? `<tr><td>Borrower-reported median, all reports (N = ${fiveReported.n})</td><td>${formatPct(fiveReported.median)}</td><td>${formatCad(payReported)}</td></tr>` : ""}
+    <tr><td>Lowest advertised, ${UNINSURED}</td><td>${formatPct(five.lowestUninsured)}</td><td>${formatCad(payLowest)}</td></tr>
+    ${five.lowestInsured != null ? `<tr><td>Lowest advertised, ${INSURED}</td><td>${formatPct(five.lowestInsured)}</td><td>${formatCad(pay(five.lowestInsured))}</td></tr>` : ""}
+  </tbody>
+</table>
+<p class="mb-4">Over a five-year term, a ${formatCad(payPosted - payLowest)} monthly difference adds up to ${formatCad((payPosted - payLowest) * 60)} in payments. Run your own balance in the <a href="/tools/mortgage-renewal-calculator/">mortgage renewal calculator</a>.</p>
+
+<h2>The last six weeks</h2>
+<table>
+  <thead><tr><th>Week starting</th><th>Lowest 5-yr fixed, ${INSURED}</th><th>Lowest 5-yr fixed, ${UNINSURED}</th><th>Big Five median 5-yr fixed posted</th><th>Borrower-reported median 5-yr fixed</th></tr></thead>
+  <tbody>${weeklyRows}</tbody>
+</table>
+${recentLine}
+<p class="mb-4">Each value is the latest stored snapshot in that Monday-to-Sunday week. The daily line is on the <a href="/trends/">rate trends chart</a>.</p>
+
+<h2>Using these numbers at renewal</h2>
+<ul class="mb-4">
+  <li><strong>Which column is yours.</strong> If your mortgage was insured when you took it out, lenders often price the renewal from the ${INSURED} column, as long as the insurance carries over. Ask your lender which column applies. The <a href="/rates/insured/">insured</a> and <a href="/rates/uninsured/">uninsured</a> tables list every lender.</li>
+  <li><strong>Check the offer.</strong> Put the rate in your renewal letter into the <a href="/tools/renewal-offer-checker/">renewal offer checker</a> to see where it sits among borrower-reported rates for the same term.</li>
+  <li><strong>Switching.</strong> A rate below your lender's offer may mean moving lenders at maturity. The <a href="/guides/switching-mortgage-lenders-at-renewal/">switching guide</a> covers the steps and costs.</li>
+</ul>
+<p class="mb-4">To cite these numbers, use the citation on the <a href="/mortgage-rate-history/">rate history page</a>. This is general information, not financial or mortgage advice.</p>`;
+
+  return {
+    slug: RENEWAL_SLUG,
+    title,
+    excerpt,
+    content,
+    date: RENEWAL_PUBLISH_DATE,
     updatedDate,
     tags,
     readTime: readTime(content),
