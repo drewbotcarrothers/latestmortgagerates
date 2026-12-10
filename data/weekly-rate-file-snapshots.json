@@ -1046,12 +1046,12 @@
     },
     {
       "week_start": "2026-12-07",
-      "snapshot_date": "2026-12-09",
+      "snapshot_date": "2026-12-10",
       "commit": null,
       "lowest_5y_fixed_insured": 4.39,
       "lowest_5y_fixed_uninsured": 4.59,
       "lowest_5y_variable_insured": 3.6,
-      "lowest_5y_variable_uninsured": 3.94,
+      "lowest_5y_variable_uninsured": 3.99,
       "big_five_median_5y_fixed_posted": 6.19,
       "posted_banks": [
         {
