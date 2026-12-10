@@ -32,6 +32,90 @@ const fixedVariable = fixedVariablePost();
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "bank-of-canada-raises-rate-december-2026",
+    title: "Bank of Canada Raises Rate to 2.75%: What It Means for Mortgage Renewals",
+    excerpt: "The Bank of Canada raised its target for the overnight rate by 25 basis points to 2.75% on December 9, 2026. Here is what that decision means for variable, adjustable, and fixed mortgages, and for renewals.",
+    content: `<p class="mb-4">The Bank of Canada announced on December 9, 2026 that it is raising its target for the overnight rate by 25 basis points to 2.75%. The Bank Rate is 3% and the deposit rate is 2.70%. The previous target was 2.50%. On October 28, 2026 the Bank raised the target by 25 basis points to 2.50%, and today's release describes this decision as a further 25 basis points. The next scheduled announcement is January 27, 2027. The Bank's next Monetary Policy Report will be released at the same time.</p>
+
+<p class="mb-4 text-sm text-slate-600">Source: <a href="https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/" class="text-teal-600 hover:underline font-medium">Bank of Canada press release, December 9, 2026</a>. This article explains that release. It is not a mortgage offer and not a recommendation to choose a fixed or variable rate.</p>
+
+<h2 class="text-xl font-semibold mt-8 mb-4 text-slate-900">Why the Bank Raised Rates</h2>
+
+<p class="mb-4">Governing Council said the economy has proven resilient while inflation is too high and cost pressures are still elevated. It increased the policy rate by a further 25 basis points. The Bank said this removes the monetary policy stimulus that the economy previously needed and reduces the risk that cost pressures spread broadly and become persistent inflation. It also said it remains committed to maintaining Canadians' confidence in price stability. The future path of the policy rate will be guided by the implications of incoming economic data for the outlook for growth and inflation and by the Bank's assessment of the risks.</p>
+
+<p class="mb-3 font-semibold text-slate-800">Key points from the official release:</p>
+
+<ul class="list-disc list-inside space-y-1 mb-6 ml-4">
+  <li>Global economic growth remains resilient. Since the October Monetary Policy Report, US economic activity has been stronger than expected, supported by robust consumer spending and AI investment. Inflation in the United States remains elevated</li>
+  <li>In the euro area, domestic demand has held up while lower energy prices have taken some pressure off inflation. Economic growth in China has picked up in recent months, but domestic demand remains weak</li>
+  <li>Global financial conditions have tightened modestly since October. Sovereign bond yields have been volatile and spreads on corporate bonds have widened. Equity prices are down as markets reassess valuations in AI-related stocks. The Canadian dollar and most other currencies have depreciated against a strong US dollar</li>
+  <li>Canada's economy grew by 2.2% in the third quarter, in line with the Bank's projection. Domestic demand was solid, with healthy consumption growth and higher government spending. Residential investment picked up, but overall housing activity was still subdued</li>
+  <li>Following several months of weakness, employment rose in November, boosted by hiring in the private sector. The unemployment rate remains around 6.5%</li>
+  <li>Taking into account upward revisions to the national accounts for the first half of the year, Canada's economy grew at a pace of 2.4% in the first three quarters of 2026, well above previous estimates. The Bank said this suggests there is less slack in the economy than had been assessed</li>
+  <li>Economic growth is likely to slow in the fourth quarter as exports are dragged down by new US tariffs. The Bank still expects growth to pick up early next year</li>
+  <li>CPI inflation was 3.1% in October, broadly as expected at the time of the October Monetary Policy Report. Excluding gasoline, inflation was 2.2%, and measures of core inflation were little changed</li>
+  <li>Lower energy prices have improved the near-term outlook for inflation. At the same time, elevated producer and import price inflation are expected to put upward pressure on consumer prices in the months ahead</li>
+  <li>Important uncertainties remain about trade, developments in the Middle East, and how businesses will respond to higher costs</li>
+</ul>
+
+<p class="mb-4">On October 28 the Bank raised the overnight target by 25 basis points to 2.50%, with the Bank Rate at 2.75% and the deposit rate at 2.45%. The <a href="/blog/bank-of-canada-raises-rate-october-2026/" class="text-teal-600 hover:underline font-medium">October 2026 recap</a> is that earlier decision. Today's release calls this increase a further 25 basis points, which takes the overnight target from 2.50% to 2.75%.</p>
+
+<h2 class="text-xl font-semibold mt-8 mb-4 text-slate-900">Impact on Mortgage Rates</h2>
+
+<p class="mb-4"><strong>Variable-rate and adjustable-rate mortgages</strong> are priced off a lender's prime rate. Lenders' prime rates typically move with the overnight rate, often by the same amount, but the lender sets prime and the effective date. This article does not state a new prime rate or a date when a payment will change. Lenders are expected to adjust prime after an overnight-rate increase. Check the announcement from your own lender, and the rule in your contract, before you assume a payment has changed. On many variable-rate mortgages the regular payment stays the same and more of it goes to interest. On an adjustable-rate mortgage the payment itself is usually recalculated. Compare live <a href="/rates/variable/" class="text-teal-600 hover:underline font-medium">variable rates</a>, and read how prime is tracked on the <a href="/prime-rate/" class="text-teal-600 hover:underline font-medium">prime rate in Canada</a> page.</p>
+
+<p class="mb-4"><strong>Fixed-rate mortgages</strong> follow bond yields, not the overnight rate directly. The release says sovereign bond yields have been volatile. A higher policy rate does not, by itself, set the five-year fixed quote a lender will offer. Shop the live <a href="/rates/5-year-fixed/" class="text-teal-600 hover:underline font-medium">5-year fixed hub</a> rather than treating 2.75% as a mortgage rate.</p>
+
+<h2 class="text-xl font-semibold mt-8 mb-4 text-slate-900">What Should Renewers Do?</h2>
+
+<p class="mb-4">Homeowners renewing in the coming months are pricing a new term after the overnight target moved from 2.50% to 2.75%. A variable or adjustable renewal will reflect prime once the lender has adjusted it. A fixed renewal is priced off the lender's funding costs, which track the bond market and can move between Bank of Canada dates. Start with the <a href="/tools/mortgage-renewal-calculator/" class="text-teal-600 hover:underline font-medium">renewal calculator</a> and the <a href="/tools/stress-test-qualifier/" class="text-teal-600 hover:underline font-medium">stress test qualifier</a> if the new loan has to be qualified again:</p>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+  <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+    <div class="flex items-center gap-2 mb-2">
+      <span class="w-6 h-6 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center justify-center">1</span>
+      <strong class="font-semibold text-slate-800">Name the product</strong>
+    </div>
+    <p class="text-sm text-slate-600">A fixed-payment variable mortgage and an adjustable-rate mortgage do not respond to prime the same way</p>
+  </div>
+  <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+    <div class="flex items-center gap-2 mb-2">
+      <span class="w-6 h-6 rounded-full bg-teal-500 text-white text-xs font-bold flex items-center justify-center">2</span>
+      <strong class="font-semibold text-slate-800">Ask the lender about prime</strong>
+    </div>
+    <p class="text-sm text-slate-600">The overnight rate is 2.75%. Your prime, and the day it changes, come from the lender</p>
+  </div>
+  <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+    <div class="flex items-center gap-2 mb-2">
+      <span class="w-6 h-6 rounded-full bg-cyan-500 text-white text-xs font-bold flex items-center justify-center">3</span>
+      <strong class="font-semibold text-slate-800">Price fixed quotes separately</strong>
+    </div>
+    <p class="text-sm text-slate-600">Fixed rates follow bond yields. The Bank said those yields have been volatile</p>
+  </div>
+  <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+    <div class="flex items-center gap-2 mb-2">
+      <span class="w-6 h-6 rounded-full bg-slate-400 text-white text-xs font-bold flex items-center justify-center">4</span>
+      <strong class="font-semibold text-slate-800">Re-check qualification</strong>
+    </div>
+    <p class="text-sm text-slate-600">A straight uninsured switch at renewal does not bring OSFI's stress test back; a refinance or extra funds still does</p>
+  </div>
+</div>
+
+<h2 class="text-xl font-semibold mt-8 mb-4 text-slate-900">Looking Ahead</h2>
+
+<p class="mb-4">The Bank said the future path of the policy rate will be guided by the implications of incoming economic data for the outlook for growth and inflation and by its assessment of the risks. It named trade, developments in the Middle East, and how businesses will respond to higher costs as the uncertainties that remain. The next decision date is January 27, 2027. The next Monetary Policy Report is released the same day.</p>
+
+<p class="mb-4">Until a lender publishes a prime change, treat a variable or adjustable payment as unchanged. Treat a fixed quote as a live price that can move with bonds. For product choice, qualification, and closing costs, see the <a href="/mortgage-guide/" class="text-teal-600 hover:underline font-medium">mortgage guide</a>.</p>`,
+    author: "Andrew",
+    authorTitle: "Mortgage Market Analyst",
+    date: "2026-12-09",
+    category: "news",
+    tags: ["Bank of Canada", "interest rates", "renewals", "mortgage rates"],
+    readTime: 6,
+    featured: true,
+    image: "/blog/boc-rate-hike-december-2026.jpg"
+  },
+  {
     slug: "fixed-or-variable-mortgage-december-2026",
     title: fixedVariable.title,
     excerpt: fixedVariable.excerpt,
