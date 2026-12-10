@@ -11,7 +11,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.rbcroyalbank.com/mortgages/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:19.923548",
+    "scraped_at": "2026-12-10T10:45:26.265770",
     "raw_data": {
       "source": "rbc_live_scrape",
       "extraction_method": "static_html",
@@ -35,7 +35,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.rbcroyalbank.com/mortgages/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:19.923548",
+    "scraped_at": "2026-12-10T10:45:26.265770",
     "raw_data": {
       "source": "rbc_live_scrape",
       "extraction_method": "static_html",
@@ -52,21 +52,21 @@
     "lender_slug": "rbc",
     "term_months": 60,
     "rate_type": "variable",
-    "rate": 4.4,
+    "rate": 4.65,
     "mortgage_type": "uninsured",
-    "apr": "4.430",
-    "posted_rate": 4.73,
+    "apr": "4.680",
+    "posted_rate": 4.98,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.rbcroyalbank.com/mortgages/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:19.923548",
+    "scraped_at": "2026-12-10T10:45:26.265770",
     "raw_data": {
       "source": "rbc_live_scrape",
       "extraction_method": "static_html",
       "section": "special",
       "product": "5 Year Variable Closed",
       "term_text": "5 Year Variable Closed",
-      "apr": "4.430",
+      "apr": "4.680",
       "is_open": false,
       "featured": true
     }
@@ -83,7 +83,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.rbcroyalbank.com/mortgages/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:19.923548",
+    "scraped_at": "2026-12-10T10:45:26.265770",
     "raw_data": {
       "source": "rbc_live_scrape",
       "extraction_method": "static_html",
@@ -100,21 +100,21 @@
     "lender_slug": "rbc",
     "term_months": 60,
     "rate_type": "variable",
-    "rate": 4.1,
+    "rate": 4.35,
     "mortgage_type": "insured",
-    "apr": "4.130",
-    "posted_rate": 4.73,
+    "apr": "4.380",
+    "posted_rate": 4.98,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.rbcroyalbank.com/mortgages/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:19.923548",
+    "scraped_at": "2026-12-10T10:45:26.265770",
     "raw_data": {
       "source": "rbc_live_scrape",
       "extraction_method": "static_html",
       "section": "special",
       "product": "5 Year Variable High Ratio Closed",
       "term_text": "5 Year Variable High Ratio Closed",
-      "apr": "4.130",
+      "apr": "4.380",
       "is_open": false,
       "featured": true
     }
@@ -131,7 +131,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.rbcroyalbank.com/mortgages/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:19.923548",
+    "scraped_at": "2026-12-10T10:45:26.265770",
     "raw_data": {
       "source": "rbc_live_scrape",
       "extraction_method": "static_html",
@@ -155,7 +155,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.rbcroyalbank.com/mortgages/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:19.923548",
+    "scraped_at": "2026-12-10T10:45:26.265770",
     "raw_data": {
       "source": "rbc_live_scrape",
       "extraction_method": "static_html",
@@ -179,7 +179,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.rbcroyalbank.com/mortgages/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:19.923548",
+    "scraped_at": "2026-12-10T10:45:26.265770",
     "raw_data": {
       "source": "rbc_live_scrape",
       "extraction_method": "static_html",
@@ -203,7 +203,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.rbcroyalbank.com/mortgages/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:19.923548",
+    "scraped_at": "2026-12-10T10:45:26.265770",
     "raw_data": {
       "source": "rbc_live_scrape",
       "extraction_method": "static_html",
@@ -227,7 +227,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.rbcroyalbank.com/mortgages/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:19.923548",
+    "scraped_at": "2026-12-10T10:45:26.265770",
     "raw_data": {
       "source": "rbc_live_scrape",
       "extraction_method": "static_html",
@@ -251,7 +251,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.rbcroyalbank.com/mortgages/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:19.923548",
+    "scraped_at": "2026-12-10T10:45:26.265770",
     "raw_data": {
       "source": "rbc_live_scrape",
       "extraction_method": "static_html",
@@ -275,7 +275,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://td.com/ca/en/personal-banking/products/mortgages/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:20.176355+00:00",
+    "scraped_at": "2026-12-10T10:45:26.534759+00:00",
     "raw_data": {
       "source": "td_live_scrape",
       "extraction_method": "psservice_getrates",
@@ -299,7 +299,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://td.com/ca/en/personal-banking/products/mortgages/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:20.176355+00:00",
+    "scraped_at": "2026-12-10T10:45:26.534759+00:00",
     "raw_data": {
       "source": "td_live_scrape",
       "extraction_method": "psservice_getrates",
@@ -323,7 +323,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://td.com/ca/en/personal-banking/products/mortgages/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:20.176355+00:00",
+    "scraped_at": "2026-12-10T10:45:26.534759+00:00",
     "raw_data": {
       "source": "td_live_scrape",
       "extraction_method": "psservice_getrates",
@@ -347,7 +347,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://td.com/ca/en/personal-banking/products/mortgages/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:20.176355+00:00",
+    "scraped_at": "2026-12-10T10:45:26.534759+00:00",
     "raw_data": {
       "source": "td_live_scrape",
       "extraction_method": "psservice_getrates",
@@ -371,7 +371,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://td.com/ca/en/personal-banking/products/mortgages/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:20.176355+00:00",
+    "scraped_at": "2026-12-10T10:45:26.534759+00:00",
     "raw_data": {
       "source": "td_live_scrape",
       "extraction_method": "psservice_getrates",
@@ -395,7 +395,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://td.com/ca/en/personal-banking/products/mortgages/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:20.176355+00:00",
+    "scraped_at": "2026-12-10T10:45:26.534759+00:00",
     "raw_data": {
       "source": "td_live_scrape",
       "extraction_method": "psservice_getrates",
@@ -419,7 +419,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://td.com/ca/en/personal-banking/products/mortgages/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:20.176355+00:00",
+    "scraped_at": "2026-12-10T10:45:26.534759+00:00",
     "raw_data": {
       "source": "td_live_scrape",
       "extraction_method": "psservice_getrates",
@@ -443,7 +443,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://td.com/ca/en/personal-banking/products/mortgages/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:20.176355+00:00",
+    "scraped_at": "2026-12-10T10:45:26.534759+00:00",
     "raw_data": {
       "source": "td_live_scrape",
       "extraction_method": "psservice_getrates",
@@ -467,7 +467,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://td.com/ca/en/personal-banking/products/mortgages/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:20.176355+00:00",
+    "scraped_at": "2026-12-10T10:45:26.534759+00:00",
     "raw_data": {
       "source": "td_live_scrape",
       "extraction_method": "psservice_getrates",
@@ -491,7 +491,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://td.com/ca/en/personal-banking/products/mortgages/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:20.176355+00:00",
+    "scraped_at": "2026-12-10T10:45:26.534759+00:00",
     "raw_data": {
       "source": "td_live_scrape",
       "extraction_method": "psservice_getrates",
@@ -515,7 +515,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://td.com/ca/en/personal-banking/products/mortgages/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:20.176355+00:00",
+    "scraped_at": "2026-12-10T10:45:26.534759+00:00",
     "raw_data": {
       "source": "td_live_scrape",
       "extraction_method": "psservice_getrates",
@@ -539,7 +539,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://td.com/ca/en/personal-banking/products/mortgages/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:20.176355+00:00",
+    "scraped_at": "2026-12-10T10:45:26.534759+00:00",
     "raw_data": {
       "source": "td_live_scrape",
       "extraction_method": "psservice_getrates",
@@ -563,7 +563,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://td.com/ca/en/personal-banking/products/mortgages/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:20.176355+00:00",
+    "scraped_at": "2026-12-10T10:45:26.534759+00:00",
     "raw_data": {
       "source": "td_live_scrape",
       "extraction_method": "psservice_getrates",
@@ -587,7 +587,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://td.com/ca/en/personal-banking/products/mortgages/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:20.176355+00:00",
+    "scraped_at": "2026-12-10T10:45:26.534759+00:00",
     "raw_data": {
       "source": "td_live_scrape",
       "extraction_method": "psservice_getrates",
@@ -611,7 +611,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://td.com/ca/en/personal-banking/products/mortgages/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:20.176355+00:00",
+    "scraped_at": "2026-12-10T10:45:26.534759+00:00",
     "raw_data": {
       "source": "td_live_scrape",
       "extraction_method": "psservice_getrates",
@@ -635,7 +635,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://td.com/ca/en/personal-banking/products/mortgages/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:20.176355+00:00",
+    "scraped_at": "2026-12-10T10:45:26.534759+00:00",
     "raw_data": {
       "source": "td_live_scrape",
       "extraction_method": "psservice_getrates",
@@ -654,19 +654,19 @@
     "rate_type": "fixed",
     "rate": 5.54,
     "mortgage_type": "insured",
-    "apr": "6.212",
+    "apr": "6.213",
     "posted_rate": 5.54,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://td.com/ca/en/personal-banking/products/mortgages/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:20.176355+00:00",
+    "scraped_at": "2026-12-10T10:45:26.534759+00:00",
     "raw_data": {
       "source": "td_live_scrape",
       "extraction_method": "psservice_getrates",
       "product_code": "MTGF006C",
       "section": "posted",
       "is_open": false,
-      "apr": "6.212",
+      "apr": "6.213",
       "featured": false,
       "product": "6 Month Fixed Closed"
     }
@@ -678,19 +678,19 @@
     "rate_type": "fixed",
     "rate": 5.54,
     "mortgage_type": "uninsured",
-    "apr": "5.722",
+    "apr": "5.723",
     "posted_rate": 5.54,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://td.com/ca/en/personal-banking/products/mortgages/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:20.176355+00:00",
+    "scraped_at": "2026-12-10T10:45:26.534759+00:00",
     "raw_data": {
       "source": "td_live_scrape",
       "extraction_method": "psservice_getrates",
       "product_code": "MTGF006C",
       "section": "posted",
       "is_open": false,
-      "apr": "5.722",
+      "apr": "5.723",
       "featured": false,
       "product": "6 Month Fixed Closed"
     }
@@ -700,21 +700,21 @@
     "lender_slug": "td",
     "term_months": 60,
     "rate_type": "variable",
-    "rate": 4.85,
+    "rate": 5.1,
     "mortgage_type": "insured",
-    "apr": "5.271",
-    "posted_rate": 4.85,
+    "apr": "5.521",
+    "posted_rate": 5.1,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://td.com/ca/en/personal-banking/products/mortgages/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:20.176355+00:00",
+    "scraped_at": "2026-12-10T10:45:26.534759+00:00",
     "raw_data": {
       "source": "td_live_scrape",
       "extraction_method": "psservice_getrates",
       "product_code": "MTGV060C",
       "section": "posted",
       "is_open": false,
-      "apr": "5.271",
+      "apr": "5.521",
       "featured": false,
       "product": "5 Year Variable Closed"
     }
@@ -724,21 +724,21 @@
     "lender_slug": "td",
     "term_months": 60,
     "rate_type": "variable",
-    "rate": 4.49,
+    "rate": 4.74,
     "mortgage_type": "uninsured",
-    "apr": "4.511",
-    "posted_rate": 4.85,
+    "apr": "4.761",
+    "posted_rate": 5.1,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://td.com/ca/en/personal-banking/products/mortgages/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:20.176355+00:00",
+    "scraped_at": "2026-12-10T10:45:26.534759+00:00",
     "raw_data": {
       "source": "td_live_scrape",
       "extraction_method": "psservice_getrates",
       "product_code": "MTGV060C",
       "section": "special",
       "is_open": false,
-      "apr": "4.511",
+      "apr": "4.761",
       "featured": true,
       "product": "5 Year Variable Closed"
     }
@@ -755,7 +755,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.bmo.com/en-ca/main/personal/mortgages/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:20.558000+00:00",
+    "scraped_at": "2026-12-10T10:45:27.024365+00:00",
     "raw_data": {
       "source": "bmo_live_scrape",
       "extraction_method": "public_data_api",
@@ -779,7 +779,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.bmo.com/en-ca/main/personal/mortgages/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:20.558000+00:00",
+    "scraped_at": "2026-12-10T10:45:27.024365+00:00",
     "raw_data": {
       "source": "bmo_live_scrape",
       "extraction_method": "public_data_api",
@@ -803,7 +803,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.bmo.com/en-ca/main/personal/mortgages/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:20.558000+00:00",
+    "scraped_at": "2026-12-10T10:45:27.024365+00:00",
     "raw_data": {
       "source": "bmo_live_scrape",
       "extraction_method": "public_data_api",
@@ -823,11 +823,11 @@
     "rate": 4.45,
     "mortgage_type": "uninsured",
     "apr": null,
-    "posted_rate": 4.7,
+    "posted_rate": 4.95,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.bmo.com/en-ca/main/personal/mortgages/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:20.558000+00:00",
+    "scraped_at": "2026-12-10T10:45:27.024365+00:00",
     "raw_data": {
       "source": "bmo_live_scrape",
       "extraction_method": "public_data_api",
@@ -851,7 +851,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.bmo.com/en-ca/main/personal/mortgages/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:20.558000+00:00",
+    "scraped_at": "2026-12-10T10:45:27.024365+00:00",
     "raw_data": {
       "source": "bmo_live_scrape",
       "extraction_method": "public_data_api",
@@ -875,7 +875,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.bmo.com/en-ca/main/personal/mortgages/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:20.558000+00:00",
+    "scraped_at": "2026-12-10T10:45:27.024365+00:00",
     "raw_data": {
       "source": "bmo_live_scrape",
       "extraction_method": "public_data_api",
@@ -899,7 +899,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.bmo.com/en-ca/main/personal/mortgages/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:20.558000+00:00",
+    "scraped_at": "2026-12-10T10:45:27.024365+00:00",
     "raw_data": {
       "source": "bmo_live_scrape",
       "extraction_method": "public_data_api",
@@ -923,7 +923,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.bmo.com/en-ca/main/personal/mortgages/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:20.558000+00:00",
+    "scraped_at": "2026-12-10T10:45:27.024365+00:00",
     "raw_data": {
       "source": "bmo_live_scrape",
       "extraction_method": "public_data_api",
@@ -947,7 +947,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.bmo.com/en-ca/main/personal/mortgages/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:20.558000+00:00",
+    "scraped_at": "2026-12-10T10:45:27.024365+00:00",
     "raw_data": {
       "source": "bmo_live_scrape",
       "extraction_method": "public_data_api",
@@ -971,7 +971,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.bmo.com/en-ca/main/personal/mortgages/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:20.558000+00:00",
+    "scraped_at": "2026-12-10T10:45:27.024365+00:00",
     "raw_data": {
       "source": "bmo_live_scrape",
       "extraction_method": "public_data_api",
@@ -988,14 +988,14 @@
     "lender_slug": "scotiabank",
     "term_months": 60,
     "rate_type": "fixed",
-    "rate": 5.15,
+    "rate": 5.4,
     "mortgage_type": "uninsured",
     "apr": null,
     "posted_rate": 6.19,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.scotiabank.com/ca/en/personal/rates-prices/mortgages-rates.html",
-    "scraped_at": "2026-12-10T01:10:21.278933+00:00",
+    "scraped_at": "2026-12-10T10:45:27.901280+00:00",
     "raw_data": {
       "source": "scotiabank_live_scrape",
       "extraction_method": "dmtsms_varmortgage",
@@ -1003,7 +1003,7 @@
       "section": "special",
       "posted": false,
       "is_open": false,
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "featured": true
     }
   },
@@ -1012,14 +1012,14 @@
     "lender_slug": "scotiabank",
     "term_months": 36,
     "rate_type": "variable",
-    "rate": 6.2,
+    "rate": 6.45,
     "mortgage_type": "uninsured",
     "apr": null,
-    "posted_rate": 6.2,
+    "posted_rate": 6.45,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.scotiabank.com/ca/en/personal/rates-prices/mortgages-rates.html",
-    "scraped_at": "2026-12-10T01:10:21.278933+00:00",
+    "scraped_at": "2026-12-10T10:45:27.901280+00:00",
     "raw_data": {
       "source": "scotiabank_live_scrape",
       "extraction_method": "dmtsms_varmortgage",
@@ -1027,7 +1027,7 @@
       "section": "posted",
       "posted": true,
       "is_open": false,
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "featured": false
     }
   },
@@ -1036,14 +1036,14 @@
     "lender_slug": "scotiabank",
     "term_months": 12,
     "rate_type": "fixed",
-    "rate": 5.49,
+    "rate": 5.59,
     "mortgage_type": "uninsured",
     "apr": null,
-    "posted_rate": 5.49,
+    "posted_rate": 5.59,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.scotiabank.com/ca/en/personal/rates-prices/mortgages-rates.html",
-    "scraped_at": "2026-12-10T01:10:21.278933+00:00",
+    "scraped_at": "2026-12-10T10:45:27.901280+00:00",
     "raw_data": {
       "source": "scotiabank_live_scrape",
       "extraction_method": "dmtsms_nonspecialmortgage",
@@ -1051,7 +1051,7 @@
       "section": "posted",
       "posted": true,
       "is_open": false,
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "featured": false
     }
   },
@@ -1060,14 +1060,14 @@
     "lender_slug": "scotiabank",
     "term_months": 24,
     "rate_type": "fixed",
-    "rate": 5.24,
+    "rate": 5.34,
     "mortgage_type": "uninsured",
     "apr": null,
-    "posted_rate": 5.24,
+    "posted_rate": 5.34,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.scotiabank.com/ca/en/personal/rates-prices/mortgages-rates.html",
-    "scraped_at": "2026-12-10T01:10:21.278933+00:00",
+    "scraped_at": "2026-12-10T10:45:27.901280+00:00",
     "raw_data": {
       "source": "scotiabank_live_scrape",
       "extraction_method": "dmtsms_nonspecialmortgage",
@@ -1075,7 +1075,7 @@
       "section": "posted",
       "posted": true,
       "is_open": false,
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "featured": false
     }
   },
@@ -1091,7 +1091,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.scotiabank.com/ca/en/personal/rates-prices/mortgages-rates.html",
-    "scraped_at": "2026-12-10T01:10:21.278933+00:00",
+    "scraped_at": "2026-12-10T10:45:27.901280+00:00",
     "raw_data": {
       "source": "scotiabank_live_scrape",
       "extraction_method": "dmtsms_nonspecialmortgage",
@@ -1099,7 +1099,7 @@
       "section": "posted",
       "posted": true,
       "is_open": false,
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "featured": false
     }
   },
@@ -1115,7 +1115,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.scotiabank.com/ca/en/personal/rates-prices/mortgages-rates.html",
-    "scraped_at": "2026-12-10T01:10:21.278933+00:00",
+    "scraped_at": "2026-12-10T10:45:27.901280+00:00",
     "raw_data": {
       "source": "scotiabank_live_scrape",
       "extraction_method": "dmtsms_nonspecialmortgage",
@@ -1123,7 +1123,7 @@
       "section": "posted",
       "posted": true,
       "is_open": false,
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "featured": false
     }
   },
@@ -1139,7 +1139,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.scotiabank.com/ca/en/personal/rates-prices/mortgages-rates.html",
-    "scraped_at": "2026-12-10T01:10:21.278933+00:00",
+    "scraped_at": "2026-12-10T10:45:27.901280+00:00",
     "raw_data": {
       "source": "scotiabank_live_scrape",
       "extraction_method": "dmtsms_nonspecialmortgage",
@@ -1147,7 +1147,7 @@
       "section": "posted",
       "posted": true,
       "is_open": false,
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "featured": false
     }
   },
@@ -1163,7 +1163,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.scotiabank.com/ca/en/personal/rates-prices/mortgages-rates.html",
-    "scraped_at": "2026-12-10T01:10:21.278933+00:00",
+    "scraped_at": "2026-12-10T10:45:27.901280+00:00",
     "raw_data": {
       "source": "scotiabank_live_scrape",
       "extraction_method": "dmtsms_nonspecialmortgage",
@@ -1171,7 +1171,7 @@
       "section": "posted",
       "posted": true,
       "is_open": false,
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "featured": false
     }
   },
@@ -1187,7 +1187,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cibc.com/en/interest-rates/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:21.805728+00:00",
+    "scraped_at": "2026-12-10T10:45:28.304281+00:00",
     "raw_data": {
       "source": "cibc_live_scrape",
       "extraction_method": "product_rates_api",
@@ -1211,7 +1211,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cibc.com/en/interest-rates/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:21.805728+00:00",
+    "scraped_at": "2026-12-10T10:45:28.304281+00:00",
     "raw_data": {
       "source": "cibc_live_scrape",
       "extraction_method": "product_rates_api",
@@ -1235,7 +1235,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cibc.com/en/interest-rates/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:21.805728+00:00",
+    "scraped_at": "2026-12-10T10:45:28.304281+00:00",
     "raw_data": {
       "source": "cibc_live_scrape",
       "extraction_method": "product_rates_api",
@@ -1259,7 +1259,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cibc.com/en/interest-rates/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:21.805728+00:00",
+    "scraped_at": "2026-12-10T10:45:28.304281+00:00",
     "raw_data": {
       "source": "cibc_live_scrape",
       "extraction_method": "product_rates_api",
@@ -1283,7 +1283,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cibc.com/en/interest-rates/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:21.805728+00:00",
+    "scraped_at": "2026-12-10T10:45:28.304281+00:00",
     "raw_data": {
       "source": "cibc_live_scrape",
       "extraction_method": "product_rates_api",
@@ -1307,7 +1307,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cibc.com/en/interest-rates/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:21.805728+00:00",
+    "scraped_at": "2026-12-10T10:45:28.304281+00:00",
     "raw_data": {
       "source": "cibc_live_scrape",
       "extraction_method": "product_rates_api",
@@ -1331,7 +1331,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cibc.com/en/interest-rates/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:21.805728+00:00",
+    "scraped_at": "2026-12-10T10:45:28.304281+00:00",
     "raw_data": {
       "source": "cibc_live_scrape",
       "extraction_method": "product_rates_api",
@@ -1355,7 +1355,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cibc.com/en/interest-rates/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:21.805728+00:00",
+    "scraped_at": "2026-12-10T10:45:28.304281+00:00",
     "raw_data": {
       "source": "cibc_live_scrape",
       "extraction_method": "product_rates_api",
@@ -1372,14 +1372,14 @@
     "lender_slug": "cibc",
     "term_months": 36,
     "rate_type": "variable",
-    "rate": 4.4,
+    "rate": 4.65,
     "mortgage_type": "uninsured",
     "apr": null,
-    "posted_rate": 4.7,
+    "posted_rate": 4.95,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cibc.com/en/interest-rates/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:21.805728+00:00",
+    "scraped_at": "2026-12-10T10:45:28.304281+00:00",
     "raw_data": {
       "source": "cibc_live_scrape",
       "extraction_method": "product_rates_api",
@@ -1387,7 +1387,7 @@
       "term_key": "3_null_null_Years_T",
       "section": "special",
       "product": "Variable closed",
-      "published_at": "Tue Dec 01 00:00:00 EST 2026",
+      "published_at": "Thu Dec 10 00:00:00 EST 2026",
       "featured": true
     }
   },
@@ -1396,14 +1396,14 @@
     "lender_slug": "cibc",
     "term_months": 60,
     "rate_type": "variable",
-    "rate": 4.45,
+    "rate": 4.7,
     "mortgage_type": "uninsured",
     "apr": null,
-    "posted_rate": 4.7,
+    "posted_rate": 4.95,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cibc.com/en/interest-rates/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:21.805728+00:00",
+    "scraped_at": "2026-12-10T10:45:28.304281+00:00",
     "raw_data": {
       "source": "cibc_live_scrape",
       "extraction_method": "product_rates_api",
@@ -1411,7 +1411,7 @@
       "term_key": "5_null_null_Years_T",
       "section": "special",
       "product": "Variable closed",
-      "published_at": "Tue Dec 01 00:00:00 EST 2026",
+      "published_at": "Thu Dec 10 00:00:00 EST 2026",
       "featured": true
     }
   },
@@ -1420,14 +1420,14 @@
     "lender_slug": "cibc",
     "term_months": 60,
     "rate_type": "variable",
-    "rate": 4.3,
+    "rate": 4.55,
     "mortgage_type": "insured",
     "apr": null,
-    "posted_rate": 4.7,
+    "posted_rate": 4.95,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cibc.com/en/interest-rates/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:21.805728+00:00",
+    "scraped_at": "2026-12-10T10:45:28.304281+00:00",
     "raw_data": {
       "source": "cibc_live_scrape",
       "extraction_method": "product_rates_api",
@@ -1435,7 +1435,7 @@
       "term_key": "5_null_null_Years_T",
       "section": "special",
       "product": "High-ratio variable",
-      "published_at": "Thu Oct 29 00:00:00 EDT 2026",
+      "published_at": "Thu Dec 10 00:00:00 EST 2026",
       "featured": true
     }
   },
@@ -1451,7 +1451,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.nbc.ca/personal/mortgages.html",
-    "scraped_at": "2026-12-10T01:10:22.632347",
+    "scraped_at": "2026-12-10T10:45:29.312108",
     "raw_data": {
       "source": "nationalbank_live_scrape",
       "years": 3
@@ -1469,7 +1469,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.nbc.ca/personal/mortgages.html",
-    "scraped_at": "2026-12-10T01:10:22.632347",
+    "scraped_at": "2026-12-10T10:45:29.312108",
     "raw_data": {
       "source": "nationalbank_live_scrape",
       "years": 5
@@ -1487,7 +1487,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.nbc.ca/personal/mortgages.html",
-    "scraped_at": "2026-12-10T01:10:22.632347",
+    "scraped_at": "2026-12-10T10:45:29.312108",
     "raw_data": {
       "source": "nationalbank_live_scrape",
       "years": 5
@@ -1505,7 +1505,7 @@
     "ltv_tier": "0-65%",
     "spread_to_prime": null,
     "source_url": "https://www.nesto.ca/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:26.400425",
+    "scraped_at": "2026-12-10T10:45:32.590916",
     "raw_data": {
       "source": "nesto_live_scrape",
       "years": 5,
@@ -1526,7 +1526,7 @@
     "ltv_tier": "65-80%",
     "spread_to_prime": null,
     "source_url": "https://www.nesto.ca/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:26.400425",
+    "scraped_at": "2026-12-10T10:45:32.590916",
     "raw_data": {
       "source": "nesto_live_scrape",
       "years": 5,
@@ -1547,7 +1547,7 @@
     "ltv_tier": "0-65%",
     "spread_to_prime": null,
     "source_url": "https://www.nesto.ca/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:26.400425",
+    "scraped_at": "2026-12-10T10:45:32.590916",
     "raw_data": {
       "source": "nesto_live_scrape",
       "years": 5,
@@ -1568,7 +1568,7 @@
     "ltv_tier": "65-80%",
     "spread_to_prime": null,
     "source_url": "https://www.nesto.ca/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:26.400425",
+    "scraped_at": "2026-12-10T10:45:32.590916",
     "raw_data": {
       "source": "nesto_live_scrape",
       "years": 5,
@@ -1582,18 +1582,18 @@
     "lender_slug": "tangerine",
     "term_months": 60,
     "rate_type": "variable",
-    "rate": 4.05,
+    "rate": 4.3,
     "mortgage_type": "uninsured",
     "apr": null,
     "posted_rate": null,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.tangerine.ca/en/rates/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:29.036732",
+    "scraped_at": "2026-12-10T10:45:35.199886",
     "raw_data": {
       "source": "tangerine_live_scrape",
       "term_text": "5 Year Variable Mortgage",
-      "rate_text": "4.05%"
+      "rate_text": "4.30%"
     }
   },
   {
@@ -1608,7 +1608,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.tangerine.ca/en/rates/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:29.036732",
+    "scraped_at": "2026-12-10T10:45:35.199886",
     "raw_data": {
       "source": "tangerine_live_scrape",
       "term_text": "1 Year Fixed Mortgage",
@@ -1627,7 +1627,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.tangerine.ca/en/rates/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:29.036732",
+    "scraped_at": "2026-12-10T10:45:35.199886",
     "raw_data": {
       "source": "tangerine_live_scrape",
       "term_text": "2 Year Fixed Mortgage",
@@ -1646,7 +1646,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.tangerine.ca/en/rates/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:29.036732",
+    "scraped_at": "2026-12-10T10:45:35.199886",
     "raw_data": {
       "source": "tangerine_live_scrape",
       "term_text": "3 Year Fixed Mortgage",
@@ -1665,7 +1665,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.tangerine.ca/en/rates/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:29.036732",
+    "scraped_at": "2026-12-10T10:45:35.199886",
     "raw_data": {
       "source": "tangerine_live_scrape",
       "term_text": "4 Year Fixed Mortgage",
@@ -1684,7 +1684,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.tangerine.ca/en/rates/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:29.036732",
+    "scraped_at": "2026-12-10T10:45:35.199886",
     "raw_data": {
       "source": "tangerine_live_scrape",
       "term_text": "5 Year Fixed Mortgage",
@@ -1703,7 +1703,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.tangerine.ca/en/rates/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:29.036732",
+    "scraped_at": "2026-12-10T10:45:35.199886",
     "raw_data": {
       "source": "tangerine_live_scrape",
       "term_text": "7 Year Fixed Mortgage",
@@ -1722,7 +1722,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.tangerine.ca/en/rates/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:29.036732",
+    "scraped_at": "2026-12-10T10:45:35.199886",
     "raw_data": {
       "source": "tangerine_live_scrape",
       "term_text": "10 Year Fixed Mortgage",
@@ -1741,7 +1741,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.simplii.com/en/rates/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:32.246176+00:00",
+    "scraped_at": "2026-12-10T10:45:38.380999+00:00",
     "raw_data": {
       "source": "simplii_live_scrape",
       "extraction_method": "rds_product_rates_api",
@@ -1765,7 +1765,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.simplii.com/en/rates/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:32.246176+00:00",
+    "scraped_at": "2026-12-10T10:45:38.380999+00:00",
     "raw_data": {
       "source": "simplii_live_scrape",
       "extraction_method": "rds_product_rates_api",
@@ -1789,7 +1789,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.simplii.com/en/rates/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:32.246176+00:00",
+    "scraped_at": "2026-12-10T10:45:38.380999+00:00",
     "raw_data": {
       "source": "simplii_live_scrape",
       "extraction_method": "rds_product_rates_api",
@@ -1813,7 +1813,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.simplii.com/en/rates/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:32.246176+00:00",
+    "scraped_at": "2026-12-10T10:45:38.380999+00:00",
     "raw_data": {
       "source": "simplii_live_scrape",
       "extraction_method": "rds_product_rates_api",
@@ -1830,14 +1830,14 @@
     "lender_slug": "simplii",
     "term_months": 60,
     "rate_type": "variable",
-    "rate": 4.45,
+    "rate": 4.7,
     "mortgage_type": "uninsured",
     "apr": null,
     "posted_rate": null,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.simplii.com/en/rates/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:32.246176+00:00",
+    "scraped_at": "2026-12-10T10:45:38.380999+00:00",
     "raw_data": {
       "source": "simplii_live_scrape",
       "extraction_method": "rds_product_rates_api",
@@ -1845,7 +1845,7 @@
       "product_code": "5YRVARCLO",
       "term_key": "5_null_null_Years_T",
       "section": "special",
-      "published_at": "Tue Dec 01 00:00:00 EST 2026",
+      "published_at": "Thu Dec 10 00:00:00 EST 2026",
       "featured": true
     }
   },
@@ -1861,7 +1861,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.alternabank.ca/en/personal/rates/mortgages",
-    "scraped_at": "2026-12-10T01:10:32.952602+00:00",
+    "scraped_at": "2026-12-10T10:45:39.209102+00:00",
     "raw_data": {
       "source": "alterna_live_scrape",
       "extraction_method": "http_html",
@@ -1880,7 +1880,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.alternabank.ca/en/personal/rates/mortgages",
-    "scraped_at": "2026-12-10T01:10:32.952602+00:00",
+    "scraped_at": "2026-12-10T10:45:39.209102+00:00",
     "raw_data": {
       "source": "alterna_live_scrape",
       "extraction_method": "http_html",
@@ -1899,7 +1899,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.alternabank.ca/en/personal/rates/mortgages",
-    "scraped_at": "2026-12-10T01:10:32.952602+00:00",
+    "scraped_at": "2026-12-10T10:45:39.209102+00:00",
     "raw_data": {
       "source": "alterna_live_scrape",
       "extraction_method": "http_html",
@@ -1918,7 +1918,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.alternabank.ca/en/personal/rates/mortgages",
-    "scraped_at": "2026-12-10T01:10:32.952602+00:00",
+    "scraped_at": "2026-12-10T10:45:39.209102+00:00",
     "raw_data": {
       "source": "alterna_live_scrape",
       "extraction_method": "http_html",
@@ -1937,7 +1937,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.alternabank.ca/en/personal/rates/mortgages",
-    "scraped_at": "2026-12-10T01:10:32.952602+00:00",
+    "scraped_at": "2026-12-10T10:45:39.209102+00:00",
     "raw_data": {
       "source": "alterna_live_scrape",
       "extraction_method": "http_html",
@@ -1956,7 +1956,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.alternabank.ca/en/personal/rates/mortgages",
-    "scraped_at": "2026-12-10T01:10:32.952602+00:00",
+    "scraped_at": "2026-12-10T10:45:39.209102+00:00",
     "raw_data": {
       "source": "alterna_live_scrape",
       "extraction_method": "http_html",
@@ -1975,7 +1975,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.alternabank.ca/en/personal/rates/mortgages",
-    "scraped_at": "2026-12-10T01:10:32.952602+00:00",
+    "scraped_at": "2026-12-10T10:45:39.209102+00:00",
     "raw_data": {
       "source": "alterna_live_scrape",
       "extraction_method": "http_html",
@@ -1994,7 +1994,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.alternabank.ca/en/personal/rates/mortgages",
-    "scraped_at": "2026-12-10T01:10:32.952602+00:00",
+    "scraped_at": "2026-12-10T10:45:39.209102+00:00",
     "raw_data": {
       "source": "alterna_live_scrape",
       "extraction_method": "http_html",
@@ -2013,7 +2013,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.alternabank.ca/en/personal/rates/mortgages",
-    "scraped_at": "2026-12-10T01:10:32.952602+00:00",
+    "scraped_at": "2026-12-10T10:45:39.209102+00:00",
     "raw_data": {
       "source": "alterna_live_scrape",
       "extraction_method": "http_html",
@@ -2032,7 +2032,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.alternabank.ca/en/personal/rates/mortgages",
-    "scraped_at": "2026-12-10T01:10:32.952602+00:00",
+    "scraped_at": "2026-12-10T10:45:39.209102+00:00",
     "raw_data": {
       "source": "alterna_live_scrape",
       "extraction_method": "http_html",
@@ -2051,7 +2051,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.alternabank.ca/en/personal/rates/mortgages",
-    "scraped_at": "2026-12-10T01:10:32.952602+00:00",
+    "scraped_at": "2026-12-10T10:45:39.209102+00:00",
     "raw_data": {
       "source": "alterna_live_scrape",
       "extraction_method": "http_html",
@@ -2070,7 +2070,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.wealthsimple.com/en-ca/mortgages",
-    "scraped_at": "2026-12-09T20:10:33.305097-05:00",
+    "scraped_at": "2026-12-10T05:45:39.572600-05:00",
     "raw_data": {
       "source": "wealthsimple_live_scrape",
       "years": 5,
@@ -2090,7 +2090,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.wealthsimple.com/en-ca/mortgages",
-    "scraped_at": "2026-12-09T20:10:33.305097-05:00",
+    "scraped_at": "2026-12-10T05:45:39.572600-05:00",
     "raw_data": {
       "source": "wealthsimple_live_scrape",
       "years": 5,
@@ -2110,7 +2110,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.meridiancu.ca/personal/rates-and-fees/mortgage-and-borrowing-rates",
-    "scraped_at": "2026-12-10T01:10:36.927462+00:00",
+    "scraped_at": "2026-12-10T10:45:43.219122+00:00",
     "raw_data": {
       "source": "meridian_live_scrape",
       "extraction_method": "http_html",
@@ -2129,7 +2129,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.meridiancu.ca/personal/rates-and-fees/mortgage-and-borrowing-rates",
-    "scraped_at": "2026-12-10T01:10:36.927462+00:00",
+    "scraped_at": "2026-12-10T10:45:43.219122+00:00",
     "raw_data": {
       "source": "meridian_live_scrape",
       "extraction_method": "http_html",
@@ -2148,7 +2148,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.meridiancu.ca/personal/rates-and-fees/mortgage-and-borrowing-rates",
-    "scraped_at": "2026-12-10T01:10:36.927462+00:00",
+    "scraped_at": "2026-12-10T10:45:43.219122+00:00",
     "raw_data": {
       "source": "meridian_live_scrape",
       "extraction_method": "http_html",
@@ -2167,7 +2167,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.meridiancu.ca/personal/rates-and-fees/mortgage-and-borrowing-rates",
-    "scraped_at": "2026-12-10T01:10:36.927462+00:00",
+    "scraped_at": "2026-12-10T10:45:43.219122+00:00",
     "raw_data": {
       "source": "meridian_live_scrape",
       "extraction_method": "http_html",
@@ -2186,7 +2186,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.meridiancu.ca/personal/rates-and-fees/mortgage-and-borrowing-rates",
-    "scraped_at": "2026-12-10T01:10:36.927462+00:00",
+    "scraped_at": "2026-12-10T10:45:43.219122+00:00",
     "raw_data": {
       "source": "meridian_live_scrape",
       "extraction_method": "http_html",
@@ -2205,7 +2205,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.meridiancu.ca/personal/rates-and-fees/mortgage-and-borrowing-rates",
-    "scraped_at": "2026-12-10T01:10:36.927462+00:00",
+    "scraped_at": "2026-12-10T10:45:43.219122+00:00",
     "raw_data": {
       "source": "meridian_live_scrape",
       "extraction_method": "http_html",
@@ -2224,7 +2224,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.meridiancu.ca/personal/rates-and-fees/mortgage-and-borrowing-rates",
-    "scraped_at": "2026-12-10T01:10:36.927462+00:00",
+    "scraped_at": "2026-12-10T10:45:43.219122+00:00",
     "raw_data": {
       "source": "meridian_live_scrape",
       "extraction_method": "http_html",
@@ -2243,7 +2243,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.meridiancu.ca/personal/rates-and-fees/mortgage-and-borrowing-rates",
-    "scraped_at": "2026-12-10T01:10:36.927462+00:00",
+    "scraped_at": "2026-12-10T10:45:43.219122+00:00",
     "raw_data": {
       "source": "meridian_live_scrape",
       "extraction_method": "http_html",
@@ -2262,7 +2262,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.meridiancu.ca/personal/rates-and-fees/mortgage-and-borrowing-rates",
-    "scraped_at": "2026-12-10T01:10:36.927462+00:00",
+    "scraped_at": "2026-12-10T10:45:43.219122+00:00",
     "raw_data": {
       "source": "meridian_live_scrape",
       "extraction_method": "http_html",
@@ -2281,7 +2281,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.meridiancu.ca/personal/rates-and-fees/mortgage-and-borrowing-rates",
-    "scraped_at": "2026-12-10T01:10:36.927462+00:00",
+    "scraped_at": "2026-12-10T10:45:43.219122+00:00",
     "raw_data": {
       "source": "meridian_live_scrape",
       "extraction_method": "http_html",
@@ -2293,18 +2293,18 @@
     "lender_slug": "meridian",
     "term_months": 60,
     "rate_type": "variable",
-    "rate": 3.99,
+    "rate": 4.24,
     "mortgage_type": "uninsured",
     "apr": null,
     "posted_rate": null,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.meridiancu.ca/personal/rates-and-fees/mortgage-and-borrowing-rates",
-    "scraped_at": "2026-12-10T01:10:36.927462+00:00",
+    "scraped_at": "2026-12-10T10:45:43.219122+00:00",
     "raw_data": {
       "source": "meridian_live_scrape",
       "extraction_method": "http_html",
-      "context": "Variable-rate mortgages | 5-Year Closed | 3.99% (Prime - 0.71%) | 4.01% APR"
+      "context": "Variable-rate mortgages | 5-Year Closed | 4.24% (Prime - 0.71%) | 4.26% APR"
     }
   },
   {
@@ -2312,18 +2312,18 @@
     "lender_slug": "meridian",
     "term_months": 60,
     "rate_type": "variable",
-    "rate": 3.79,
+    "rate": 4.04,
     "mortgage_type": "insured",
     "apr": null,
     "posted_rate": null,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.meridiancu.ca/personal/rates-and-fees/mortgage-and-borrowing-rates",
-    "scraped_at": "2026-12-10T01:10:36.927462+00:00",
+    "scraped_at": "2026-12-10T10:45:43.219122+00:00",
     "raw_data": {
       "source": "meridian_live_scrape",
       "extraction_method": "http_html",
-      "context": "Variable-rate mortgages | 5-Year Closed High Ratio | 3.79% (Prime - 0.91%) | 3.81% APR"
+      "context": "Variable-rate mortgages | 5-Year Closed High Ratio | 4.04% (Prime - 0.91%) | 4.06% APR"
     }
   },
   {
@@ -2338,7 +2338,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.desjardins.com/en/mortgage/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:37.344287+00:00",
+    "scraped_at": "2026-12-10T10:45:43.537789+00:00",
     "raw_data": {
       "source": "desjardins_live_scrape",
       "extraction_method": "http_html",
@@ -2357,7 +2357,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.desjardins.com/en/mortgage/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:37.344287+00:00",
+    "scraped_at": "2026-12-10T10:45:43.537789+00:00",
     "raw_data": {
       "source": "desjardins_live_scrape",
       "extraction_method": "http_html",
@@ -2376,7 +2376,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.desjardins.com/en/mortgage/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:37.344287+00:00",
+    "scraped_at": "2026-12-10T10:45:43.537789+00:00",
     "raw_data": {
       "source": "desjardins_live_scrape",
       "extraction_method": "http_html",
@@ -2395,7 +2395,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.desjardins.com/en/mortgage/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:37.344287+00:00",
+    "scraped_at": "2026-12-10T10:45:43.537789+00:00",
     "raw_data": {
       "source": "desjardins_live_scrape",
       "extraction_method": "http_html",
@@ -2414,7 +2414,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.desjardins.com/en/mortgage/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:37.344287+00:00",
+    "scraped_at": "2026-12-10T10:45:43.537789+00:00",
     "raw_data": {
       "source": "desjardins_live_scrape",
       "extraction_method": "http_html",
@@ -2433,7 +2433,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.desjardins.com/en/mortgage/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:37.344287+00:00",
+    "scraped_at": "2026-12-10T10:45:43.537789+00:00",
     "raw_data": {
       "source": "desjardins_live_scrape",
       "extraction_method": "http_html",
@@ -2452,7 +2452,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.desjardins.com/en/mortgage/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:37.344287+00:00",
+    "scraped_at": "2026-12-10T10:45:43.537789+00:00",
     "raw_data": {
       "source": "desjardins_live_scrape",
       "extraction_method": "http_html",
@@ -2471,7 +2471,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.desjardins.com/en/mortgage/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:37.344287+00:00",
+    "scraped_at": "2026-12-10T10:45:43.537789+00:00",
     "raw_data": {
       "source": "desjardins_live_scrape",
       "extraction_method": "http_html",
@@ -2490,7 +2490,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.desjardins.com/en/mortgage/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:37.344287+00:00",
+    "scraped_at": "2026-12-10T10:45:43.537789+00:00",
     "raw_data": {
       "source": "desjardins_live_scrape",
       "extraction_method": "http_html",
@@ -2502,18 +2502,18 @@
     "lender_slug": "desjardins",
     "term_months": 60,
     "rate_type": "variable",
-    "rate": 4.35,
+    "rate": 4.6,
     "mortgage_type": "uninsured",
     "apr": null,
     "posted_rate": null,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.desjardins.com/en/mortgage/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:37.344287+00:00",
+    "scraped_at": "2026-12-10T10:45:43.537789+00:00",
     "raw_data": {
       "source": "desjardins_live_scrape",
       "extraction_method": "http_html",
-      "context": "Variable-rate mortgages Interest rate depends on term | 5 years (special rate) | 4.35% 2"
+      "context": "Variable-rate mortgages Interest rate depends on term | 5 years (special rate) | 4.60% 2"
     }
   },
   {
@@ -2521,18 +2521,18 @@
     "lender_slug": "desjardins",
     "term_months": 12,
     "rate_type": "variable",
-    "rate": 5.95,
+    "rate": 6.2,
     "mortgage_type": "uninsured",
     "apr": null,
     "posted_rate": null,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.desjardins.com/en/mortgage/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:37.344287+00:00",
+    "scraped_at": "2026-12-10T10:45:43.537789+00:00",
     "raw_data": {
       "source": "desjardins_live_scrape",
       "extraction_method": "http_html",
-      "context": "Variable-rate mortgages Interest rate depends on term | 1 year | 5.95%"
+      "context": "Variable-rate mortgages Interest rate depends on term | 1 year | 6.20%"
     }
   },
   {
@@ -2540,18 +2540,18 @@
     "lender_slug": "desjardins",
     "term_months": 24,
     "rate_type": "variable",
-    "rate": 5.95,
+    "rate": 6.2,
     "mortgage_type": "uninsured",
     "apr": null,
     "posted_rate": null,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.desjardins.com/en/mortgage/mortgage-rates.html",
-    "scraped_at": "2026-12-10T01:10:37.344287+00:00",
+    "scraped_at": "2026-12-10T10:45:43.537789+00:00",
     "raw_data": {
       "source": "desjardins_live_scrape",
       "extraction_method": "http_html",
-      "context": "Variable-rate mortgages Interest rate depends on term | 2 years | 5.95%"
+      "context": "Variable-rate mortgages Interest rate depends on term | 2 years | 6.20%"
     }
   },
   {
@@ -2566,7 +2566,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.vancity.com/borrow/mortgages",
-    "scraped_at": "2026-12-10T01:10:37.765478+00:00",
+    "scraped_at": "2026-12-10T10:45:44.044452+00:00",
     "raw_data": {
       "source": "vancity_live_scrape",
       "extraction_method": "http_html",
@@ -2585,7 +2585,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.vancity.com/borrow/mortgages",
-    "scraped_at": "2026-12-10T01:10:37.765478+00:00",
+    "scraped_at": "2026-12-10T10:45:44.044452+00:00",
     "raw_data": {
       "source": "vancity_live_scrape",
       "extraction_method": "http_html",
@@ -2604,7 +2604,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.vancity.com/borrow/mortgages",
-    "scraped_at": "2026-12-10T01:10:37.765478+00:00",
+    "scraped_at": "2026-12-10T10:45:44.044452+00:00",
     "raw_data": {
       "source": "vancity_live_scrape",
       "extraction_method": "http_html",
@@ -2623,7 +2623,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.coastcapitalsavings.com/mortgages",
-    "scraped_at": "2026-12-10T01:10:38.209933+00:00",
+    "scraped_at": "2026-12-10T10:45:44.615057+00:00",
     "raw_data": {
       "source": "coastcapital_live_scrape",
       "extraction_method": "safari_tls",
@@ -2637,14 +2637,14 @@
     "lender_slug": "coastcapital",
     "term_months": 60,
     "rate_type": "variable",
-    "rate": 4.11,
+    "rate": 4.36,
     "mortgage_type": "insured",
     "apr": null,
     "posted_rate": null,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.coastcapitalsavings.com/mortgages",
-    "scraped_at": "2026-12-10T01:10:38.209933+00:00",
+    "scraped_at": "2026-12-10T10:45:44.615057+00:00",
     "raw_data": {
       "source": "coastcapital_live_scrape",
       "extraction_method": "safari_tls",
@@ -2658,14 +2658,14 @@
     "lender_slug": "coastcapital",
     "term_months": 60,
     "rate_type": "variable",
-    "rate": 4.43,
+    "rate": 4.68,
     "mortgage_type": "uninsured",
     "apr": null,
     "posted_rate": null,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.coastcapitalsavings.com/mortgages",
-    "scraped_at": "2026-12-10T01:10:38.209933+00:00",
+    "scraped_at": "2026-12-10T10:45:44.615057+00:00",
     "raw_data": {
       "source": "coastcapital_live_scrape",
       "extraction_method": "safari_tls",
@@ -2686,7 +2686,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.coastcapitalsavings.com/mortgages",
-    "scraped_at": "2026-12-10T01:10:38.209933+00:00",
+    "scraped_at": "2026-12-10T10:45:44.615057+00:00",
     "raw_data": {
       "source": "coastcapital_live_scrape",
       "extraction_method": "safari_tls",
@@ -2707,7 +2707,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.atb.com/resources/rates/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:38.706470+00:00",
+    "scraped_at": "2026-12-10T10:45:45.183128+00:00",
     "raw_data": {
       "source": "atb_live_scrape",
       "extraction_method": "http_html",
@@ -2726,7 +2726,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.atb.com/resources/rates/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:38.706470+00:00",
+    "scraped_at": "2026-12-10T10:45:45.183128+00:00",
     "raw_data": {
       "source": "atb_live_scrape",
       "extraction_method": "http_html",
@@ -2738,18 +2738,18 @@
     "lender_slug": "atb",
     "term_months": 60,
     "rate_type": "variable",
-    "rate": 4.2,
+    "rate": 4.45,
     "mortgage_type": "insured",
     "apr": null,
     "posted_rate": null,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.atb.com/resources/rates/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:38.706470+00:00",
+    "scraped_at": "2026-12-10T10:45:45.183128+00:00",
     "raw_data": {
       "source": "atb_live_scrape",
       "extraction_method": "http_html",
-      "context": "Our featured offers | 5 Year Variable High Ratio | 4.20% | -"
+      "context": "Our featured offers | 5 Year Variable High Ratio | 4.45% | -"
     }
   },
   {
@@ -2757,18 +2757,18 @@
     "lender_slug": "atb",
     "term_months": 60,
     "rate_type": "variable",
-    "rate": 4.35,
+    "rate": 4.6,
     "mortgage_type": "uninsured",
     "apr": null,
     "posted_rate": null,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.atb.com/resources/rates/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:38.706470+00:00",
+    "scraped_at": "2026-12-10T10:45:45.183128+00:00",
     "raw_data": {
       "source": "atb_live_scrape",
       "extraction_method": "http_html",
-      "context": "Our featured offers | 5 Year Variable | 4.35% | -"
+      "context": "Our featured offers | 5 Year Variable | 4.60% | -"
     }
   },
   {
@@ -2783,7 +2783,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.atb.com/resources/rates/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:38.706470+00:00",
+    "scraped_at": "2026-12-10T10:45:45.183128+00:00",
     "raw_data": {
       "source": "atb_live_scrape",
       "extraction_method": "http_html",
@@ -2802,7 +2802,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.atb.com/resources/rates/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:38.706470+00:00",
+    "scraped_at": "2026-12-10T10:45:45.183128+00:00",
     "raw_data": {
       "source": "atb_live_scrape",
       "extraction_method": "http_html",
@@ -2821,7 +2821,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.atb.com/resources/rates/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:38.706470+00:00",
+    "scraped_at": "2026-12-10T10:45:45.183128+00:00",
     "raw_data": {
       "source": "atb_live_scrape",
       "extraction_method": "http_html",
@@ -2840,7 +2840,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.atb.com/resources/rates/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:38.706470+00:00",
+    "scraped_at": "2026-12-10T10:45:45.183128+00:00",
     "raw_data": {
       "source": "atb_live_scrape",
       "extraction_method": "http_html",
@@ -2859,7 +2859,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.atb.com/resources/rates/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:38.706470+00:00",
+    "scraped_at": "2026-12-10T10:45:45.183128+00:00",
     "raw_data": {
       "source": "atb_live_scrape",
       "extraction_method": "http_html",
@@ -2878,7 +2878,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.atb.com/resources/rates/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:38.706470+00:00",
+    "scraped_at": "2026-12-10T10:45:45.183128+00:00",
     "raw_data": {
       "source": "atb_live_scrape",
       "extraction_method": "http_html",
@@ -2897,7 +2897,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.atb.com/resources/rates/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:38.706470+00:00",
+    "scraped_at": "2026-12-10T10:45:45.183128+00:00",
     "raw_data": {
       "source": "atb_live_scrape",
       "extraction_method": "http_html",
@@ -2916,7 +2916,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.atb.com/resources/rates/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:38.706470+00:00",
+    "scraped_at": "2026-12-10T10:45:45.183128+00:00",
     "raw_data": {
       "source": "atb_live_scrape",
       "extraction_method": "http_html",
@@ -2935,7 +2935,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.atb.com/resources/rates/mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:38.706470+00:00",
+    "scraped_at": "2026-12-10T10:45:45.183128+00:00",
     "raw_data": {
       "source": "atb_live_scrape",
       "extraction_method": "http_html",
@@ -2954,7 +2954,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.firstnational.ca/residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:39.079355+00:00",
+    "scraped_at": "2026-12-10T10:45:45.583725+00:00",
     "raw_data": {
       "source": "firstnational_live_scrape",
       "years": 2,
@@ -2974,7 +2974,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.firstnational.ca/residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:39.079355+00:00",
+    "scraped_at": "2026-12-10T10:45:45.583725+00:00",
     "raw_data": {
       "source": "firstnational_live_scrape",
       "years": 3,
@@ -2994,7 +2994,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.firstnational.ca/residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:39.079355+00:00",
+    "scraped_at": "2026-12-10T10:45:45.583725+00:00",
     "raw_data": {
       "source": "firstnational_live_scrape",
       "years": 4,
@@ -3014,7 +3014,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.firstnational.ca/residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:39.079355+00:00",
+    "scraped_at": "2026-12-10T10:45:45.583725+00:00",
     "raw_data": {
       "source": "firstnational_live_scrape",
       "years": 5,
@@ -3034,7 +3034,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.firstnational.ca/residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:39.079355+00:00",
+    "scraped_at": "2026-12-10T10:45:45.583725+00:00",
     "raw_data": {
       "source": "firstnational_live_scrape",
       "years": 7,
@@ -3054,7 +3054,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.firstnational.ca/residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:39.079355+00:00",
+    "scraped_at": "2026-12-10T10:45:45.583725+00:00",
     "raw_data": {
       "source": "firstnational_live_scrape",
       "years": 10,
@@ -3074,7 +3074,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.manulifebank.ca/current-rates.html",
-    "scraped_at": "2026-12-10T01:10:48.263960+00:00",
+    "scraped_at": "2026-12-10T10:45:54.435032+00:00",
     "raw_data": {
       "source": "manulife_live_scrape",
       "product": "Manulife One 1-year closed",
@@ -3096,7 +3096,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.manulifebank.ca/current-rates.html",
-    "scraped_at": "2026-12-10T01:10:48.263960+00:00",
+    "scraped_at": "2026-12-10T10:45:54.435032+00:00",
     "raw_data": {
       "source": "manulife_live_scrape",
       "product": "Manulife Bank Select 2-year closed",
@@ -3118,7 +3118,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.manulifebank.ca/current-rates.html",
-    "scraped_at": "2026-12-10T01:10:48.263960+00:00",
+    "scraped_at": "2026-12-10T10:45:54.435032+00:00",
     "raw_data": {
       "source": "manulife_live_scrape",
       "product": "Manulife One 3-year closed",
@@ -3140,7 +3140,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.manulifebank.ca/current-rates.html",
-    "scraped_at": "2026-12-10T01:10:48.263960+00:00",
+    "scraped_at": "2026-12-10T10:45:54.435032+00:00",
     "raw_data": {
       "source": "manulife_live_scrape",
       "product": "Manulife Bank Select 4-year closed",
@@ -3162,7 +3162,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.manulifebank.ca/current-rates.html",
-    "scraped_at": "2026-12-10T01:10:48.263960+00:00",
+    "scraped_at": "2026-12-10T10:45:54.435032+00:00",
     "raw_data": {
       "source": "manulife_live_scrape",
       "product": "Manulife Bank Select High Ratio mortgage 5-year closed fixed-rate",
@@ -3184,7 +3184,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.manulifebank.ca/current-rates.html",
-    "scraped_at": "2026-12-10T01:10:48.263960+00:00",
+    "scraped_at": "2026-12-10T10:45:54.435032+00:00",
     "raw_data": {
       "source": "manulife_live_scrape",
       "product": "Manulife Bank Select Mortgage (New clients only) 5-year closed fixed-rate",
@@ -3199,14 +3199,14 @@
     "lender_slug": "manulife",
     "term_months": 60,
     "rate_type": "variable",
-    "rate": 5.7,
+    "rate": 5.95,
     "mortgage_type": "uninsured",
     "apr": null,
     "posted_rate": null,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.manulifebank.ca/current-rates.html",
-    "scraped_at": "2026-12-10T01:10:48.263960+00:00",
+    "scraped_at": "2026-12-10T10:45:54.435032+00:00",
     "raw_data": {
       "source": "manulife_live_scrape",
       "product": "Manulife Bank Select 5-year closed (Manulife Bank prime + 0.00%)",
@@ -3228,7 +3228,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.manulifebank.ca/current-rates.html",
-    "scraped_at": "2026-12-10T01:10:48.263960+00:00",
+    "scraped_at": "2026-12-10T10:45:54.435032+00:00",
     "raw_data": {
       "source": "manulife_live_scrape",
       "product": "Manulife One 7-year closed",
@@ -3250,7 +3250,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.manulifebank.ca/current-rates.html",
-    "scraped_at": "2026-12-10T01:10:48.263960+00:00",
+    "scraped_at": "2026-12-10T10:45:54.435032+00:00",
     "raw_data": {
       "source": "manulife_live_scrape",
       "product": "Manulife One 10-year closed",
@@ -3272,7 +3272,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://rfa.ca/prime",
-    "scraped_at": "2026-12-10T01:10:49.329673+00:00",
+    "scraped_at": "2026-12-10T10:45:55.328749+00:00",
     "raw_data": {
       "source": "rfa_live_scrape",
       "extraction_method": "rfa_prime_rate_table",
@@ -3298,7 +3298,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://rfa.ca/prime",
-    "scraped_at": "2026-12-10T01:10:49.329673+00:00",
+    "scraped_at": "2026-12-10T10:45:55.328749+00:00",
     "raw_data": {
       "source": "rfa_live_scrape",
       "extraction_method": "rfa_prime_rate_table",
@@ -3324,7 +3324,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://rfa.ca/prime",
-    "scraped_at": "2026-12-10T01:10:49.329673+00:00",
+    "scraped_at": "2026-12-10T10:45:55.328749+00:00",
     "raw_data": {
       "source": "rfa_live_scrape",
       "extraction_method": "rfa_prime_rate_table",
@@ -3350,7 +3350,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://rfa.ca/prime",
-    "scraped_at": "2026-12-10T01:10:49.329673+00:00",
+    "scraped_at": "2026-12-10T10:45:55.328749+00:00",
     "raw_data": {
       "source": "rfa_live_scrape",
       "extraction_method": "rfa_prime_rate_table",
@@ -3376,7 +3376,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://rfa.ca/prime",
-    "scraped_at": "2026-12-10T01:10:49.329673+00:00",
+    "scraped_at": "2026-12-10T10:45:55.328749+00:00",
     "raw_data": {
       "source": "rfa_live_scrape",
       "extraction_method": "rfa_prime_rate_table",
@@ -3402,7 +3402,7 @@
     "ltv_tier": "\u2264 65%",
     "spread_to_prime": null,
     "source_url": "https://rfa.ca/prime",
-    "scraped_at": "2026-12-10T01:10:49.329673+00:00",
+    "scraped_at": "2026-12-10T10:45:55.328749+00:00",
     "raw_data": {
       "source": "rfa_live_scrape",
       "extraction_method": "rfa_prime_rate_table",
@@ -3434,7 +3434,7 @@
     "ltv_tier": "\u2264 65%",
     "spread_to_prime": null,
     "source_url": "https://rfa.ca/prime",
-    "scraped_at": "2026-12-10T01:10:49.329673+00:00",
+    "scraped_at": "2026-12-10T10:45:55.328749+00:00",
     "raw_data": {
       "source": "rfa_live_scrape",
       "extraction_method": "rfa_prime_rate_table",
@@ -3466,7 +3466,7 @@
     "ltv_tier": "\u2264 65%",
     "spread_to_prime": null,
     "source_url": "https://rfa.ca/prime",
-    "scraped_at": "2026-12-10T01:10:49.329673+00:00",
+    "scraped_at": "2026-12-10T10:45:55.328749+00:00",
     "raw_data": {
       "source": "rfa_live_scrape",
       "extraction_method": "rfa_prime_rate_table",
@@ -3498,7 +3498,7 @@
     "ltv_tier": "\u2264 65%",
     "spread_to_prime": null,
     "source_url": "https://rfa.ca/prime",
-    "scraped_at": "2026-12-10T01:10:49.329673+00:00",
+    "scraped_at": "2026-12-10T10:45:55.328749+00:00",
     "raw_data": {
       "source": "rfa_live_scrape",
       "extraction_method": "rfa_prime_rate_table",
@@ -3530,7 +3530,7 @@
     "ltv_tier": "\u2264 65%",
     "spread_to_prime": null,
     "source_url": "https://rfa.ca/prime",
-    "scraped_at": "2026-12-10T01:10:49.329673+00:00",
+    "scraped_at": "2026-12-10T10:45:55.328749+00:00",
     "raw_data": {
       "source": "rfa_live_scrape",
       "extraction_method": "rfa_prime_rate_table",
@@ -3562,7 +3562,7 @@
     "ltv_tier": "\u2264 80%",
     "spread_to_prime": null,
     "source_url": "https://rfa.ca/prime",
-    "scraped_at": "2026-12-10T01:10:49.329673+00:00",
+    "scraped_at": "2026-12-10T10:45:55.328749+00:00",
     "raw_data": {
       "source": "rfa_live_scrape",
       "extraction_method": "rfa_prime_rate_table",
@@ -3584,20 +3584,20 @@
     "lender_slug": "cmls",
     "term_months": 36,
     "rate_type": "variable",
-    "rate": 5.0,
+    "rate": 5.25,
     "mortgage_type": "insured",
     "apr": null,
     "posted_rate": null,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cmls.ca/what-we-do/cmls-residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:50.328459+00:00",
+    "scraped_at": "2026-12-10T10:45:56.366225+00:00",
     "raw_data": {
       "source": "cmls_live_scrape",
       "extraction_method": "embedded_mortgage_rates",
       "product": "Adjustable 3 Year Mortgages",
       "term_code": "8",
-      "effective": "December 9th, 2026",
+      "effective": "December 10th, 2026",
       "featured": false
     }
   },
@@ -3606,20 +3606,20 @@
     "lender_slug": "cmls",
     "term_months": 60,
     "rate_type": "variable",
-    "rate": 4.9,
+    "rate": 5.15,
     "mortgage_type": "insured",
     "apr": null,
     "posted_rate": null,
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cmls.ca/what-we-do/cmls-residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:50.328459+00:00",
+    "scraped_at": "2026-12-10T10:45:56.366225+00:00",
     "raw_data": {
       "source": "cmls_live_scrape",
       "extraction_method": "embedded_mortgage_rates",
       "product": "Adjustable 5 Year Mortgages",
       "term_code": "9",
-      "effective": "December 9th, 2026",
+      "effective": "December 10th, 2026",
       "featured": true
     }
   },
@@ -3635,13 +3635,13 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cmls.ca/what-we-do/cmls-residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:50.328459+00:00",
+    "scraped_at": "2026-12-10T10:45:56.366225+00:00",
     "raw_data": {
       "source": "cmls_live_scrape",
       "extraction_method": "embedded_mortgage_rates",
       "product": "Fixed 1 Year Mortgage",
       "term_code": "1",
-      "effective": "December 9th, 2026",
+      "effective": "December 10th, 2026",
       "featured": false
     }
   },
@@ -3657,13 +3657,13 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cmls.ca/what-we-do/cmls-residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:50.328459+00:00",
+    "scraped_at": "2026-12-10T10:45:56.366225+00:00",
     "raw_data": {
       "source": "cmls_live_scrape",
       "extraction_method": "embedded_mortgage_rates",
       "product": "Fixed 2 Year Mortgages",
       "term_code": "2",
-      "effective": "December 9th, 2026",
+      "effective": "December 10th, 2026",
       "featured": false
     }
   },
@@ -3679,13 +3679,13 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cmls.ca/what-we-do/cmls-residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:50.328459+00:00",
+    "scraped_at": "2026-12-10T10:45:56.366225+00:00",
     "raw_data": {
       "source": "cmls_live_scrape",
       "extraction_method": "embedded_mortgage_rates",
       "product": "Fixed 3 Year Mortgages",
       "term_code": "3",
-      "effective": "December 9th, 2026",
+      "effective": "December 10th, 2026",
       "featured": false
     }
   },
@@ -3701,13 +3701,13 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cmls.ca/what-we-do/cmls-residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:50.328459+00:00",
+    "scraped_at": "2026-12-10T10:45:56.366225+00:00",
     "raw_data": {
       "source": "cmls_live_scrape",
       "extraction_method": "embedded_mortgage_rates",
       "product": "Fixed 4 Year Mortgages",
       "term_code": "4",
-      "effective": "December 9th, 2026",
+      "effective": "December 10th, 2026",
       "featured": false
     }
   },
@@ -3723,13 +3723,13 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cmls.ca/what-we-do/cmls-residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:50.328459+00:00",
+    "scraped_at": "2026-12-10T10:45:56.366225+00:00",
     "raw_data": {
       "source": "cmls_live_scrape",
       "extraction_method": "embedded_mortgage_rates",
       "product": "5 Year Rate Advantage",
       "term_code": "11",
-      "effective": "December 9th, 2026",
+      "effective": "December 10th, 2026",
       "featured": true
     }
   },
@@ -3745,13 +3745,13 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cmls.ca/what-we-do/cmls-residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:50.328459+00:00",
+    "scraped_at": "2026-12-10T10:45:56.366225+00:00",
     "raw_data": {
       "source": "cmls_live_scrape",
       "extraction_method": "embedded_mortgage_rates",
       "product": "Fixed 6 Year Mortgages",
       "term_code": "15",
-      "effective": "December 9th, 2026",
+      "effective": "December 10th, 2026",
       "featured": false
     }
   },
@@ -3767,13 +3767,13 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cmls.ca/what-we-do/cmls-residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:50.328459+00:00",
+    "scraped_at": "2026-12-10T10:45:56.366225+00:00",
     "raw_data": {
       "source": "cmls_live_scrape",
       "extraction_method": "embedded_mortgage_rates",
       "product": "Fixed 7 Year Mortgages",
       "term_code": "6",
-      "effective": "December 9th, 2026",
+      "effective": "December 10th, 2026",
       "featured": false
     }
   },
@@ -3789,13 +3789,13 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cmls.ca/what-we-do/cmls-residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:50.328459+00:00",
+    "scraped_at": "2026-12-10T10:45:56.366225+00:00",
     "raw_data": {
       "source": "cmls_live_scrape",
       "extraction_method": "embedded_mortgage_rates",
       "product": "Fixed 10 Year Mortgages",
       "term_code": "7",
-      "effective": "December 9th, 2026",
+      "effective": "December 10th, 2026",
       "featured": false
     }
   },
@@ -3811,13 +3811,13 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cmls.ca/what-we-do/cmls-residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:50.328459+00:00",
+    "scraped_at": "2026-12-10T10:45:56.366225+00:00",
     "raw_data": {
       "source": "cmls_live_scrape",
       "extraction_method": "embedded_mortgage_rates",
       "product": "1 Year Uninsured Closed",
       "term_code": "25",
-      "effective": "December 9th, 2026",
+      "effective": "December 10th, 2026",
       "featured": false
     }
   },
@@ -3833,13 +3833,13 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cmls.ca/what-we-do/cmls-residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:50.328459+00:00",
+    "scraped_at": "2026-12-10T10:45:56.366225+00:00",
     "raw_data": {
       "source": "cmls_live_scrape",
       "extraction_method": "embedded_mortgage_rates",
       "product": "2 Year Uninsured Closed",
       "term_code": "26",
-      "effective": "December 9th, 2026",
+      "effective": "December 10th, 2026",
       "featured": false
     }
   },
@@ -3855,13 +3855,13 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cmls.ca/what-we-do/cmls-residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:50.328459+00:00",
+    "scraped_at": "2026-12-10T10:45:56.366225+00:00",
     "raw_data": {
       "source": "cmls_live_scrape",
       "extraction_method": "embedded_mortgage_rates",
       "product": "3 Year Uninsured Closed",
       "term_code": "27",
-      "effective": "December 9th, 2026",
+      "effective": "December 10th, 2026",
       "featured": false
     }
   },
@@ -3877,13 +3877,13 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cmls.ca/what-we-do/cmls-residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:50.328459+00:00",
+    "scraped_at": "2026-12-10T10:45:56.366225+00:00",
     "raw_data": {
       "source": "cmls_live_scrape",
       "extraction_method": "embedded_mortgage_rates",
       "product": "4 Year Uninsured Closed",
       "term_code": "29",
-      "effective": "December 9th, 2026",
+      "effective": "December 10th, 2026",
       "featured": false
     }
   },
@@ -3899,13 +3899,13 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.cmls.ca/what-we-do/cmls-residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:50.328459+00:00",
+    "scraped_at": "2026-12-10T10:45:56.366225+00:00",
     "raw_data": {
       "source": "cmls_live_scrape",
       "extraction_method": "embedded_mortgage_rates",
       "product": "5 Year Uninsured Closed",
       "term_code": "16",
-      "effective": "December 9th, 2026",
+      "effective": "December 10th, 2026",
       "featured": true
     }
   },
@@ -3921,7 +3921,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.butlermortgage.ca/low-mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:50.684828+00:00",
+    "scraped_at": "2026-12-10T10:45:56.754564+00:00",
     "raw_data": {
       "source": "butlermortgage_live_scrape",
       "product": "6-MTH/FIXED",
@@ -3940,7 +3940,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.butlermortgage.ca/low-mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:50.684828+00:00",
+    "scraped_at": "2026-12-10T10:45:56.754564+00:00",
     "raw_data": {
       "source": "butlermortgage_live_scrape",
       "product": "2-YEAR/FIXED",
@@ -3959,7 +3959,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.butlermortgage.ca/low-mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:50.684828+00:00",
+    "scraped_at": "2026-12-10T10:45:56.754564+00:00",
     "raw_data": {
       "source": "butlermortgage_live_scrape",
       "product": "3-YEAR/FIXED",
@@ -3978,7 +3978,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.butlermortgage.ca/low-mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:50.684828+00:00",
+    "scraped_at": "2026-12-10T10:45:56.754564+00:00",
     "raw_data": {
       "source": "butlermortgage_live_scrape",
       "product": "3-YEAR/VARIABLE",
@@ -3997,7 +3997,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.butlermortgage.ca/low-mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:50.684828+00:00",
+    "scraped_at": "2026-12-10T10:45:56.754564+00:00",
     "raw_data": {
       "source": "butlermortgage_live_scrape",
       "product": "4-YEAR/FIXED",
@@ -4016,7 +4016,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.butlermortgage.ca/low-mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:50.684828+00:00",
+    "scraped_at": "2026-12-10T10:45:56.754564+00:00",
     "raw_data": {
       "source": "butlermortgage_live_scrape",
       "product": "5-YEAR/FIXED",
@@ -4035,7 +4035,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.butlermortgage.ca/low-mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:50.684828+00:00",
+    "scraped_at": "2026-12-10T10:45:56.754564+00:00",
     "raw_data": {
       "source": "butlermortgage_live_scrape",
       "product": "5-YEAR/VARIABLE",
@@ -4054,7 +4054,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.butlermortgage.ca/low-mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:50.684828+00:00",
+    "scraped_at": "2026-12-10T10:45:56.754564+00:00",
     "raw_data": {
       "source": "butlermortgage_live_scrape",
       "product": "7-YEAR/FIXED",
@@ -4073,7 +4073,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.butlermortgage.ca/low-mortgage-rates/",
-    "scraped_at": "2026-12-10T01:10:50.684828+00:00",
+    "scraped_at": "2026-12-10T10:45:56.754564+00:00",
     "raw_data": {
       "source": "butlermortgage_live_scrape",
       "product": "10-YEAR/FIXED",
@@ -4092,7 +4092,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.truenorthmortgage.ca/rates/ontario",
-    "scraped_at": "2026-12-10T01:10:51.150412",
+    "scraped_at": "2026-12-10T10:45:57.207566",
     "raw_data": {
       "source": "truenorth_live_scrape",
       "province": "ontario",
@@ -4113,7 +4113,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.truenorthmortgage.ca/rates/ontario",
-    "scraped_at": "2026-12-10T01:10:51.150412",
+    "scraped_at": "2026-12-10T10:45:57.207566",
     "raw_data": {
       "source": "truenorth_live_scrape",
       "province": "ontario",
@@ -4135,7 +4135,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.truenorthmortgage.ca/rates/ontario",
-    "scraped_at": "2026-12-10T01:10:51.150412",
+    "scraped_at": "2026-12-10T10:45:57.207566",
     "raw_data": {
       "source": "truenorth_live_scrape",
       "province": "ontario",
@@ -4156,7 +4156,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.truenorthmortgage.ca/rates/ontario",
-    "scraped_at": "2026-12-10T01:10:51.150412",
+    "scraped_at": "2026-12-10T10:45:57.207566",
     "raw_data": {
       "source": "truenorth_live_scrape",
       "province": "ontario",
@@ -4178,7 +4178,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.truenorthmortgage.ca/rates/ontario",
-    "scraped_at": "2026-12-10T01:10:51.150412",
+    "scraped_at": "2026-12-10T10:45:57.207566",
     "raw_data": {
       "source": "truenorth_live_scrape",
       "province": "ontario",
@@ -4199,7 +4199,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.truenorthmortgage.ca/rates/ontario",
-    "scraped_at": "2026-12-10T01:10:51.150412",
+    "scraped_at": "2026-12-10T10:45:57.207566",
     "raw_data": {
       "source": "truenorth_live_scrape",
       "province": "ontario",
@@ -4221,7 +4221,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.truenorthmortgage.ca/rates/ontario",
-    "scraped_at": "2026-12-10T01:10:51.150412",
+    "scraped_at": "2026-12-10T10:45:57.207566",
     "raw_data": {
       "source": "truenorth_live_scrape",
       "province": "ontario",
@@ -4242,7 +4242,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.truenorthmortgage.ca/rates/ontario",
-    "scraped_at": "2026-12-10T01:10:51.150412",
+    "scraped_at": "2026-12-10T10:45:57.207566",
     "raw_data": {
       "source": "truenorth_live_scrape",
       "province": "ontario",
@@ -4264,7 +4264,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.truenorthmortgage.ca/rates/ontario",
-    "scraped_at": "2026-12-10T01:10:51.150412",
+    "scraped_at": "2026-12-10T10:45:57.207566",
     "raw_data": {
       "source": "truenorth_live_scrape",
       "province": "ontario",
@@ -4285,7 +4285,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.truenorthmortgage.ca/rates/ontario",
-    "scraped_at": "2026-12-10T01:10:51.150412",
+    "scraped_at": "2026-12-10T10:45:57.207566",
     "raw_data": {
       "source": "truenorth_live_scrape",
       "province": "ontario",
@@ -4307,7 +4307,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.truenorthmortgage.ca/rates/ontario",
-    "scraped_at": "2026-12-10T01:10:51.150412",
+    "scraped_at": "2026-12-10T10:45:57.207566",
     "raw_data": {
       "source": "truenorth_live_scrape",
       "province": "ontario",
@@ -4328,7 +4328,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.truenorthmortgage.ca/rates/ontario",
-    "scraped_at": "2026-12-10T01:10:51.150412",
+    "scraped_at": "2026-12-10T10:45:57.207566",
     "raw_data": {
       "source": "truenorth_live_scrape",
       "province": "ontario",
@@ -4350,7 +4350,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.truenorthmortgage.ca/rates/ontario",
-    "scraped_at": "2026-12-10T01:10:51.150412",
+    "scraped_at": "2026-12-10T10:45:57.207566",
     "raw_data": {
       "source": "truenorth_live_scrape",
       "province": "ontario",
@@ -4371,7 +4371,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.truenorthmortgage.ca/rates/ontario",
-    "scraped_at": "2026-12-10T01:10:51.150412",
+    "scraped_at": "2026-12-10T10:45:57.207566",
     "raw_data": {
       "source": "truenorth_live_scrape",
       "province": "ontario",
@@ -4393,13 +4393,13 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.eqbank.ca/residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:57.469447+00:00",
+    "scraped_at": "2026-12-10T10:46:03.124315+00:00",
     "raw_data": {
       "source": "equitable_live_scrape",
       "extraction_method": "eqbank_rate_table",
       "product": "Standard Mortgage Rate (Closed)",
       "spread_to_prime": null,
-      "prime_rate": "4.70",
+      "prime_rate": "4.95",
       "conditional": false,
       "featured": false
     }
@@ -4416,13 +4416,13 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.eqbank.ca/residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:57.469447+00:00",
+    "scraped_at": "2026-12-10T10:46:03.124315+00:00",
     "raw_data": {
       "source": "equitable_live_scrape",
       "extraction_method": "eqbank_rate_table",
       "product": "Standard Mortgage Rate (Closed)",
       "spread_to_prime": null,
-      "prime_rate": "4.70",
+      "prime_rate": "4.95",
       "conditional": false,
       "featured": false
     }
@@ -4439,13 +4439,13 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.eqbank.ca/residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:57.469447+00:00",
+    "scraped_at": "2026-12-10T10:46:03.124315+00:00",
     "raw_data": {
       "source": "equitable_live_scrape",
       "extraction_method": "eqbank_rate_table",
       "product": "Standard Mortgage Rate (Closed)",
       "spread_to_prime": null,
-      "prime_rate": "4.70",
+      "prime_rate": "4.95",
       "conditional": false,
       "featured": false
     }
@@ -4462,13 +4462,13 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.eqbank.ca/residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:57.469447+00:00",
+    "scraped_at": "2026-12-10T10:46:03.124315+00:00",
     "raw_data": {
       "source": "equitable_live_scrape",
       "extraction_method": "eqbank_rate_table",
       "product": "Standard Mortgage Rate (Closed)",
       "spread_to_prime": null,
-      "prime_rate": "4.70",
+      "prime_rate": "4.95",
       "conditional": false,
       "featured": false
     }
@@ -4485,13 +4485,13 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.eqbank.ca/residential/mortgage-rates",
-    "scraped_at": "2026-12-10T01:10:57.469447+00:00",
+    "scraped_at": "2026-12-10T10:46:03.124315+00:00",
     "raw_data": {
       "source": "equitable_live_scrape",
       "extraction_method": "eqbank_rate_table",
       "product": "Standard Mortgage Rate (Closed)",
       "spread_to_prime": null,
-      "prime_rate": "4.70",
+      "prime_rate": "4.95",
       "conditional": false,
       "featured": true
     }
@@ -4508,7 +4508,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.hometrust.ca/mortgages/rates/",
-    "scraped_at": "2026-12-10T01:10:57.969873+00:00",
+    "scraped_at": "2026-12-10T10:46:03.662263+00:00",
     "raw_data": {
       "source": "hometrust_live_scrape",
       "extraction_method": "aem_card_table",
@@ -4529,7 +4529,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.hometrust.ca/mortgages/rates/",
-    "scraped_at": "2026-12-10T01:10:57.969873+00:00",
+    "scraped_at": "2026-12-10T10:46:03.662263+00:00",
     "raw_data": {
       "source": "hometrust_live_scrape",
       "extraction_method": "aem_card_table",
@@ -4550,7 +4550,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.hometrust.ca/mortgages/rates/",
-    "scraped_at": "2026-12-10T01:10:57.969873+00:00",
+    "scraped_at": "2026-12-10T10:46:03.662263+00:00",
     "raw_data": {
       "source": "hometrust_live_scrape",
       "extraction_method": "aem_card_table",
@@ -4571,7 +4571,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.hometrust.ca/mortgages/rates/",
-    "scraped_at": "2026-12-10T01:10:57.969873+00:00",
+    "scraped_at": "2026-12-10T10:46:03.662263+00:00",
     "raw_data": {
       "source": "hometrust_live_scrape",
       "extraction_method": "aem_card_table",
@@ -4592,7 +4592,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.hometrust.ca/mortgages/rates/",
-    "scraped_at": "2026-12-10T01:10:57.969873+00:00",
+    "scraped_at": "2026-12-10T10:46:03.662263+00:00",
     "raw_data": {
       "source": "hometrust_live_scrape",
       "extraction_method": "aem_card_table",
@@ -4613,7 +4613,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.hometrust.ca/mortgages/rates/",
-    "scraped_at": "2026-12-10T01:10:57.969873+00:00",
+    "scraped_at": "2026-12-10T10:46:03.662263+00:00",
     "raw_data": {
       "source": "hometrust_live_scrape",
       "extraction_method": "aem_card_table",
@@ -4634,7 +4634,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.hometrust.ca/mortgages/rates/",
-    "scraped_at": "2026-12-10T01:10:57.969873+00:00",
+    "scraped_at": "2026-12-10T10:46:03.662263+00:00",
     "raw_data": {
       "source": "hometrust_live_scrape",
       "extraction_method": "aem_card_table",
@@ -4655,7 +4655,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.hometrust.ca/mortgages/rates/",
-    "scraped_at": "2026-12-10T01:10:57.969873+00:00",
+    "scraped_at": "2026-12-10T10:46:03.662263+00:00",
     "raw_data": {
       "source": "hometrust_live_scrape",
       "extraction_method": "aem_card_table",
@@ -4676,7 +4676,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.hometrust.ca/mortgages/rates/",
-    "scraped_at": "2026-12-10T01:10:57.969873+00:00",
+    "scraped_at": "2026-12-10T10:46:03.662263+00:00",
     "raw_data": {
       "source": "hometrust_live_scrape",
       "extraction_method": "aem_card_table",
@@ -4697,7 +4697,7 @@
     "ltv_tier": null,
     "spread_to_prime": null,
     "source_url": "https://www.hometrust.ca/mortgages/rates/",
-    "scraped_at": "2026-12-10T01:10:57.969873+00:00",
+    "scraped_at": "2026-12-10T10:46:03.662263+00:00",
     "raw_data": {
       "source": "hometrust_live_scrape",
       "extraction_method": "aem_card_table",
