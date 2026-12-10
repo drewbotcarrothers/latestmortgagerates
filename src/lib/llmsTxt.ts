@@ -124,7 +124,7 @@ export function buildLlmsTxt(): string {
     "",
     "## Data methodology",
     "",
-    "Posted rates are read from each lender's public rate pages. The scrape runs twice a day, once in the morning and once in the evening, Eastern time. A failed read can leave that lender out until the next successful scrape.",
+    "Posted rates are read from each lender's public rate pages. The scrape runs once a day, each morning, around 6 AM ET. A failed read can leave that lender out until the next successful scrape.",
     "",
     `Borrower-reported rates are ${communityRates.attribution}. A row is kept when a public post states a rate, a term, and fixed or variable, and reads as an approval, a renewal, or an offer that person received. The published file does not include the original wording or account names. N, the unrounded count, is shown on every published cell. A cell is published only when N is at least ${PUBLIC_MIN_N}. Displayed rates are rounded to the nearest 0.05 percentage point. The figures are unverified and not an offer. The published number is a median. A high or low report is not deleted, and one report is not enough to publish a cell.`,
     "",

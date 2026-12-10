@@ -156,7 +156,7 @@ export default function StructuredData({ rates, lastUpdated, pathname = "/" }: S
           name: "What are the current mortgage rates in Canada?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: `Current mortgage rates in Canada vary by lender. As of ${lastUpdated}, the best 5-year fixed uninsured rate is ${best5YearFixed?.rate.toFixed(2) || "N/A"}% from ${best5YearFixed?.lender_name || "various lenders"}, and the best 5-year variable uninsured rate is ${best5YearVariable?.rate.toFixed(2) || "N/A"}% from ${best5YearVariable?.lender_name || "various lenders"}. The average rate across all ${uniqueLenders.length} lenders is ${avgRate}%. Rates are updated twice daily from major Canadian lenders.`,
+            text: `Current mortgage rates in Canada vary by lender. As of ${lastUpdated}, the best 5-year fixed uninsured rate is ${best5YearFixed?.rate.toFixed(2) || "N/A"}% from ${best5YearFixed?.lender_name || "various lenders"}, and the best 5-year variable uninsured rate is ${best5YearVariable?.rate.toFixed(2) || "N/A"}% from ${best5YearVariable?.lender_name || "various lenders"}. The average rate across all ${uniqueLenders.length} lenders is ${avgRate}%. Rates are updated once a day, each morning, around 6 AM ET, from major Canadian lenders.`,
           },
         },
         {
@@ -180,7 +180,7 @@ export default function StructuredData({ rates, lastUpdated, pathname = "/" }: S
           name: "How often are mortgage rates updated?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Mortgage rates on LatestMortgageRates.ca are updated twice daily at 6:00 AM EST and 6:00 PM EST. Our automated system scrapes rates directly from ${uniqueLenders.length} Canadian lender websites including the Big 6 Banks (RBC, TD, Scotiabank, BMO, CIBC, National Bank), monoline lenders (First National, MCAP), credit unions, and digital banks to ensure accuracy within hours of any changes.",
+            text: "Mortgage rates on LatestMortgageRates.ca are updated once a day, each morning, around 6 AM ET. Our automated system scrapes rates directly from ${uniqueLenders.length} Canadian lender websites including the Big 6 Banks (RBC, TD, Scotiabank, BMO, CIBC, National Bank), monoline lenders (First National, MCAP), credit unions, and digital banks to ensure accuracy within hours of any changes.",
           },
         },
         {

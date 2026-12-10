@@ -5,7 +5,7 @@
  *   node scripts/update-community-weekly-history.mjs
  *     Upsert the complete weeks in src/data/community-rates.json.
  *     scripts/update-weekly-rate-snapshots.mjs also calls upsertCommunityStore,
- *     so the twice-daily scrape keeps the store current before it commits.
+ *     so the once-daily morning scrape keeps the store current before it commits.
  *
  *   node scripts/update-community-weekly-history.mjs --from-git
  *     Rebuild from every committed version of src/data/community-rates.json.

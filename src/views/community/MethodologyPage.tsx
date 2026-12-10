@@ -38,7 +38,7 @@ export default function MethodologyPage() {
             <section>
               <h2 className="text-2xl font-bold text-slate-900">Where the two datasets come from</h2>
               <p className="mt-3">
-                Posted rates come from the public rate pages of the lenders we track. They are not taken from a broker&apos;s rate sheet, and they are not taken from a borrower. The scrape runs twice a day, once in the morning and once in the evening, Eastern time. If a lender page fails or changes shape, that lender can be missing until the next successful read. The time on the homepage is the snapshot time. It is not a claim that every lender changed a rate that day.
+                Posted rates come from the public rate pages of the lenders we track. They are not taken from a broker&apos;s rate sheet, and they are not taken from a borrower. The scrape runs once a day, each morning, around 6 AM ET. If a lender page fails or changes shape, that lender can be missing until the next successful read. The time on the homepage is the snapshot time. It is not a claim that every lender changed a rate that day.
               </p>
               <p className="mt-3">
                 The other dataset is rates {communityRates.attribution}. A row is kept when a public post states a rate, a term, and whether it is fixed or variable, and when it reads as an approval, a renewal, or an offer the person received. The published file does not include the original wording, account names, or a link back to the post. We do not name the website the post came from.

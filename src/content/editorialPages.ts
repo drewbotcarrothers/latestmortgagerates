@@ -212,7 +212,7 @@ export const editorialPolicySections: EditorialSection[] = [
     id: "cadence",
     heading: "Update cadence",
     paragraphs: [
-      "Posted rates are scraped twice a day, once in the morning and once in the evening, Eastern time, from each lender’s public rate pages. The “last updated” time on the homepage is the time of that snapshot. It is not a claim that every lender changed a rate that day. If a scrape fails, that lender can be missing until the next successful read.",
+      "Posted rates are scraped once a day, each morning, around 6 AM ET, from each lender’s public rate pages. The “last updated” time on the homepage is the time of that snapshot. It is not a claim that every lender changed a rate that day. If a scrape fails, that lender can be missing until the next successful read.",
       "The borrower-reported file is replaced when a new file is published. The as-of date on <a href=\"/real-mortgage-rates/\">real mortgage rates</a> and on the monthly rate report is the date of the data, not the day the article was first posted. Guides are updated when a rule or a cited figure changes, not on a fixed weekday. A weekly 5-year fixed roundup describes one scrape. When a new weekly roundup is published, older weekly roundups stay up for anyone who has the link, and only the latest one is the current write-up. Lender, city, and rate-hub pages show a “Last reviewed” date. That date is the build date of the page.",
     ],
   },
