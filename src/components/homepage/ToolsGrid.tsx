@@ -5,7 +5,7 @@ interface ToolsGridProps {
   onTrendsClick: () => void;
 }
 
-const iconClass = "flex h-9 w-9 items-center justify-center rounded-[9px] bg-cyan-50 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-200";
+const iconClass = "flex h-9 w-9 items-center justify-center rounded-[9px] bg-cyan-50 text-cyan-800";
 
 export default function ToolsGrid({
   onCalculatorClick,
@@ -86,10 +86,10 @@ export default function ToolsGrid({
             key={tool.href}
             href={tool.href}
             onClick={tool.onClick}
-            className="flex min-h-[128px] flex-col gap-2 rounded-[14px] border border-slate-200 bg-white p-4 shadow-sm transition hover:border-cyan-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:border-slate-700 dark:bg-slate-900"
+            className="flex min-h-[128px] flex-col gap-2 rounded-[14px] border border-slate-200 bg-white p-4 shadow-sm transition hover:border-cyan-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600"
           >
             <span className={iconClass}>{tool.icon}</span>
-            <h3 className="text-sm font-semibold tracking-tight text-slate-900 dark:text-white">{tool.title}</h3>
+            <h3 className="text-sm font-semibold tracking-tight text-slate-900">{tool.title}</h3>
             <p className="text-xs leading-snug text-slate-500">{tool.body}</p>
           </a>
         ))}
