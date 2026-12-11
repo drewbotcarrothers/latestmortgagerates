@@ -3,6 +3,7 @@ import { december2026Report } from "../lib/december2026Report";
 import { november2026Report } from "../lib/november2026Report";
 import { bondYieldsBlogPost } from "../lib/bondYieldArticle";
 import { fixedVariablePost, trendPost } from "../lib/dataLedPosts";
+import { bankRatesPost } from "../lib/bankRatesPost";
 
 export interface BlogPost {
   slug: string;
@@ -29,8 +30,24 @@ const octoberReport = october2026Report();
 const bondPost = bondYieldsBlogPost();
 const trend = trendPost();
 const fixedVariable = fixedVariablePost();
+const bankRates = bankRatesPost();
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "canadian-bank-mortgage-rates-december-2026",
+    title: bankRates.title,
+    excerpt: bankRates.excerpt,
+    content: bankRates.content,
+    author: "Andrew",
+    authorTitle: "Rate Analyst",
+    date: bankRates.date,
+    updatedDate: bankRates.updatedDate,
+    category: "market",
+    tags: bankRates.tags,
+    readTime: bankRates.readTime,
+    featured: false,
+    image: "/logo.png",
+  },
   {
     slug: "bank-of-canada-raises-rate-december-2026",
     title: "Bank of Canada Raises Rate to 2.75%: What It Means for Mortgage Renewals",
