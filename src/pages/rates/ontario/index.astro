@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import RateHubPage from "../../../views/rates/RateHubPage";
+import { RATE_HUB_CONFIGS } from "../../../content/rateHubConfigs";
+
+const config = RATE_HUB_CONFIGS["ontario"];
+const buildDateIso = new Date().toISOString();
+---
+<BaseLayout
+  title={config.title}
+  description={config.description}
+  keywords={config.keywords}
+  canonical="https://latestmortgagerates.ca/rates/ontario/"
+>
+  <RateHubPage hubSlug="ontario" buildDateIso={buildDateIso} client:load />
+</BaseLayout>

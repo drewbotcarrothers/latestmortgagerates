@@ -4,6 +4,7 @@ import { COMPARE_INDEX_HREF, compareHref } from "@/lib/compare";
 interface CompareLinksProps {
   currentSlug?: string;
   kind?: CompareKind;
+  limit?: number;
   title?: string;
   description?: string;
   className?: string;
@@ -12,15 +13,17 @@ interface CompareLinksProps {
 export default function CompareLinks({
   currentSlug,
   kind,
+  limit = 9,
   title = "Mortgage comparison guides",
   description = "Fixed vs variable, insured vs uninsured, and lender vs lender — with live rates from the same feed as our hubs.",
   className = "",
 }: CompareLinksProps) {
-  const pages = COMPARISONS.filter((page) => {
+  const allMatching = COMPARISONS.filter((page) => {
     if (currentSlug && page.slug === currentSlug) return false;
     if (kind && page.kind !== kind) return false;
     return true;
   });
+  const pages = limit > 0 ? allMatching.slice(0, limit) : allMatching;
 
   if (pages.length === 0) return null;
 

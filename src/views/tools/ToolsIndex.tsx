@@ -183,6 +183,18 @@ const tools: ToolCardProps[] = [
       "Do I qualify for a mortgage?",
     ],
   },
+  {
+    title: "Manulife One Calculator",
+    description: "Compare an all-in-one Manulife One account against a traditional Canadian fixed mortgage using your real monthly cash-flow surplus.",
+    href: "/tools/manulife-one-calculator/",
+    icon: "🏦",
+    questions: [
+      "Will Manulife One actually save me interest?",
+      "How much monthly surplus do I need to beat a fixed rate?",
+      "How does it compare to manually prepaying a fixed mortgage?",
+      "How do Manulife One account fees affect 5-year savings?",
+    ],
+  },
 ];
 
 export default function ToolsPage() {
