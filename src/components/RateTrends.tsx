@@ -188,19 +188,19 @@ export default function RateTrends({ rates, trendData }: RateTrendsProps) {
           Market Insight
         </h3>
         <p className="text-sm text-slate-600 leading-relaxed">
-          On October 28, 2026 the Bank of Canada raised its overnight target by 25 basis points to 2.50%.
-          The next scheduled decision is December 9, 2026.
+          On December 9, 2026 the Bank of Canada raised its overnight target by 25 basis points to 2.75%.
+          The next scheduled decision is January 27, 2027.
           Variable and adjustable mortgages follow lender prime, which the Bank does not set.
-          Fixed quotes follow bond yields. The October 28 release said advanced-economy bond yields are higher.
+          Fixed quotes follow bond yields, which the December 9 release noted have been volatile.
         </p>
         <div className="mt-3 flex items-center gap-4 text-xs text-slate-500">
-          <span>Last updated: {new Date().toLocaleDateString('en-CA')}</span>
-          <button className="text-teal-600 hover:text-teal-700 font-medium flex items-center gap-1">
-            View 90-day history
+          <span>Next BoC decision: January 27, 2027</span>
+          <a href="/mortgage-rate-history/" className="text-teal-600 hover:text-teal-700 font-medium flex items-center gap-1">
+            View weekly rate history
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
-          </button>
+          </a>
         </div>
       </div>
     </div>

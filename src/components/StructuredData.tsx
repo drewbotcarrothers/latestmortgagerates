@@ -49,52 +49,8 @@ export default function StructuredData({ rates, lastUpdated, pathname = "/" }: S
 
     const schemas = [];
 
-    // Organization Schema
-    const organizationSchema = {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "@id": `${baseUrl}/#/schema/Organization/1`,
-      name: "Latest Mortgage Rates Canada",
-      url: baseUrl,
-      logo: {
-        "@type": "ImageObject",
-        url: `${baseUrl}/logo.png`,
-        width: 512,
-        height: 512,
-      },
-      sameAs: [
-        "https://twitter.com/latestmortgage",
-      ],
-      description: "Compare current mortgage rates from Canada's top lenders including Big 6 Banks, monoline lenders, and credit unions.",
-      contactPoint: {
-        "@type": "ContactPoint",
-        contactType: "customer service",
-        availableLanguage: ["English", "French"],
-      },
-    };
-    schemas.push(organizationSchema);
-
-    // Website Schema with Search
-    const websiteSchema = {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "@id": `${baseUrl}/#/schema/WebSite/1`,
-      url: baseUrl,
-      name: "Latest Mortgage Rates Canada",
-      description: `Compare current mortgage rates from ${lenderCountLabel} Canadian lenders`,
-      publisher: {
-        "@id": `${baseUrl}/#/schema/Organization/1`,
-      },
-      potentialAction: {
-        "@type": "SearchAction",
-        target: {
-          "@type": "EntryPoint",
-          urlTemplate: `${baseUrl}/?search={search_term_string}`,
-        },
-        "query-input": "required name=search_term_string",
-      },
-    };
-    schemas.push(websiteSchema);
+    // Organization and WebSite schemas are emitted once in BaseLayout.astro
+    // with canonical @id anchors referenced below.
 
     // WebPage Schema
     const webpageSchema = {
@@ -103,7 +59,7 @@ export default function StructuredData({ rates, lastUpdated, pathname = "/" }: S
       "@id": pageUrl,
       url: pageUrl,
       name: HOME_TITLE,
-      description: `Current best rates: 5-year fixed at ${best5YearFixed?.rate.toFixed(2) || "N/A"}% from ${best5YearFixed?.lender_name || "various lenders"}, 5-year variable at ${best5YearVariable?.rate.toFixed(2) || "N/A"}% from ${best5YearVariable?.lender_name || "various lenders"}. Compare ${uniqueLenders.length}+ Canadian lenders.`,
+      description: `Current best rates: 5-year fixed at ${best5YearFixed?.rate.toFixed(2) || "N/A"}% from ${best5YearFixed?.lender_name || "various lenders"}, 5-year variable at ${best5YearVariable?.rate.toFixed(2) || "N/A"}% from ${best5YearVariable?.lender_name || "various lenders"}. Compare ${uniqueLenders.length} Canadian lenders.`,
       dateModified: lastUpdated,
       datePublished: "2025-01-01",
       inLanguage: "en-CA",
@@ -180,7 +136,7 @@ export default function StructuredData({ rates, lastUpdated, pathname = "/" }: S
           name: "How often are mortgage rates updated?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Mortgage rates on LatestMortgageRates.ca are updated once a day, each morning, around 6 AM ET. Our automated system scrapes rates directly from ${uniqueLenders.length} Canadian lender websites including the Big 6 Banks (RBC, TD, Scotiabank, BMO, CIBC, National Bank), monoline lenders (First National, MCAP), credit unions, and digital banks to ensure accuracy within hours of any changes.",
+            text: `Mortgage rates on LatestMortgageRates.ca are updated once a day, each morning, around 6 AM ET. Our automated system scrapes rates directly from ${uniqueLenders.length} Canadian lender websites including the Big 6 Banks (RBC, TD, Scotiabank, BMO, CIBC, National Bank), monoline lenders (First National, RFA, CMLS), credit unions, and digital lenders to keep published quotes current.`,
           },
         },
         {
@@ -188,7 +144,7 @@ export default function StructuredData({ rates, lastUpdated, pathname = "/" }: S
           name: "What is the Bank of Canada policy rate and how does it affect mortgages?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: `The Bank of Canada overnight target is ${BOC_POLICY_RATE.toFixed(2)}% after the October 28, 2026 increase. The Bank does not publish a prime rate. Big-bank prime on this site is ${PRIME_RATE.toFixed(2)}%, the target plus 2.20 percentage points. Variable mortgage rates are quoted as prime minus or plus a margin. When the overnight target changes, lenders typically adjust prime, which affects variable payments. Fixed rates follow bond yields more than the overnight rate.`,
+            text: `The Bank of Canada overnight target is ${BOC_POLICY_RATE.toFixed(2)}% after the December 9, 2026 increase. The Bank does not publish a prime rate. Big-bank prime on this site is ${PRIME_RATE.toFixed(2)}%, the target plus 2.20 percentage points. Variable mortgage rates are quoted as prime minus or plus a margin. When the overnight target changes, lenders typically adjust prime, which affects variable payments. Fixed rates follow bond yields more than the overnight rate.`,
           },
         },
         {
@@ -196,7 +152,7 @@ export default function StructuredData({ rates, lastUpdated, pathname = "/" }: S
           name: "How much can I save by shopping around for mortgage rates?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: `Shopping around can save thousands over your mortgage term. Rate differences between lenders often range from 0.5% to 1.0%. On a $500,000 mortgage over 5 years, a 0.5% lower rate saves approximately $12,500 in interest. Using LatestMortgageRates.ca to compare ${uniqueLenders.length}+ lenders ensures you find the best available rate for your situation.`,
+            text: `Shopping around can save thousands over your mortgage term. Rate differences between lenders often range from 0.5% to 1.0%. On a $500,000 mortgage over 5 years, a 0.5% lower rate saves approximately $12,500 in interest. Using LatestMortgageRates.ca to compare ${lenderCountLabel} lenders ensures you find the best available rate for your situation.`,
           },
         },
         {
@@ -212,7 +168,7 @@ export default function StructuredData({ rates, lastUpdated, pathname = "/" }: S
           name: "Should I get a mortgage from a bank or a monoline lender?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Banks offer convenience (existing relationship, bundled products) and branch access but typically have higher rates. Monoline lenders (mortgage-only specialists like First National, MCAP) offer lower rates and specialize in mortgages, but work through brokers rather than branches. Many borrowers use monoline lenders for better rates while keeping day-to-day banking at their main institution. Both are regulated and safe choices.",
+            text: "Banks offer convenience (existing relationship, bundled products) and branch access but typically have higher rates. Monoline lenders (mortgage-only specialists like First National, RFA, and CMLS) offer competitive rates and specialize in mortgages, often working through brokers rather than branches. Many borrowers use monoline lenders for better rates while keeping day-to-day banking at their main institution. Both are regulated and safe choices.",
           },
         },
       ],

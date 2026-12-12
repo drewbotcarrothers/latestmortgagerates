@@ -251,7 +251,7 @@ export interface PaymentExample {
   semiAnnualCompounded: number;
 }
 
-/** Canadian fixed mortgages compound semi-annually. This site's payment calculator uses a simple monthly rate. */
+/** Canadian fixed mortgages compound semi-annually (used by the payment calculator); monthly compounding is shown for comparison. */
 export function paymentExample(): PaymentExample {
   const principal = 400_000;
   const annualRate = 4.5;
@@ -272,8 +272,8 @@ export function mortgageCalculatorGuide(): GuideSection[] {
       heading: "How a Canadian mortgage payment is calculated",
       paragraphs: [
         "The payment on this page is principal and interest on the amortization, not on the term. The term (often one to five years) is how long the contract rate lasts. The amortization (often 25 years, and up to 30 years on some insured and conventional products) is how long it would take to pay the balance to zero at that payment. At renewal you keep the remaining amortization and pick a new term.",
-        `Canadian fixed mortgage rates are quoted with semi-annual compounding, not monthly compounding. The equivalent monthly rate is (1 + annual rate ÷ 2) raised to the power of 1/6, minus 1. The calculator on this page uses a simpler monthly rate (annual rate ÷ 12), which is why its number can differ by a few dollars from a lender’s disclosure on the same rate. Both are shown in the example below so you can see the gap. Interest Act rules are why the semi-annual convention is the one on a standard Canadian mortgage commitment.`,
-        `Example, not a live lender quote: ${cad(example.principal)} at ${pct(example.annualRate)} amortized over ${example.years} years. This page’s monthly formula gives about ${cad(example.monthlyCompounded)} a month. The semi-annual compounding convention gives about ${cad(example.semiAnnualCompounded)} a month. Use the calculator to test prepayments and payment frequency; use the lender’s disclosure for the payment you will actually sign.`,
+        "Canadian fixed mortgage rates are quoted with semi-annual compounding under the Interest Act, not monthly compounding. The equivalent monthly rate is (1 + annual rate ÷ 2) raised to the power of 1/6, minus 1. The calculator on this page uses Canadian semi-annual compounding so your estimate matches a standard fixed-rate disclosure. Some variable-rate mortgages compound monthly, so both conventions are shown in the example below.",
+        `Example, not a live lender quote: ${cad(example.principal)} at ${pct(example.annualRate)} amortized over ${example.years} years. Canadian semi-annual compounding (used by this calculator) gives about ${cad(example.semiAnnualCompounded)} a month. Simple monthly compounding (annual rate ÷ 12) gives about ${cad(example.monthlyCompounded)} a month. Use the calculator to test prepayments and payment frequency; use your lender’s disclosure for the exact payment you will sign.`,
         "Accelerated bi-weekly is half of the monthly payment, taken every two weeks, so you make the equivalent of one extra monthly payment a year. Plain bi-weekly is the monthly payment times 12, divided by 26, and does not shorten the amortization the same way. The term you choose does not change the payment formula; it changes how soon you renegotiate the rate.",
       ],
     },
@@ -291,12 +291,12 @@ export const mortgageCalculatorFaqs: GuideFaq[] = [
   {
     question: "How does a Canadian mortgage payment calculator work?",
     answer:
-      "It amortizes the principal over the number of years you enter, at the interest rate you enter. You pay principal and interest each period. Early payments are mostly interest. The term is when the rate resets; the amortization is the full payoff schedule. This page’s calculator uses a monthly rate (annual rate divided by 12). A lender commitment that compounds semi-annually will show a slightly different payment.",
+      "It amortizes the principal over the number of years you enter using Canadian semi-annual compounding, which matches standard Canadian fixed-rate disclosures. You pay principal and interest each period; early payments are mostly interest. The term is when the rate resets, while the amortization is the full payoff schedule.",
   },
   {
-    question: "Why is the calculator payment different from my lender’s quote?",
+    question: "Why can the calculator payment differ slightly from my lender’s quote?",
     answer:
-      "Canadian mortgages compound interest semi-annually. This tool uses a simple monthly rate, so the payment can differ by a few dollars. Payment frequency, an insurance premium added to the balance, and whether the rate is the contract rate or a posted rate also change the result. Match the lender’s disclosure before you rely on a figure.",
+      "This calculator uses Canadian semi-annual compounding (standard for fixed rates). Some variable-rate mortgages compound monthly, which shifts the payment by a few dollars. Payment frequency, an insured premium added to the balance, interest-adjustment days, and optional creditor insurance can also change a lender’s disclosure.",
   },
   {
     question: "Does the mortgage payment include property tax or the stress test?",

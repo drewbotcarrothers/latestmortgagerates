@@ -11,6 +11,7 @@ import {
 interface RateFiltersProps {
   onFilterChange: (filters: HomepageFilters) => void;
   terms: readonly { term_months: number }[];
+  value?: HomepageFilters;
 }
 
 function Chip({
@@ -38,13 +39,14 @@ function Chip({
   );
 }
 
-export default function RateFilters({ onFilterChange, terms }: RateFiltersProps) {
-  const [filters, setFilters] = useState<HomepageFilters>(DEFAULT_HOMEPAGE_FILTERS);
+export default function RateFilters({ onFilterChange, terms, value }: RateFiltersProps) {
+  const [internalFilters, setInternalFilters] = useState<HomepageFilters>(value ?? DEFAULT_HOMEPAGE_FILTERS);
+  const filters = value ?? internalFilters;
   const termChips = termFilterChips(terms);
 
-  const update = (key: keyof HomepageFilters, value: string) => {
-    const next = { ...filters, [key]: value };
-    setFilters(next);
+  const update = (key: keyof HomepageFilters, nextValue: string) => {
+    const next = { ...filters, [key]: nextValue };
+    setInternalFilters(next);
     onFilterChange(next);
   };
 

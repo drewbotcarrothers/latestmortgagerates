@@ -11,6 +11,7 @@ import historicalJson from "@data/historical_rates.json";
 import type { HistoricalDataPoint } from "@/components/RateTrendsChart";
 
 const historicalData = (historicalJson as { data?: HistoricalDataPoint[] }).data || [];
+const lenderCount = new Set((ratesData as { lender_slug: string }[]).map((r) => r.lender_slug)).size;
 
 interface Rate {
   lender_name: string;
@@ -94,11 +95,11 @@ export default function TrendsPageClient() {
             </p>
             <div className="grid grid-cols-2 gap-4">
               <div className="p-4 bg-slate-50 rounded-lg">
-                <p className="font-semibold text-slate-900">{34}+ Lenders</p>
+                <p className="font-semibold text-slate-900">{lenderCount} Lenders</p>
                 <p className="text-sm text-slate-500">Banks, credit unions, monoline</p>
               </div>
               <div className="p-4 bg-slate-50 rounded-lg">
-                <p className="font-semibold text-slate-900">213+ Rates</p>
+                <p className="font-semibold text-slate-900">{ratesData.length} Rates</p>
                 <p className="text-sm text-slate-500">All terms and types monitored</p>
               </div>
               <div className="p-4 bg-slate-50 rounded-lg">

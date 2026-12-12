@@ -99,7 +99,7 @@ export default function PrimeRatePage({ policy }: { policy: PolicySeries }) {
         <p className="mt-3">
           The chart and table are Bank of Canada Valet series {policy.series}, the target for the overnight rate.
           Each row is the first date the series prints a new target, except the opening row, which is the rate already in force at the start of the window.
-          A hold does not add a row, because the target did not change. The September 2, 2026 hold left the target at 2.25%. The October 28, 2026 decision raised it by 0.25 percentage points to 2.50%. The series prints that new target on the next business day, October 29, 2026.
+          A hold does not add a row, because the target did not change. The October 28, 2026 decision raised the target by 0.25 percentage points to 2.50% (printed October 29), and the December 9, 2026 decision raised it by a further 0.25 percentage points to 2.75% (printed December 10, 2026).
           Observations in the cached series run through {policy.observationsThrough ? formatLongDate(policy.observationsThrough) : "the latest fetch"}.
         </p>
         <div className="mt-4 rounded-lg border border-slate-200 bg-white p-3" dangerouslySetInnerHTML={{ __html: chart }} />

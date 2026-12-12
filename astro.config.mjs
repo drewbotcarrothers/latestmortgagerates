@@ -14,6 +14,7 @@ import {
 import { join } from "node:path";
 import { legacyRedirects } from "./src/lib/legacyRedirects.mjs";
 import { isIndexablePath } from "./src/lib/sitemapFilter.mjs";
+import { createSitemapLastmodResolver } from "./src/lib/sitemapLastmod.mjs";
 import { mortgageRateHistoryCsv } from "./src/lib/weeklyRateHistory.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
@@ -159,6 +160,8 @@ function jsonApiFiles() {
   };
 }
 
+const resolveSitemapLastmod = createSitemapLastmodResolver(root);
+
 function isIndexableSitemapUrl(page) {
   return isIndexablePath(new URL(page).pathname);
 }
@@ -173,8 +176,11 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      lastmod: new Date(),
       filter: isIndexableSitemapUrl,
+      serialize(item) {
+        const lastmod = resolveSitemapLastmod(new URL(item.url).pathname);
+        return lastmod ? { ...item, lastmod } : item;
+      },
       customPages: [
         "https://latestmortgagerates.ca/llms.txt",
         "https://latestmortgagerates.ca/editorial-policy/",

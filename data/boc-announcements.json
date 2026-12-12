@@ -4,9 +4,7 @@
   "keyRatePage": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
   "announcementTime": "09:45 ET",
   "mprNote": "The Monetary Policy Report is published with the January, April, July, and October announcements.",
-  "remaining2026": [
-    { "date": "2026-12-09", "monetaryPolicyReport": false }
-  ],
+  "remaining2026": [],
   "year2027": [
     { "date": "2027-01-27", "monetaryPolicyReport": true },
     { "date": "2027-03-03", "monetaryPolicyReport": false },

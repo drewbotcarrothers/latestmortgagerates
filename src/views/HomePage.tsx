@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import RateFilters from "@/components/RateFilters";
 import RateComparisonTable from "@/components/RateComparisonTable";
 import MortgageCalculator from "@/components/MortgageCalculator";
@@ -68,6 +68,14 @@ export default function Home() {
   const [filters, setFilters] = useState<HomepageFilters>(DEFAULT_HOMEPAGE_FILTERS);
   const [showAll, setShowAll] = useState(false);
   const searchTimer = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search).get("search")?.trim();
+    if (query) {
+      setFilters((prev) => ({ ...prev, term: "all", lenderQuery: query }));
+      setShowAll(true);
+    }
+  }, []);
 
   const lenders = useMemo(() => {
     return [...new Set((ratesData as Rate[]).map((rate) => rate.lender_slug))].sort();
@@ -185,7 +193,7 @@ export default function Home() {
             <p className="mt-0.5 text-sm text-slate-500">
               Defaulted to 5-year terms so the lowest specials you see are real 5-year products, not 6-month teasers.
             </p>
-            <RateFilters onFilterChange={handleFilterChange} terms={ratesData as Rate[]} />
+            <RateFilters value={filters} onFilterChange={handleFilterChange} terms={ratesData as Rate[]} />
           </div>
           <RateComparisonTable
             rates={visibleRates}
