@@ -11,7 +11,7 @@ import FAQSection from "@/components/FAQSection";
 import CalculatorGuide from "@/components/CalculatorGuide";
 import { lenderCountLabel } from "@/lib/lenderCount";
 import { mortgageCalculatorFaqs, mortgageCalculatorGuide, paymentExample } from "@/content/calculatorGuides";
-import { amortizationByYear } from "@/lib/mortgageMath";
+import { amortizationByYearSemiAnnual } from "@/lib/mortgageMath";
 
 interface MortgageCalculatorPageProps {
   children?: ReactNode;
@@ -19,9 +19,9 @@ interface MortgageCalculatorPageProps {
 
 export default function MortgageCalculatorPage({ children }: MortgageCalculatorPageProps) {
   const example = paymentExample();
-  const schedule = amortizationByYear(example.principal, example.annualRate, example.years, 5);
+  const schedule = amortizationByYearSemiAnnual(example.principal, example.annualRate, example.years, 5);
   const money = (amount: number) => `$${Math.round(amount).toLocaleString("en-CA")}`;
-  const monthly = example.monthlyCompounded;
+  const monthly = example.semiAnnualCompounded;
   const plainBiweekly = (monthly * 12) / 26;
   const acceleratedBiweekly = monthly / 2;
   return (
@@ -79,7 +79,7 @@ export default function MortgageCalculatorPage({ children }: MortgageCalculatorP
               Mortgage Payment Calculator Canada
             </h1>
             <p className="text-xl text-slate-300">
-              A Canadian mortgage payment calculator for monthly, bi-weekly, weekly, and accelerated payments. A fixed-rate disclosure usually compounds semi-annually. This form uses a monthly rate, and the example below shows both. If your down payment is under 20%, price the premium in the{" "}
+              A Canadian mortgage payment calculator using standard semi-annual compounding for monthly, bi-weekly, weekly, and accelerated payments. If your down payment is under 20%, price the premium in the{" "}
               <a href="/tools/cmhc-insurance-calculator/" className="text-teal-200 underline hover:text-white">
                 CMHC insurance calculator
               </a>
@@ -154,10 +154,10 @@ export default function MortgageCalculatorPage({ children }: MortgageCalculatorP
             <section className="card-default p-6">
               <h2 className="text-2xl font-bold text-slate-900 mb-4">Semi-annual compounding and a five-year snapshot</h2>
               <p className="text-slate-600 mb-4">
-                The equivalent monthly rate on a Canadian fixed mortgage is (1 + annual rate ÷ 2) raised to the power of 1/6, minus 1. The calculator on this page uses annual rate ÷ 12 instead. On {money(example.principal)} at {example.annualRate.toFixed(2)}% over {example.years} years, an illustration and not a live quote, the page’s formula is {money(example.monthlyCompounded)} a month and the semi-annual convention is {money(example.semiAnnualCompounded)} a month.
+                Canadian fixed mortgage rates compound semi-annually under the Interest Act, giving an equivalent monthly rate of (1 + annual rate ÷ 2) raised to 1/6, minus 1. The calculator and five-year table below use this Canadian semi-annual convention. On {money(example.principal)} at {example.annualRate.toFixed(2)}% over {example.years} years, an illustration and not a live quote, semi-annual compounding gives {money(example.semiAnnualCompounded)} a month (compared with {money(example.monthlyCompounded)} under monthly compounding, which some variable mortgages use).
               </p>
               <p className="text-slate-600 mb-4">
-                Plain bi-weekly is that monthly payment times 12, divided by 26, about {money(plainBiweekly)} here. Accelerated bi-weekly is half the monthly payment, about {money(acceleratedBiweekly)}, taken 26 times a year, which is one extra monthly payment a year and shortens the amortization. The table uses the calculator’s monthly formula, not the semi-annual one.
+                Plain bi-weekly is that monthly payment times 12, divided by 26, about {money(plainBiweekly)} here. Accelerated bi-weekly is half the monthly payment, about {money(acceleratedBiweekly)}, taken 26 times a year, which equals one extra monthly payment a year and shortens the amortization.
               </p>
               <div className="overflow-x-auto">
                 <table className="min-w-full text-sm text-left">

@@ -40,7 +40,7 @@ const robotsContent =
 // Google "Add to favorites" button library (indexable pages only), per
 // https://developers.google.com/search/docs/appearance/favorites
 const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toString();
-const ogImage = "https://latestmortgagerates.ca/logo.png";
+const ogImage = "https://latestmortgagerates.ca/og-image.png";
 ---
 
 <!doctype html>
@@ -100,10 +100,22 @@ const ogImage = "https://latestmortgagerates.ca/logo.png";
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": "https://latestmortgagerates.ca/#/schema/Organization/1",
       name: "Latest Mortgage Rates Canada",
       url: "https://latestmortgagerates.ca",
-      logo: "https://latestmortgagerates.ca/logo.png",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://latestmortgagerates.ca/logo.png",
+        width: 300,
+        height: 300,
+      },
       description: "Compare the latest mortgage rates from Canada's top lenders",
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "editorial",
+        email: "contact@latestmortgagerates.ca",
+        availableLanguage: ["English"],
+      },
       sameAs: [
         "https://twitter.com/latestmortgage",
         "https://www.facebook.com/latestmortgagerates",
@@ -113,8 +125,12 @@ const ogImage = "https://latestmortgagerates.ca/logo.png";
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebSite",
+      "@id": "https://latestmortgagerates.ca/#/schema/WebSite/1",
       name: "Latest Mortgage Rates Canada",
       url: "https://latestmortgagerates.ca",
+      publisher: {
+        "@id": "https://latestmortgagerates.ca/#/schema/Organization/1",
+      },
       potentialAction: {
         "@type": "SearchAction",
         target: {

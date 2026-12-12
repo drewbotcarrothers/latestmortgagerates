@@ -206,19 +206,23 @@ function getPaymentLabel(frequency: PaymentFrequency): string {
   }
 }
 
-// Main Mortgage Calculation Function
+// Main Mortgage Calculation Function (Canadian semi-annual compounding per Interest Act)
 function calculateMortgage(params: MortgageParams): PaymentResult {
   const { mortgageAmount, rate, amortizationYears, termYears, paymentFrequency, annualLumpSum, monthlyIncreasePercent } = params;
   
-  const monthlyRate = rate / 100 / 12;
+  const semiAnnualRate = rate / 100 / 2;
+  const monthlyRate = rate > 0 ? Math.pow(1 + semiAnnualRate, 1 / 6) - 1 : 0;
   const paymentsPerYear = getPaymentsPerYear(paymentFrequency);
-  const periodRate = rate / 100 / paymentsPerYear;
+  const periodRate = rate > 0 ? Math.pow(1 + semiAnnualRate, 2 / paymentsPerYear) - 1 : 0;
   const totalPayments = amortizationYears * paymentsPerYear;
   
-  // Calculate base monthly payment using standard amortization formula
+  // Calculate base monthly payment using Canadian semi-annual compounding
+  const totalMonths = amortizationYears * 12;
   const baseMonthlyPayment =
-    (mortgageAmount * monthlyRate * Math.pow(1 + monthlyRate, amortizationYears * 12)) /
-    (Math.pow(1 + monthlyRate, amortizationYears * 12) - 1);
+    monthlyRate === 0
+      ? mortgageAmount / totalMonths
+      : (mortgageAmount * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) /
+        (Math.pow(1 + monthlyRate, totalMonths) - 1);
   
   const regularPayment = calculatePaymentFromMonthly(baseMonthlyPayment, paymentFrequency);
   const increasedPayment = regularPayment * (1 + monthlyIncreasePercent / 100);

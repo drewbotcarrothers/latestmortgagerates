@@ -61,7 +61,7 @@ export default function HeroRateCards({ cards, onLenderClick }: HeroRateCardsPro
               </h2>
               <a
                 href={card.seeAllHref}
-                className={`rounded-full border px-1.5 py-0.5 text-[10px] font-semibold leading-tight ${
+                className={`shrink-0 whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-semibold leading-tight ${
                   card.mortgageType === "insured"
                     ? "border-amber-200/30 bg-amber-400/15 text-amber-100"
                     : "border-slate-200/20 bg-slate-400/15 text-slate-200"

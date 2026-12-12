@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 # AI and search crawlers are allowed, including the bots named below.
 User-agent: GPTBot

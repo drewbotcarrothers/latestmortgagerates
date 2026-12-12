@@ -533,6 +533,13 @@ export function semiAnnualMonthlyRate(annualRatePercent: number): number {
   return Math.pow(1 + semi, 1 / 6) - 1;
 }
 
+/** Equivalent periodic rate for `paymentsPerYear` (12, 26, or 52) under Canadian semi-annual compounding. */
+export function semiAnnualPeriodRate(annualRatePercent: number, paymentsPerYear: number): number {
+  if (annualRatePercent <= 0 || paymentsPerYear <= 0) return 0;
+  const semi = annualRatePercent / 100 / 2;
+  return Math.pow(1 + semi, 2 / paymentsPerYear) - 1;
+}
+
 export function calculateMonthlyPaymentSemiAnnual(
   principal: number,
   annualRatePercent: number,
@@ -554,8 +561,7 @@ export interface AmortizationYearRow {
 }
 
 /**
- * Year-by-year principal and interest using the same monthly rate as
- * calculateMonthlyPayment (annual rate ÷ 12), which is what the calculator uses.
+ * Year-by-year principal and interest using a monthly rate (annual rate ÷ 12).
  */
 export function amortizationByYear(
   principal: number,
@@ -566,6 +572,37 @@ export function amortizationByYear(
   if (principal <= 0 || amortizationYears <= 0) return [];
   const payment = calculateMonthlyPayment(principal, annualRatePercent, amortizationYears);
   const r = monthlyInterestRate(annualRatePercent);
+  let balance = principal;
+  const rows: AmortizationYearRow[] = [];
+  const show = Math.min(yearsToShow, amortizationYears);
+  for (let year = 1; year <= show; year++) {
+    let interest = 0;
+    let principalPaid = 0;
+    for (let month = 0; month < 12 && balance > 0.005; month++) {
+      const monthInterest = balance * r;
+      const principalPart = Math.min(balance, Math.max(0, payment - monthInterest));
+      interest += monthInterest;
+      principalPaid += principalPart;
+      balance = Math.max(0, balance - principalPart);
+    }
+    rows.push({ year, interest, principalPaid, balance });
+  }
+  return rows;
+}
+
+/**
+ * Year-by-year principal and interest using Canadian semi-annual compounding,
+ * matching the mortgage payment calculator and Canadian fixed-rate disclosures.
+ */
+export function amortizationByYearSemiAnnual(
+  principal: number,
+  annualRatePercent: number,
+  amortizationYears: number,
+  yearsToShow = 5
+): AmortizationYearRow[] {
+  if (principal <= 0 || amortizationYears <= 0) return [];
+  const payment = calculateMonthlyPaymentSemiAnnual(principal, annualRatePercent, amortizationYears);
+  const r = semiAnnualMonthlyRate(annualRatePercent);
   let balance = principal;
   const rows: AmortizationYearRow[] = [];
   const show = Math.min(yearsToShow, amortizationYears);
