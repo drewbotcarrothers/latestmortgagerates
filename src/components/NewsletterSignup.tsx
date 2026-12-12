@@ -155,7 +155,7 @@ export default function NewsletterSignup({
     variant === "band"
       ? "bg-slate-900 py-12 text-white md:py-16"
       : variant === "panel"
-        ? "rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+        ? "rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm"
         : "rounded-xl bg-slate-900 p-6 text-white shadow-sm md:p-8";
   const inner =
     variant === "band" ? "mx-auto max-w-xl px-4" : variant === "panel" ? "" : "mx-auto max-w-xl";
@@ -165,7 +165,7 @@ export default function NewsletterSignup({
     <section ref={rootRef} id={anchorId} aria-label="Email newsletter" className={shell}>
       <div className={inner}>
         {introHeading ? <h2 className="text-lg font-bold tracking-tight">{introHeading}</h2> : null}
-        {introText ? <p className={`mt-1.5 text-sm leading-relaxed ${variant === "panel" ? "text-slate-600 dark:text-slate-300" : "text-slate-300"}`}>{introText}</p> : null}
+        {introText ? <p className={`mt-1.5 text-sm leading-relaxed ${variant === "panel" ? "text-slate-600" : "text-slate-300"}`}>{introText}</p> : null}
         {!ready && !failed && (
           <p className={`mb-3 text-center text-sm ${loadingColor} ${introHeading ? "mt-4" : ""}`}>Loading the signup form…</p>
         )}

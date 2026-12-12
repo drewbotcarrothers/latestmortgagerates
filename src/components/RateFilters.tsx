@@ -30,8 +30,8 @@ function Chip({
       onClick={onClick}
       className={`rounded-full border px-3 py-1.5 text-[0.8125rem] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 ${
         active
-          ? "border-cyan-300 bg-cyan-50 font-semibold text-cyan-950 dark:border-cyan-700 dark:bg-cyan-950 dark:text-cyan-100"
-          : "border-slate-200 bg-white font-medium text-slate-600 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-300"
+          ? "border-cyan-300 bg-cyan-50 font-semibold text-cyan-950"
+          : "border-slate-200 bg-white font-medium text-slate-600 hover:border-slate-300 hover:bg-slate-50"
       }`}
     >
       {children}
@@ -53,7 +53,7 @@ export default function RateFilters({ onFilterChange, terms, value }: RateFilter
   return (
     <div className="mt-4 flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2.5">
-        <div className="w-full shrink-0 text-xs font-semibold text-slate-600 sm:w-[108px] dark:text-slate-300">Term</div>
+        <div className="w-full shrink-0 text-xs font-semibold text-slate-600 sm:w-[108px]">Term</div>
         <div className="flex flex-1 flex-wrap gap-1.5" role="group" aria-label="Term">
           {termChips.map((chip) => (
             <Chip key={chip.value} active={filters.term === chip.value} onClick={() => update("term", chip.value)}>
@@ -67,7 +67,7 @@ export default function RateFilters({ onFilterChange, terms, value }: RateFilter
       </div>
 
       <div className="flex flex-wrap items-center gap-2.5">
-        <div className="w-full shrink-0 text-xs font-semibold text-slate-600 sm:w-[108px] dark:text-slate-300">
+        <div className="w-full shrink-0 text-xs font-semibold text-slate-600 sm:w-[108px]">
           Down payment
         </div>
         <div className="flex flex-1 flex-wrap gap-1.5" role="group" aria-label="Down payment">
@@ -84,7 +84,7 @@ export default function RateFilters({ onFilterChange, terms, value }: RateFilter
       </div>
 
       <div className="flex flex-wrap items-center gap-2.5">
-        <div className="w-full shrink-0 text-xs font-semibold text-slate-600 sm:w-[108px] dark:text-slate-300">Type</div>
+        <div className="w-full shrink-0 text-xs font-semibold text-slate-600 sm:w-[108px]">Type</div>
         <div className="flex flex-1 flex-wrap gap-1.5" role="group" aria-label="Rate type">
           <Chip active={filters.rateType === "all"} onClick={() => update("rateType", "all")}>
             All
@@ -96,7 +96,7 @@ export default function RateFilters({ onFilterChange, terms, value }: RateFilter
             Variable
           </Chip>
         </div>
-        <label className="flex w-full min-w-[180px] max-w-none items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-slate-500 sm:max-w-[280px] dark:border-slate-600 dark:bg-slate-800">
+        <label className="flex w-full min-w-[180px] max-w-none items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-slate-500 sm:max-w-[280px]">
           <svg width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
             <path strokeLinecap="round" d="m20 20-3-3" />
@@ -107,7 +107,7 @@ export default function RateFilters({ onFilterChange, terms, value }: RateFilter
             onChange={(event) => update("lenderQuery", event.target.value)}
             placeholder="Search lenders"
             aria-label="Search lenders"
-            className="w-full bg-transparent text-[0.8125rem] text-slate-900 outline-none placeholder:text-slate-400 dark:text-white"
+            className="w-full bg-transparent text-[0.8125rem] text-slate-900 outline-none placeholder:text-slate-400"
           />
         </label>
       </div>
