@@ -391,26 +391,26 @@ export const bigFiveBanks: InDepthGuide = {
     {
       question: "How does switching a mortgage to RBC compare with switching to BMO?",
       answer:
-        "A straight switch keeps the balance and the remaining amortization. Adding money or years is a refinance. RBC Homeline and BMO ReadiLine are usually collateral charges, so every loan on the charge has to be paid out. RBC publishes a port and blends a larger loan. BMO's port window was not on the pages checked. Before maturity, RBC's fixed penalty uses posted minus your discount, then present-values it. BMO uses the higher of three months' interest and an interest-rate differential, and does not spell that rate as posted minus discount.",
+        "A straight switch keeps the balance and remaining amortization; adding money or years is a refinance. RBC Homeline and BMO ReadiLine are usually collateral charges, so every loan on the charge must be paid out. RBC publishes a port and blends a larger loan; BMO's port window was not on the pages checked. RBC's fixed penalty uses posted minus discount, present-valued; BMO uses the higher of three months' interest or an IRD.",
     },
     {
       question: "How do RBC mortgage discounts compare with CIBC?",
-      answer: `${rbcVsCibcFiveYearFixedLead()} On the ${scrapedAt} scrape the uninsured 5-year fixed special is ${showRate(pick("rbc", "fixed", "uninsured"))} at RBC (posted ${showPosted(pick("rbc", "fixed", "uninsured"))}) and ${showRate(pick("cibc", "fixed", "uninsured"))} at CIBC (posted ${showPosted(pick("cibc", "fixed", "uninsured"))}). That gap is the special versus the posted shelf. It is not a rate someone was confirmed to have signed.`,
+      answer: `${rbcVsCibcFiveYearFixedLead()} On the ${scrapedAt} scrape the uninsured 5-year fixed special is ${showRate(pick("rbc", "fixed", "uninsured"))} at RBC (posted ${showPosted(pick("rbc", "fixed", "uninsured"))}) and ${showRate(pick("cibc", "fixed", "uninsured"))} at CIBC (posted ${showPosted(pick("cibc", "fixed", "uninsured"))}). That gap is the special versus the posted shelf, not a confirmed signed rate.`,
     },
     {
       question: "How do RBC mortgage prepayment penalties compare with BMO?",
       answer:
-        "RBC's closed fixed charge is the greater of three months' interest and a differential: your rate versus RBC's posted rate for a similar remaining term, less the reduction you received. RBC then present-values the result. BMO's fixed closed charge, including a ReadiLine fixed instalment, is the higher of three months' interest and an interest-rate differential. BMO's guide does not spell the comparison rate as posted minus discount, so this page does not claim that it does. A variable closed charge at both is three months' interest.",
+        "RBC's closed fixed charge is the greater of three months' interest or a present-valued differential (your rate versus RBC's posted rate for a similar remaining term, minus your original discount). BMO's fixed closed charge, including a ReadiLine fixed instalment, is the higher of three months' interest or an IRD, without spelling out a posted-minus-discount comparison rate. Closed variable penalties at both are three months' interest.",
     },
     {
       question: "How do RBC prepayment options compare with Scotiabank?",
       answer:
-        "RBC's prepayment page does not publish one percentage for every mortgage, so this guide does not invent an accelerated-payment matchup. Scotiabank Flex Value is 15% of the original principal plus a 15% payment increase. Other Scotia options are 10% or 20%. The product name is the privilege. An accelerated payment frequency, where a lender offers one, is not the same clause as that annual privilege.",
+        "RBC's prepayment page does not publish one percentage for every mortgage. Scotiabank Flex Value allows a 15% lump sum plus a 15% payment increase; other Scotia options are 10% or 20%. An accelerated payment frequency is separate from the annual prepayment privilege.",
     },
     {
       question: "How does an RBC pre-approval compare with CIBC?",
       answer:
-        "RBC's rate page holds a fixed-rate residential purchase for up to 120 days, and if fixed rates fall you get the lowest rate during the hold. A pre-approval is not the same document as a funded approval. CIBC did not state a hold length on the Home Power Plan page or the Alberta standard terms we checked. This page does not compare app screens it has not read.",
+        "RBC's rate page holds a fixed-rate residential purchase for up to 120 days and applies the lowest fixed rate during the hold. A pre-approval is not a funded approval. CIBC did not state a hold length on the pages checked.",
     },
     {
       question: "Does TD offer a 30-year amortization on an uninsured mortgage?",

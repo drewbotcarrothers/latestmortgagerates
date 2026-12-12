@@ -190,16 +190,20 @@ describe("weekly rate history", () => {
     }
     assert.equal(current.big_bank_prime, latestDaily.prime_rate);
 
-    // Daily history now starts 2026-09-01, so the August 24 week no longer overlaps it.
-    // August 31 still has a null Big Five posted median and a daily row (September 1–6).
+    // August 31 has a null Big Five posted median in the weekly store; the 90-day daily
+    // file rolls forward over time, so verify the earliest week that still overlaps it.
     const augustFile = store.weeks.find((week) => week.week_start === "2026-08-31");
     const august = history.rows.find((row) => row.week_start === "2026-08-31");
-    const augustDaily = [...historical.data].reverse().find((row) => weekStart(row.date) === "2026-08-31");
-    assert.ok(augustFile && august && augustDaily);
+    assert.ok(augustFile && august);
     assert.equal(augustFile.big_five_median_5y_fixed_posted, null);
     assert.equal(august.big_five_median_5y_fixed_posted, null);
-    assert.equal(august.big_bank_prime, augustDaily.prime_rate);
     assert.ok(august.lowest_5y_fixed_insured != null);
+    const earliestDaily = historical.data[0];
+    assert.ok(earliestDaily);
+    const earliestWeek = history.rows.find((row) => row.week_start === weekStart(earliestDaily.date));
+    const latestInEarliestWeek = [...historical.data].reverse().find((row) => weekStart(row.date) === weekStart(earliestDaily.date));
+    assert.ok(earliestWeek && latestInEarliestWeek);
+    assert.equal(earliestWeek.big_bank_prime, latestInEarliestWeek.prime_rate);
 
     const early = history.rows.find((row) => row.big_bank_prime == null && row.lowest_5y_fixed_insured != null);
     assert.ok(early);

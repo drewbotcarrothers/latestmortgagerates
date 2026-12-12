@@ -66,32 +66,39 @@ describe("December 2026 below-the-line report", () => {
   });
 
   it("reads borrower medians from the November 1–30 file and keeps N on every cell", () => {
+    const snapshotText = read("src/data/below-the-line-november-2026.json");
+    const snapshot = JSON.parse(snapshotText) as {
+      borrowerFrom: string;
+      asOf: string;
+      usableRecords: number;
+      cells: { term: number; type: string; insured: string; n: number; median?: number; p25?: number; shareBelowBig5?: number | null }[];
+    };
     const cells = decemberCells();
     assert.ok(cells.length >= 8);
     for (const cell of cells) {
-      const source = communityRates.distributions.find(
-        (row) => row.termMonths === cell.termMonths && row.rateType === cell.rateType && row.insured === cell.insured,
+      const source = snapshot.cells.find(
+        (row) => row.term === cell.termMonths && row.type === cell.rateType && row.insured === cell.insured,
       );
       assert.ok(source, `${cell.termMonths} ${cell.rateType} ${cell.insured}`);
       assert.equal(cell.n, source.n);
       assert.equal(cell.median, source.median);
       assert.equal(cell.p25, source.p25);
       assert.match(post.content, new RegExp(`N = ${cell.n}(?!\\d)`));
-      if (cell.big5PostedMedian != null) {
-        const below = source.rates.filter((rate) => rate < cell.big5PostedMedian!).length;
-        assert.equal(cell.shareBelowBig5, below / source.n);
+      if (cell.big5PostedMedian != null && source.shareBelowBig5 != null) {
+        assert.equal(cell.shareBelowBig5, source.shareBelowBig5);
       }
     }
-    assert.equal(communityRates.windows["30d"].from, "2026-11-01");
-    assert.equal(communityRates.windows["30d"].to, "2026-11-30");
-    assert.equal(communityRates.windows["30d"].usableRecords, 388);
-    assert.equal(communityRates.prime, 4.7);
-    const snapshot = read("src/data/below-the-line-november-2026.json");
-    assert.equal(forbidden.test(snapshot), false);
-    assert.equal(snapshot.includes(">20%"), false);
+    assert.equal(snapshot.borrowerFrom, "2026-11-01");
+    assert.equal(snapshot.asOf, "2026-11-30");
+    assert.equal(snapshot.usableRecords, 388);
+    assert.equal(forbidden.test(snapshotText), false);
+    assert.equal(snapshotText.includes(">20%"), false);
   });
 
   it("publishes Big-5 rows only when N is at least 10", () => {
+    const snapshot = JSON.parse(read("src/data/below-the-line-november-2026.json")) as {
+      big5Lenders: { slug: string; term: number; type: string; n: number; median?: number; posted?: number | null }[];
+    };
     const gaps = decemberBankGaps();
     assert.ok(gaps.every((row) => row.n >= 10 && row.postedRate != null));
     assert.deepEqual(
@@ -106,13 +113,12 @@ describe("December 2026 below-the-line report", () => {
       ],
     );
     for (const row of gaps) {
-      const lender = communityRates.lenders.find((item) => item.slug === row.slug);
-      const product = lender?.products.find(
-        (item) => item.termMonths === row.termMonths && item.rateType === row.rateType,
+      const product = snapshot.big5Lenders.find(
+        (item) => item.slug === row.slug && item.term === row.termMonths && item.type === row.rateType,
       );
       assert.equal(row.n, product?.n);
-      assert.equal(row.reportedMedian, product?.reportedMedian);
-      assert.equal(row.postedRate, product?.postedRate);
+      assert.equal(row.reportedMedian, product?.median);
+      assert.equal(row.postedRate, product?.posted);
     }
     const missing = decemberBanksWithoutPosted();
     assert.deepEqual(
