@@ -21,13 +21,21 @@ const KNOWN_TOOLS = [
   "/tools/renewal-offer-checker/",
   "/tools/refinance-calculator/",
   "/tools/stress-test-qualifier/",
+  "/tools/manulife-one-calculator/",
 ];
 
 const KNOWN_HUBS = [
   "/rates/5-year-fixed/",
+  "/rates/3-year-fixed/",
   "/rates/variable/",
   "/rates/insured/",
   "/rates/uninsured/",
+  "/rates/renewal/",
+  "/rates/refinance/",
+  "/rates/ontario/",
+  "/rates/bc/",
+  "/rates/alberta/",
+  "/rates/quebec/",
 ];
 
 const KNOWN_COMPARES = [
@@ -37,6 +45,28 @@ const KNOWN_COMPARES = [
   "/compare/td-vs-rbc/",
   "/compare/nesto-vs-wealthsimple/",
   "/compare/bmo-vs-cibc/",
+  "/compare/rbc-vs-scotiabank/",
+  "/compare/rbc-vs-bmo/",
+  "/compare/rbc-vs-cibc/",
+  "/compare/td-vs-scotiabank/",
+  "/compare/td-vs-bmo/",
+  "/compare/td-vs-cibc/",
+  "/compare/bmo-vs-scotiabank/",
+  "/compare/cibc-vs-scotiabank/",
+  "/compare/wealthsimple-vs-rbc/",
+  "/compare/wealthsimple-vs-bmo/",
+  "/compare/nesto-vs-truenorth/",
+  "/compare/nesto-vs-butlermortgage/",
+  "/compare/truenorth-vs-td/",
+  "/compare/truenorth-vs-rbc/",
+  "/compare/vancity-vs-coastcapital/",
+  "/compare/meridian-vs-td/",
+  "/compare/meridian-vs-rbc/",
+  "/compare/atb-vs-rbc/",
+  "/compare/firstnational-vs-td/",
+  "/compare/rfa-vs-firstnational/",
+  "/compare/tangerine-vs-simplii/",
+  "/compare/manulife-vs-td/",
 ];
 
 describe("siteLinks", () => {

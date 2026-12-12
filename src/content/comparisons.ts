@@ -1,5 +1,6 @@
 import { lenderCountLabel } from "../lib/lenderCount";
 import { INSURED_SHORT_LABEL, INSURED_UNINSURED_EXPLANATION, UNINSURED_SHORT_LABEL } from "../lib/mortgageTypeCopy";
+import { EXTRA_LENDER_COMPARISONS } from "./lenderComparisonsExtra";
 
 export type CompareKind = "product" | "lender";
 
@@ -754,6 +755,7 @@ export const COMPARISONS: ComparisonPage[] = [
       },
     ],
   },
+  ...EXTRA_LENDER_COMPARISONS,
 ];
 
 function rate(pick: FaqRatePick | null | undefined): string {

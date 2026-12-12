@@ -39,13 +39,16 @@ const SHORT_NAMES: Record<string, string> = {
 };
 
 const DESCRIPTION_TAILS: Record<string, string> = {
-  manulife: "Manulife One is a separate all-in-one account, not a closed Select term.",
-  coastcapital: "A B.C. credit union, not a Big 5 bank.",
-  meridian: "An Ontario credit union.",
-  wealthsimple: "Insured quotes through brokers, not a Big 5 branch.",
-  td: "Ask how a refinance quote differs from a straight renewal.",
-  truenorth: "A brokerage grid, not a promise of the lowest rate.",
-  butlermortgage: "An Ontario brokerage. Rows on this site are labelled Insured (<20% down).",
+  manulife: "Compare Manulife Select closed terms, Manulife One all-in-one rates, and Big 5 banks side by side.",
+  coastcapital: "Compare B.C. federal credit union fixed and variable specials against Big 5 banks and monolines.",
+  meridian: "Compare Ontario credit union fixed and variable rates against Big 5 posted and discounted offers.",
+  wealthsimple: "Compare Wealthsimple brokered insured fixed and variable rates against Big 5 banks.",
+  td: "Compare TD special, posted, renewal, and refinance rates against real borrower-reported discounts.",
+  truenorth: "Compare True North Mortgage fixed and variable specials by term and insured status against 24+ lenders.",
+  butlermortgage: "Compare Butler Mortgage insured (<20% down) fixed and variable rates against banks and monolines.",
+  atb: "Compare Alberta fixed, variable, and HELOC rates from ATB Financial against Canada's Big 5 banks.",
+  vancity: "Compare Vancity B.C. credit union mortgage rates against Coast Capital, monolines, and Big 5 banks.",
+  rfa: "Compare RFA Bank of Canada fixed and variable mortgage rates by term against Big 5 discounts.",
 };
 
 const TITLE_LIMIT = 60;
@@ -179,7 +182,7 @@ export function lenderSeoDescription(input: {
     ? `${lenderRatesKeyword(lenderName)} today: ${clause}.`
     : `Compare current ${lenderRatesKeyword(lenderName)}.`;
   const dated = updated ? ` Updated ${updated}.` : "";
-  const tail = DESCRIPTION_TAILS[slug] ?? "Figures are the latest scrape, not a commitment.";
+  const tail = DESCRIPTION_TAILS[slug] ?? "Compare fixed, variable, insured, and uninsured terms against 24+ Canadian lenders.";
   return `${lead}${dated} ${tail}`.replace(/\s+/g, " ").trim();
 }
 
@@ -225,7 +228,7 @@ export function manulifeOneParagraphs(rates: LenderRateRow[]): string[] {
   return [
     `Manulife One is an all-in-one mortgage. <a href="${MANULIFE_RATES_URL}">Manulife Bank's rate page</a> says it combines your mortgage with your bank accounts, short-term savings, income, and other debts. It is not a Manulife Bank Select closed term, and it is not the separate Access Line of Credit.`,
     `One's variable sub-account follows the Manulife One Base Rate, not Manulife Bank Prime. On that page, current as of November 16, 2026, the Base Rate is 5.20% and the 5-year open sub-account is Base Rate plus 0%, also 5.20%. The same page lists Manulife Bank Prime at 4.70%.${selectSentence} Variable sub-account interest is compounded monthly on the daily closing balance. Fixed sub-account interest is compounded semi-annually.`,
-    `A paycheque left in the account reduces the balance that interest is charged on. That is why a closed-mortgage payment is the wrong model for One.${oneSentence} The <a href="/tools/mortgage-calculator/">mortgage payment calculator</a> estimates a closed Canadian payment. It is not a Manulife One calculator. The Access Line of Credit/Plus on the same rate page was 5.70% as of November 16, 2026.`,
+    `A paycheque left in the account reduces the balance that interest is charged on. That is why a closed-mortgage payment is the wrong model for One.${oneSentence} Model the cash-flow trade-off with our <a href="/tools/manulife-one-calculator/">Manulife One vs. traditional mortgage calculator</a>, or use the <a href="/tools/mortgage-calculator/">mortgage payment calculator</a> for a standard closed Canadian payment. The Access Line of Credit/Plus on the same rate page was 5.70% as of November 16, 2026.`,
   ];
 }
 
@@ -278,7 +281,7 @@ export function lenderSnippetFaqs(slug: string, lenderName: string, rates: Lende
       {
         question: "Is there a Manulife One payment calculator?",
         answer:
-          "Not on this site. One charges interest on the daily closing balance, so deposits change the interest. The mortgage payment calculator estimates a closed Canadian payment, including payment frequency. Ask Manulife to model a One balance.",
+          "Yes — use our Manulife One vs. traditional mortgage calculator at /tools/manulife-one-calculator/ to model daily closing-balance savings from monthly cash-flow surplus and account fees alongside a standard Canadian fixed mortgage. Confirm final figures with a Manulife Bank specialist.",
       },
     );
   }
