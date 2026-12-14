@@ -81,6 +81,12 @@ export const TOOL_LINKS: SiteLink[] = [
     title: "Manulife One Calculator",
     description: "All-in-one vs fixed mortgage",
   },
+  {
+    href: "/tools/renewal-payment-shock-calculator/",
+    icon: "📈",
+    title: "Renewal Payment Shock",
+    description: "2026–2027 payment jump & loyalty tax",
+  },
 ];
 
 /** Product-type and provincial rate hubs that exist as real routes. */

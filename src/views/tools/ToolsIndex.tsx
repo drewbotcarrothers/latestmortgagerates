@@ -195,6 +195,18 @@ const tools: ToolCardProps[] = [
       "How do Manulife One account fees affect 5-year savings?",
     ],
   },
+  {
+    title: "Renewal Payment Shock Calculator",
+    description: "Renewing off a 2021–2022 low fixed rate? Measure your 2026–2027 monthly payment jump and see how much auto-renewing costs vs. negotiating.",
+    href: "/tools/renewal-payment-shock-calculator/",
+    icon: "📈",
+    questions: [
+      "How much will my monthly payment increase at renewal?",
+      "How much is the bank auto-renewal loyalty tax?",
+      "How much does negotiating to the borrower median save?",
+      "What does extending to 30-year amortization actually cost?",
+    ],
+  },
 ];
 
 export default function ToolsPage() {

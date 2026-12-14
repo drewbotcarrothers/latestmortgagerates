@@ -107,6 +107,7 @@ const MENUS: NavMenu[] = [
       { href: "/tools/closing-costs-calculator/", label: "Closing costs" },
       { href: "/tools/rent-vs-buy-calculator/", label: "Rent vs buy" },
       { href: "/tools/manulife-one-calculator/", label: "Manulife One calculator" },
+      { href: "/tools/renewal-payment-shock-calculator/", label: "Renewal payment shock" },
     ],
   },
   {
@@ -143,6 +144,8 @@ const MENUS: NavMenu[] = [
       { href: "/experts/", label: "Experts" },
       { href: "/cities/", label: "Rates by city" },
       { href: "/methodology/", label: "Rate methodology" },
+      { href: "/press/", label: "Press & data briefs" },
+      { href: "/widget/", label: "Free rate widget" },
     ],
   },
 ];
@@ -176,7 +179,9 @@ function sectionFromPath(path: string): string | null {
     path.startsWith("/experts") ||
     path.startsWith("/compare") ||
     path.startsWith("/cities") ||
-    path.startsWith("/methodology")
+    path.startsWith("/methodology") ||
+    path.startsWith("/press") ||
+    path.startsWith("/widget")
   ) {
     return "guides";
   }

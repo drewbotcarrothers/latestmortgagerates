@@ -16,6 +16,7 @@ const DAILY_RATE_PATHS = new Set([
   "/prime-rate/",
   "/mortgage-break-costs/",
   "/mortgage-rate-forecast-2027/",
+  "/press/",
 ]);
 
 const COMMUNITY_DATA_PATHS = new Set([
