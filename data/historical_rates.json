@@ -1,31 +1,10 @@
 {
   "metadata": {
-    "last_updated": "2026-12-13T06:04:20.035578",
+    "last_updated": "2026-12-14T05:47:52.271987",
     "total_days": 81,
     "prime_rate": 4.95
   },
   "data": [
-    {
-      "date": "2026-09-14",
-      "fixed_uninsured_best_rate": 3.74,
-      "fixed_uninsured_best_lender": "Equitable Bank",
-      "fixed_uninsured_avg_rate": 4.43,
-      "fixed_insured_best_rate": 3.59,
-      "fixed_insured_best_lender": "Equitable Bank",
-      "fixed_insured_avg_rate": 4.21,
-      "variable_uninsured_best_rate": 3.15,
-      "variable_uninsured_best_lender": "Equitable Bank",
-      "variable_uninsured_avg_rate": 3.7,
-      "variable_uninsured_spread_to_prime": 0.0,
-      "variable_insured_best_rate": 2.95,
-      "variable_insured_best_lender": "Equitable Bank",
-      "variable_insured_avg_rate": 3.54,
-      "variable_insured_spread_to_prime": 0.0,
-      "prime_rate": 4.45,
-      "lender_count": 23,
-      "total_rates": 165,
-      "created_at": "2026-09-14T00:36:45.987890"
-    },
     {
       "date": "2026-09-15",
       "fixed_uninsured_best_rate": 4.09,
@@ -1705,6 +1684,27 @@
       "lender_count": 24,
       "total_rates": 215,
       "created_at": "2026-12-13T06:04:20.032605"
+    },
+    {
+      "date": "2026-12-14",
+      "fixed_uninsured_best_rate": 4.59,
+      "fixed_uninsured_best_lender": "True North Mortgage",
+      "fixed_uninsured_avg_rate": 5.2,
+      "fixed_insured_best_rate": 4.29,
+      "fixed_insured_best_lender": "Meridian Credit Union",
+      "fixed_insured_avg_rate": 4.7,
+      "variable_uninsured_best_rate": 3.64,
+      "variable_uninsured_best_lender": "Meridian Credit Union",
+      "variable_uninsured_avg_rate": 4.55,
+      "variable_uninsured_spread_to_prime": 0.0,
+      "variable_insured_best_rate": 3.44,
+      "variable_insured_best_lender": "Meridian Credit Union",
+      "variable_insured_avg_rate": 4.27,
+      "variable_insured_spread_to_prime": 0.0,
+      "prime_rate": 4.95,
+      "lender_count": 24,
+      "total_rates": 215,
+      "created_at": "2026-12-14T05:47:52.269057"
     }
   ]
 }
