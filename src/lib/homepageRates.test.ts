@@ -202,6 +202,17 @@ describe("homepage payment hook and freshness", () => {
   });
 });
 
+describe("homepage content background", () => {
+  it("keeps the band below the hero white when dark mode is on", () => {
+    const home = readFileSync(new URL("../views/HomePage.tsx", import.meta.url), "utf8");
+    assert.match(home, /<main className="min-h-screen bg-white">/);
+    assert.match(home, /<div className="bg-white">/);
+    assert.doesNotMatch(home, /dark:bg-slate-9/);
+    assert.match(home, /hero-gradient/);
+    assert.match(home, /<Footer \/>/);
+  });
+});
+
 describe("homepage event wiring", () => {
   it("fires the homepage GA4 events from the page, nav, and signup", () => {
     const home = readFileSync(new URL("../views/HomePage.tsx", import.meta.url), "utf8");

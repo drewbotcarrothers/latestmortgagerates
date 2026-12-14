@@ -123,7 +123,7 @@ export default function Home() {
   const fresh = freshnessLine(ratesData.length, lenders.length, lastUpdatedDate);
 
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-slate-950">
+    <main className="min-h-screen bg-white">
       <RateDropBanner />
       <StructuredData rates={ratesData as Rate[]} lastUpdated={lastUpdatedDate} />
       <Header currentPage="rates" />
@@ -169,6 +169,7 @@ export default function Home() {
         </div>
       </section>
 
+      <div className="bg-white">
       <div className="mx-auto max-w-7xl px-4 pb-12">
         {payment ? (
           <PaymentHook
@@ -185,9 +186,9 @@ export default function Home() {
           onRenewalClick={() => trackEvent("renewal_checker_cta_click", { source: "range_bar" })}
         />
 
-        <section aria-labelledby="table-heading" className="mt-9 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
-          <div className="border-b border-slate-200 px-4 py-5 sm:px-5 dark:border-slate-700">
-            <h2 id="table-heading" className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+        <section aria-labelledby="table-heading" className="mt-9 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="border-b border-slate-200 px-4 py-5 sm:px-5">
+            <h2 id="table-heading" className="text-lg font-bold tracking-tight text-slate-900">
               {tableHeading(filters.term)}
             </h2>
             <p className="mt-0.5 text-sm text-slate-500">
@@ -355,6 +356,7 @@ export default function Home() {
             </div>
           </div>
         </div>
+      </div>
       </div>
 
       <Footer />
