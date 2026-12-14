@@ -56,9 +56,10 @@ describe("GSC near-page-1 lender SEO", () => {
       `ATB Mortgage Rates Today (Oct 2026): 5-Yr Fixed from ${atbFixed}%`,
     );
     assert.match(lenderSeoTitle("vancity", "Vancity", monthYear), /Vancity Mortgage Rates Today \(Oct 2026\)/);
+    const vancityLowest = Math.min(...ratesFor("vancity").map((row) => row.rate)).toFixed(2);
     const vancityTitle = lenderSeoTitle("vancity", "Vancity", monthYear, undefined, ratesFor("vancity"));
     assert.doesNotMatch(vancityTitle, /5-Yr Fixed/);
-    assert.match(vancityTitle, /from 4\.22%/);
+    assert.match(vancityTitle, new RegExp(`from ${vancityLowest.replace(".", "\\.")}%`));
     const january = formatBuildMonthYear(new Date("2027-01-15T16:00:00Z"));
     assert.equal(january, "Jan 2027");
     assert.match(lenderSeoTitle("atb", "ATB Financial", january, undefined, ratesFor("atb")), /\(Jan 2027\)/);

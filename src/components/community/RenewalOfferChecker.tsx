@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import GuideCTA from "@/components/GuideCTA";
 import InsuranceStatusNote from "@/components/InsuranceStatusNote";
+import RenewalGradeCard from "@/components/community/RenewalGradeCard";
+import RateSubmissionPanel from "@/components/community/RateSubmissionPanel";
 import { INSURED_SHORT_LABEL, UNINSURED_SHORT_LABEL } from "@/lib/mortgageTypeCopy";
 import {
   BIG5_SLUGS,
@@ -52,8 +54,9 @@ export default function RenewalOfferChecker() {
   const window30 = communityRates.windows["30d"];
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,22rem)_1fr]">
-      <form className="card-default space-y-4 p-5" onSubmit={(event) => event.preventDefault()}>
+    <div>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,22rem)_1fr]">
+        <form className="card-default space-y-4 p-5" onSubmit={(event) => event.preventDefault()}>
         <div>
           <label htmlFor="offer-bank" className="mb-1 block text-sm font-medium text-slate-800">Bank</label>
           <select
@@ -141,6 +144,8 @@ export default function RenewalOfferChecker() {
         <GuideCTA variant="compact" context="renewal" utmMedium="cta_compact" utmContent="tool_renewal-offer-checker" />
       </div>
     </div>
+    <RateSubmissionPanel />
+    </div>
   );
 }
 
@@ -204,6 +209,13 @@ function Result({
           Across all lenders, the market median for the insured-status comparison is {formatRate(score.marketMedian)} (N = {score.marketN}).
         </p>
       )}
+      <RenewalGradeCard
+        score={score}
+        offerRate={offerRate}
+        lenderSlug={lenderSlug}
+        termMonths={termMonths}
+        rateType={rateType}
+      />
       <h3 className="mt-5 text-sm font-semibold text-slate-900">What to do next</h3>
       <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-slate-700">
         {tips.map((tip) => (

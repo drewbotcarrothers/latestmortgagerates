@@ -22,6 +22,7 @@ const KNOWN_TOOLS = [
   "/tools/refinance-calculator/",
   "/tools/stress-test-qualifier/",
   "/tools/manulife-one-calculator/",
+  "/tools/renewal-payment-shock-calculator/",
 ];
 
 const KNOWN_HUBS = [

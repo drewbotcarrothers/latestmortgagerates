@@ -247,6 +247,8 @@ export default function Footer({ showDisclaimer = true }: FooterProps) {
                 { href: "/guides/heloc-rates-canada/", label: "HELOC rates" },
                 { href: "/mortgage-guide/?utm_source=site&utm_medium=footer&utm_campaign=mortgage_guide&utm_content=footer", label: "Mortgage Toolkit ($29)" },
                 { href: "/glossary/", label: "Rate Glossary" },
+                { href: "/press/", label: "Press & Data Briefs" },
+                { href: "/widget/", label: "Free Rate Widget" },
               ].map((item) => (
                 <li key={item.href}>
                   <a 

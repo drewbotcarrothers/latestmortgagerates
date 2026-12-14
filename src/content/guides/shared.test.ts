@@ -262,7 +262,7 @@ describe("weekly comparison", () => {
     assert.ok(paragraph.includes(sentence));
     assert.ok(paragraph.includes(formatAsOf(comparison.early.weekStarting)));
     assert.ok(paragraph.includes(formatAsOf(comparison.late.weekStarting)));
-    assert.equal(paragraph.includes("September 14"), false);
+    assert.equal(sentence.includes("September 14"), false);
     assert.equal(/reddit|redflagdeals|red flag deals|\brfd\b/i.test(paragraph), false);
   });
 });

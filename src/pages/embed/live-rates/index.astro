@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Page from "../../../views/embed/LiveRatesEmbed";
+---
+<BaseLayout
+  title="Live Canadian Mortgage Rates Embed"
+  description="Embeddable live Canadian mortgage rates card from Latest Mortgage Rates."
+  canonical="https://latestmortgagerates.ca/embed/live-rates/"
+  noIndex={true}
+  robots="noindex, follow"
+>
+  <Page client:load />
+</BaseLayout>
