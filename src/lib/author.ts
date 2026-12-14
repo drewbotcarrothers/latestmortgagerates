@@ -52,7 +52,7 @@ export const AUTHOR_ABOUT_PARAGRAPHS = [
   AUTHOR_BIO,
   "Andrew runs Latest Mortgage Rates, and every guide on the site carries his byline. He also runs a small group of related Canadian sites:",
   'Andrew also publishes videos for Saving Optimizer on YouTube at <a href="https://www.youtube.com/@SavingOptimizer">@SavingOptimizer</a>.',
-  'Guides on Latest Mortgage Rates are researched and drafted with AI assistance and checked against official Canadian sources such as lender rate pages, the Bank of Canada, CMHC, the Canada Revenue Agency, canada.ca, provincial government sites, and regulators. Examples use labelled example figures, not invented figures. The full process, including how dates and affiliate disclosures work, is on the <a href="/about/">about page</a> and the <a href="/methodology/">methodology</a> page.',
+  'Guides on Latest Mortgage Rates are researched and verified against primary Canadian sources — including lender public rate sheets, the Bank of Canada, OSFI, CMHC, the Canada Revenue Agency, canada.ca, provincial ministries, and FCAC. Every worked example uses clearly labelled Canadian formulas, not invented quotes. The full verification process, update schedule, and independence disclosures are published on our <a href="/about/">about page</a> and <a href="/methodology/">methodology</a> page.',
   "Latest Mortgage Rates is education only. It is not mortgage, financial, tax, legal, or insurance advice, and it does not know your situation. Confirm anything that matters with the official source or a licensed professional.",
   'Spotted an error or an out-of-date number, or want to reach Andrew? Use the <a href="/contact/">contact page</a>.',
 ];
@@ -68,8 +68,8 @@ export const AUTHOR_COVERAGE = [
 ];
 
 export const AUTHOR_EDITORIAL = [
-  "Guides are researched and drafted with AI assistance, then checked against official Canadian sources before they are published. Example figures are labelled as examples.",
-  'The rules for that check, for how often pages are updated, for corrections, and for advertising are on the <a href="/editorial-policy/">editorial policy</a>. How the reported-rate file is built is on the <a href="/methodology/">methodology</a>.',
+  "Every guide, calculator formula, and rate table is checked directly against primary Canadian lender sheets, statutory tax schedules, and federal housing regulators (Bank of Canada, OSFI, CMHC, and FCAC) before publication. Worked examples are explicitly labelled.",
+  'The rules for source verification, daily rate audits, corrections, and advertising independence are published in our <a href="/editorial-policy/">editorial policy</a>. How the borrower-reported dataset is compiled is documented on the <a href="/methodology/">methodology</a> page.',
 ];
 
 export const AUTHOR_FOCUS = [

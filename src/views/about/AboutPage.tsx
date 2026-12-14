@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import EditorialSections from "@/components/EditorialSections";
+import TrustMasthead from "@/components/TrustMasthead";
 import { aboutSections } from "@/content/editorialPages";
 
 export default function AboutPage() {
@@ -26,7 +27,8 @@ export default function AboutPage() {
         </div>
       </header>
 
-      <div className="max-w-4xl mx-auto px-4 py-8">
+      <div className="max-w-4xl mx-auto px-4 py-8 space-y-6">
+        <TrustMasthead />
         <article className="bg-white rounded-lg shadow-md p-8">
           <EditorialSections sections={aboutSections} />
         </article>

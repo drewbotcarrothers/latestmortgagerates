@@ -6,6 +6,7 @@ import CalculatorRelatedTools from "@/components/CalculatorRelatedTools";
 import GuideCTA from "@/components/GuideCTA";
 import AdUnit from "@/components/AdUnit";
 import FAQSection from "@/components/FAQSection";
+import RenewalAlertTrigger from "@/components/RenewalAlertTrigger";
 import { communityRates } from "@/lib/communityRates";
 import { publishedRates as ratesData } from "@/lib/publishedRates";
 import { rateSnapshot } from "@/lib/rateSnapshot";
@@ -136,6 +137,8 @@ export default function RenewalPaymentShockPage() {
                   </li>
                 </ul>
               </section>
+
+              <RenewalAlertTrigger />
 
               <FAQSection faqs={SHOCK_FAQS} title="Renewal Payment Shock FAQs" />
             </div>

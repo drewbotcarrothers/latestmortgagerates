@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import EditorialSections from "@/components/EditorialSections";
+import TrustMasthead from "@/components/TrustMasthead";
 import { blogPosts } from "@/content/blog";
 import { authorAboutSection } from "@/content/editorialPages";
 import { IN_DEPTH_GUIDES } from "@/content/inDepthGuides";
@@ -32,6 +33,7 @@ export default function AuthorPage() {
       </header>
 
       <div className="mx-auto max-w-4xl space-y-8 px-4 py-8">
+        <TrustMasthead />
         <article className="rounded-lg bg-white p-8 shadow-md">
           <EditorialSections sections={[authorAboutSection]} />
         </article>

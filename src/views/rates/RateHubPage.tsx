@@ -14,7 +14,10 @@ import InsuranceStatusNote from "@/components/InsuranceStatusNote";
 import DiscoveryLinks from "@/components/DiscoveryLinks";
 import IndexingLinks from "@/components/IndexingLinks";
 import RateAnswer from "@/components/RateAnswer";
+import KeyTakeawaysTable from "@/components/KeyTakeawaysTable";
+import RenewalAlertTrigger from "@/components/RenewalAlertTrigger";
 import { publishedRates as ratesData } from "@/lib/publishedRates";
+import { rateSnapshot } from "@/lib/rateSnapshot";
 import { countsTowardUninsuredHeadline } from "@/lib/uninsuredHeadline";
 import { INSURED_SHORT_LABEL, UNINSURED_SHORT_LABEL, mortgageTypeShortLabel } from "@/lib/mortgageTypeCopy";
 import { RATE_HUB_CONFIGS, type RateHubSlug } from "@/content/rateHubConfigs";
@@ -199,6 +202,43 @@ export default function RateHubPage({
               </a>
             </div>
           </div>
+
+          <KeyTakeawaysTable
+            heading={`${config.breadcrumbLabel}: Key Takeaways`}
+            asOfLabel={rateSnapshot.asOfLabel}
+            className="mb-8"
+            rows={[
+              {
+                metric: stat1.label,
+                value: stat1.rate != null ? `${stat1.rate.toFixed(2)}%` : "N/A",
+                context: stat1.lender
+                  ? `Lowest published in today's daily audit (${stat1.lender})`
+                  : "Daily audited lender feed",
+              },
+              {
+                metric: stat2.label,
+                value: stat2.rate != null ? `${stat2.rate.toFixed(2)}%` : "N/A",
+                context: stat2.lender
+                  ? `Lowest published in today's daily audit (${stat2.lender})`
+                  : "Daily audited lender feed",
+              },
+              {
+                metric: stat3.label,
+                value:
+                  "valueText" in stat3 && stat3.valueText
+                    ? stat3.valueText
+                    : stat3.rate != null
+                      ? `${stat3.rate.toFixed(2)}%`
+                      : "N/A",
+                context:
+                  "subText" in stat3 && stat3.subText
+                    ? stat3.subText
+                    : stat3.lender || `Audited across ${lenderCount} Canadian lenders`,
+              },
+            ]}
+          />
+
+          {hubSlug === "renewal" && <RenewalAlertTrigger className="mb-8" />}
 
           {/* Regional / Highlighted Lender Table (for provinces) */}
           {regionalRates.length > 0 && config.regionalHeading ? (

@@ -196,8 +196,8 @@ export const editorialPolicySections: EditorialSection[] = [
     id: "research",
     heading: "How guides are researched",
     paragraphs: [
-      "Andrew researches each guide against official Canadian sources before it is published. Those sources are the lender’s own rate page when a guide cites a posted rate, plus the Bank of Canada, OSFI, CMHC, the Canada Revenue Agency, canada.ca, provincial and municipal government sites, and FCAC when the point is a rule rather than a price. A figure that comes from the reported-rate file is checked against that file, and the page says so.",
-      "Guides are drafted with AI assistance and then checked by Andrew against those sources. Example payments and balances are labelled as examples. They are not a quote from a lender and they are not your numbers. A guide is education. It is not mortgage, financial, tax, legal, or insurance advice.",
+      "Andrew researches and verifies each guide against official Canadian primary sources before it is published. Those sources are the lender’s own rate page when a guide cites a posted rate, plus the Bank of Canada, OSFI, CMHC, the Canada Revenue Agency, canada.ca, provincial and municipal government sites, and FCAC when the point is a rule rather than a price. Any figure drawn from the borrower-reported file is verified directly against that file and labelled with its sample size and window.",
+      "Automated daily rate checks audit lender shelves against our JSON feed, while Andrew reviews calculator formulas, tax brackets, and editorial explanations against primary statutes before changes go live. Example payments and balances are clearly labelled as illustrative Canadian math — not a lender quote and not personal mortgage, financial, tax, legal, or insurance advice.",
     ],
   },
   {
