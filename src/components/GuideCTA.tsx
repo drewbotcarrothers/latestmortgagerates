@@ -87,6 +87,9 @@ export default function GuideCTA({
             What's inside →
           </a>
         </div>
+        <p className="mt-2.5 text-[11px] text-slate-500">
+          100% independent · Instant PDF &amp; spreadsheet download · Never sponsored by lenders
+        </p>
       </div>
     );
   }

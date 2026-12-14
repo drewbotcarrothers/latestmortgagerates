@@ -1,4 +1,5 @@
 import { formatBuildDateLong } from "@/lib/buildDate";
+import { LICENSED_REVIEWER } from "@/lib/editorialStandards";
 
 export const LENDER_SOURCES =
   "Sources: the lender’s public rate pages, collected into the table on this page. Confirm the contract rate, fees, and eligibility with the lender before you apply.";
@@ -33,14 +34,34 @@ export default function EditorialByline({
   const reviewed = formatBuildDateLong(dateForDisplay(reviewedIso));
   const name = tone === "onDark" ? "font-medium text-white" : "font-medium text-slate-700";
   const meta = tone === "onDark" ? "mt-3 text-sm text-slate-300" : "mt-3 text-sm text-slate-500";
+  const pill =
+    tone === "onDark"
+      ? "inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-medium text-teal-200 hover:bg-white/20 transition"
+      : "inline-flex items-center gap-1 rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-xs font-medium text-teal-800 hover:bg-teal-100 transition";
 
   return (
     <p className={meta}>
       <span className={name}>
         By <a href="/author/andrew/" className="hover:underline">Andrew</a>
       </span>
+      {LICENSED_REVIEWER ? (
+        <>
+          {" · "}
+          <span>
+            Fact-checked by{" "}
+            <a href={LICENSED_REVIEWER.profileUrl} className={`${name} hover:underline`}>
+              {LICENSED_REVIEWER.name}
+            </a>{" "}
+            ({LICENSED_REVIEWER.credential})
+          </span>
+        </>
+      ) : null}
       {" · "}
       <time dateTime={reviewedIso.slice(0, 10)}>Last reviewed {reviewed}</time>
+      {" · "}
+      <a href="/editorial-policy/" className={pill}>
+        ✓ Independently Audited
+      </a>
       {updatedIso ? (
         <span className="mt-1 block">
           <time dateTime={updatedIso.slice(0, 10)}>{`Updated ${formatBuildDateLong(dateForDisplay(updatedIso))}`}</time>

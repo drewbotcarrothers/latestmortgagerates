@@ -1,4 +1,5 @@
 import { communityRates } from "./communityRates";
+import { AUTHOR_KNOWS_ABOUT, LICENSED_REVIEWER, OFFICIAL_SAME_AS } from "./editorialStandards";
 
 export const SITE_ORIGIN = "https://latestmortgagerates.ca";
 
@@ -6,6 +7,8 @@ export const ARTICLE_AUTHOR = {
   "@type": "Person" as const,
   name: "Andrew",
   url: `${SITE_ORIGIN}/author/andrew/`,
+  knowsAbout: [...AUTHOR_KNOWS_ABOUT],
+  sameAs: [...OFFICIAL_SAME_AS],
 };
 
 export const ARTICLE_PUBLISHER = {
@@ -16,6 +19,7 @@ export const ARTICLE_PUBLISHER = {
     "@type": "ImageObject" as const,
     url: `${SITE_ORIGIN}/logo.png`,
   },
+  sameAs: [...OFFICIAL_SAME_AS],
 };
 
 export function isoDate(value: string): string {
@@ -38,6 +42,17 @@ export function articleJsonLd(input: {
     datePublished: isoDate(input.datePublished),
     dateModified: isoDate(input.dateModified),
     author: ARTICLE_AUTHOR,
+    ...(LICENSED_REVIEWER
+      ? {
+          reviewedBy: {
+            "@type": "Person" as const,
+            name: LICENSED_REVIEWER.name,
+            jobTitle: `${LICENSED_REVIEWER.credential} (#${LICENSED_REVIEWER.licenseNumber})`,
+            url: LICENSED_REVIEWER.profileUrl,
+            ...(LICENSED_REVIEWER.sameAs ? { sameAs: LICENSED_REVIEWER.sameAs } : {}),
+          },
+        }
+      : {}),
     publisher: ARTICLE_PUBLISHER,
     mainEntityOfPage: input.url,
     inLanguage: "en-CA",

@@ -2,6 +2,7 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Page from "../../../views/author/AuthorPage";
 import { AUTHOR_BIO } from "../../../lib/author";
+import { AUTHOR_KNOWS_ABOUT, OFFICIAL_SAME_AS } from "../../../lib/editorialStandards";
 ---
 <BaseLayout
   title="Andrew | Latest Mortgage Rates Canada"
@@ -10,19 +11,24 @@ import { AUTHOR_BIO } from "../../../lib/author";
 >
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Andrew",
-    url: "https://latestmortgagerates.ca/author/andrew/",
-    description: AUTHOR_BIO,
-    homeLocation: {
-      "@type": "Place",
-      name: "Toronto, Canada",
-    },
-    worksFor: {
-      "@type": "Organization",
-      name: "Latest Mortgage Rates Canada",
-      url: "https://latestmortgagerates.ca/",
+    "@type": "ProfilePage",
+    mainEntity: {
+      "@type": "Person",
+      name: "Andrew",
+      url: "https://latestmortgagerates.ca/author/andrew/",
+      description: AUTHOR_BIO,
+      knowsAbout: [...AUTHOR_KNOWS_ABOUT],
+      sameAs: [...OFFICIAL_SAME_AS],
+      homeLocation: {
+        "@type": "Place",
+        name: "Toronto, Canada",
+      },
+      worksFor: {
+        "@type": "Organization",
+        name: "Latest Mortgage Rates Canada",
+        url: "https://latestmortgagerates.ca/",
+      },
     },
   })} slot="head" />
-  <Page client:load />
+  <Page client:idle />
 </BaseLayout>
