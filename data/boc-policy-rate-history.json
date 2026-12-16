@@ -3,7 +3,7 @@
   "label": "Target for the overnight rate (business daily)",
   "description": "Also called the policy interest rate, the average rate that the Bank of Canada wants to see in the market for overnight money market financing. (V39079)",
   "source": "https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2022-01-01",
-  "observationsThrough": "2026-12-11",
+  "observationsThrough": "2026-12-14",
   "changes": [
     {
       "date": "2022-01-04",
@@ -94,5 +94,5 @@
       "rate": 2.75
     }
   ],
-  "fetchedAt": "2026-12-15T10:37:28.800Z"
+  "fetchedAt": "2026-12-16T10:53:50.759Z"
 }

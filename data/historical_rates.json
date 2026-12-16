@@ -1,31 +1,10 @@
 {
   "metadata": {
-    "last_updated": "2026-12-15T05:37:28.334432",
+    "last_updated": "2026-12-16T05:53:50.096617",
     "total_days": 81,
     "prime_rate": 4.95
   },
   "data": [
-    {
-      "date": "2026-09-16",
-      "fixed_uninsured_best_rate": 4.09,
-      "fixed_uninsured_best_lender": "Butler Mortgage",
-      "fixed_uninsured_avg_rate": 4.72,
-      "fixed_insured_best_rate": 4.06,
-      "fixed_insured_best_lender": "Coast Capital Savings",
-      "fixed_insured_avg_rate": 4.5,
-      "variable_uninsured_best_rate": 3.64,
-      "variable_uninsured_best_lender": "Meridian Credit Union",
-      "variable_uninsured_avg_rate": 3.98,
-      "variable_uninsured_spread_to_prime": 0.0,
-      "variable_insured_best_rate": 3.44,
-      "variable_insured_best_lender": "Meridian Credit Union",
-      "variable_insured_avg_rate": 3.69,
-      "variable_insured_spread_to_prime": 0.0,
-      "prime_rate": 4.45,
-      "lender_count": 25,
-      "total_rates": 205,
-      "created_at": "2026-09-16T11:14:37.265908"
-    },
     {
       "date": "2026-09-17",
       "fixed_uninsured_best_rate": 4.09,
@@ -1705,6 +1684,27 @@
       "lender_count": 24,
       "total_rates": 215,
       "created_at": "2026-12-15T05:37:28.330052"
+    },
+    {
+      "date": "2026-12-16",
+      "fixed_uninsured_best_rate": 4.59,
+      "fixed_uninsured_best_lender": "True North Mortgage",
+      "fixed_uninsured_avg_rate": 5.2,
+      "fixed_insured_best_rate": 4.29,
+      "fixed_insured_best_lender": "Meridian Credit Union",
+      "fixed_insured_avg_rate": 4.68,
+      "variable_uninsured_best_rate": 3.64,
+      "variable_uninsured_best_lender": "Meridian Credit Union",
+      "variable_uninsured_avg_rate": 4.55,
+      "variable_uninsured_spread_to_prime": 0.0,
+      "variable_insured_best_rate": 3.44,
+      "variable_insured_best_lender": "Meridian Credit Union",
+      "variable_insured_avg_rate": 4.27,
+      "variable_insured_spread_to_prime": 0.0,
+      "prime_rate": 4.95,
+      "lender_count": 24,
+      "total_rates": 215,
+      "created_at": "2026-12-16T05:53:50.094511"
     }
   ]
 }

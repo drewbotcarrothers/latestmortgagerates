@@ -5,10 +5,6 @@
   "source": "https://www.bankofcanada.ca/valet/observations/BD.CDN.5YR.DQ.YLD/json",
   "observations": [
     {
-      "date": "2025-10-29",
-      "yield": 2.73
-    },
-    {
       "date": "2025-10-30",
       "yield": 2.71
     },
@@ -1123,7 +1119,11 @@
     {
       "date": "2026-12-11",
       "yield": 3.29
+    },
+    {
+      "date": "2026-12-14",
+      "yield": 3.26
     }
   ],
-  "fetchedAt": "2026-12-15T10:37:28.795Z"
+  "fetchedAt": "2026-12-16T10:53:51.035Z"
 }
