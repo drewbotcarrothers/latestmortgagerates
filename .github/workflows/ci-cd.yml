@@ -101,3 +101,13 @@ jobs:
         if: success()
         continue-on-error: true
         run: node scripts/indexnow.mjs --dist dist
+
+      # Non-fatal: skips gracefully until GSC_SERVICE_ACCOUNT_JSON secret is set.
+      - name: Submit sitemap to Google Search Console
+        if: success()
+        continue-on-error: true
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+        run: node scripts/gsc-sitemap.mjs
+
