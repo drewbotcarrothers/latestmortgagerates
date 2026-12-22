@@ -32,6 +32,12 @@ jobs:
       - name: Blog-to-social dry run
         run: DRY_RUN=true BLOG_SLUG=latest FORCE_REPOST=true npx tsx scripts/blog-to-social.ts
 
+      - name: X client dry-run self-check
+        run: npx tsx scripts/x-client.ts
+
+      - name: Custom X post dry run
+        run: DRY_RUN=true CUSTOM_TEXT="Dry-run mortgage rate comparison" IMAGE=public/logo.png npx tsx scripts/custom-x-post.ts
+
       - name: Astro check
         run: npm run check --if-present
         continue-on-error: true
