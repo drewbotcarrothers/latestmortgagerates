@@ -33,6 +33,11 @@ This directory contains all GitHub Actions workflows for the LatestMortgageRates
 
 By default the script submits every URL in the built sitemap (`dist/sitemap-index.xml` and the urlset it points at). Pass `--changed urls.txt` (one absolute URL per line) to submit that list instead. Each request holds at most 10,000 URLs; longer lists are split. The step uses `continue-on-error`, so a failed notification does not fail a deploy that already uploaded. `--dry-run` prints the count and does not call the API.
 
+**Google Search Console Sitemap** (`scripts/gsc-sitemap.mjs`): After IndexNow, the deploy job optionally submits `https://latestmortgagerates.ca/sitemap-index.xml` to the Google Search Console API (`PUT /webmasters/v3/sites/{siteUrl}/sitemaps/{feedpath}`). It uses zero external packages (native Node 22 RS256 JWT + `fetch`) and skips cleanly when the `GSC_SERVICE_ACCOUNT_JSON` repository secret is unset. To enable:
+1. Enable the **Google Search Console API** in Google Cloud Console and create a Service Account + JSON key.
+2. Add the service account's `client_email` as a **Full** user in Google Search Console (**Settings → Users and permissions**).
+3. Save the full JSON key (or base64-encoded JSON) as GitHub Actions secret `GSC_SERVICE_ACCOUNT_JSON`. Optionally set repository variable `GSC_SITE_URL` (`sc-domain:latestmortgagerates.ca` or `https://latestmortgagerates.ca/`); otherwise the script tries the domain property first and falls back to the URL-prefix property automatically.
+
 **Concurrency**: Cancels in-progress runs for the same branch
 
 ---
