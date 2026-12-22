@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-22T10:54:35.336853",
+  "generated_at": "2026-12-22T17:48:22.463312",
   "total_rates": 215,
   "cleaning_stats": {
-    "input_count": 285,
+    "input_count": 279,
     "removed_aggregator": 0,
     "removed_duplicates": 21,
     "removed_unrealistic": 0,
     "removed_no_metadata": 0,
-    "removed_inferior": 49,
+    "removed_inferior": 43,
     "flagged_suspicious": 3,
     "output_count": 215,
     "by_lender": {
