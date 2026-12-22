@@ -25,6 +25,7 @@ on:
           - weekly_summary
           - monthly_poll
           - blog_amplify
+          - custom_post
       blog_slug:
         description: 'Blog slug to amplify (blog_amplify only). Leave empty for the newest unpublished post, or latest for the newest post.'
         required: false
@@ -34,9 +35,26 @@ on:
         required: false
         type: boolean
         default: false
+      custom_text:
+        description: 'Custom X post text (custom_post). Also used as override text when set on other X post types.'
+        required: false
+        type: string
+      image:
+        description: 'Optional image for the X post: repo path (public/logo.png), site path (/logo.png), or https URL. PNG/JPEG/GIF/WebP.'
+        required: false
+        type: string
+      dry_run:
+        description: 'Build the post and skip publishing'
+        required: false
+        type: boolean
+        default: false
 
 env:
   NODE_VERSION: '22'
+
+concurrency:
+  group: post-to-social-x
+  cancel-in-progress: false
 
 jobs:
   post-to-x:
@@ -56,23 +74,42 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Run custom X post
+        if: github.event_name == 'workflow_dispatch' && inputs.post_type == 'custom_post'
+        run: npx tsx scripts/custom-x-post.ts
+        env:
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
+          CUSTOM_TEXT: ${{ inputs.custom_text }}
+          IMAGE: ${{ inputs.image }}
+          DRY_RUN: ${{ inputs.dry_run }}
+
       - name: Run smart tweet
-        if: inputs.post_type == 'smart_tweet' || inputs.post_type == 'daily_rates' || github.event.schedule == '0 14 * * *'
+        if: (inputs.post_type == 'smart_tweet' || inputs.post_type == 'daily_rates' || github.event.schedule == '0 14 * * *') && inputs.post_type != 'custom_post'
         run: npx tsx scripts/smart-tweet.ts
         env:
-          TWITTER_API_KEY: ${{ secrets.TWITTER_API_KEY }}
-          TWITTER_API_SECRET: ${{ secrets.TWITTER_API_SECRET }}
-          TWITTER_ACCESS_TOKEN: ${{ secrets.TWITTER_ACCESS_TOKEN }}
-          TWITTER_ACCESS_SECRET: ${{ secrets.TWITTER_ACCESS_SECRET }}
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
+          IMAGE: ${{ inputs.image }}
+          DRY_RUN: ${{ inputs.dry_run }}
 
       - name: Run monthly poll
-        if: inputs.post_type == 'monthly_poll' || github.event.schedule == '0 14 1 * *'
+        if: (inputs.post_type == 'monthly_poll' || github.event.schedule == '0 14 1 * *') && inputs.post_type != 'custom_post'
         run: npx tsx scripts/monthly-poll.ts
         env:
-          TWITTER_API_KEY: ${{ secrets.TWITTER_API_KEY }}
-          TWITTER_API_SECRET: ${{ secrets.TWITTER_API_SECRET }}
-          TWITTER_ACCESS_TOKEN: ${{ secrets.TWITTER_ACCESS_TOKEN }}
-          TWITTER_ACCESS_SECRET: ${{ secrets.TWITTER_ACCESS_SECRET }}
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
+          IMAGE: ${{ inputs.image }}
+          DRY_RUN: ${{ inputs.dry_run }}
 
   blog-amplify:
     name: Amplify blog post to social
@@ -103,18 +140,21 @@ jobs:
         id: amplify
         run: npx tsx scripts/blog-to-social.ts
         env:
-          TWITTER_API_KEY: ${{ secrets.TWITTER_API_KEY }}
-          TWITTER_API_SECRET: ${{ secrets.TWITTER_API_SECRET }}
-          TWITTER_ACCESS_TOKEN: ${{ secrets.TWITTER_ACCESS_TOKEN }}
-          TWITTER_ACCESS_SECRET: ${{ secrets.TWITTER_ACCESS_SECRET }}
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
           FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
           BLOG_SLUG: ${{ github.event.inputs.blog_slug }}
           FORCE_REPOST: ${{ github.event.inputs.force_repost }}
+          IMAGE: ${{ inputs.image }}
+          DRY_RUN: ${{ inputs.dry_run }}
           MAX_POSTS: '1'
 
       - name: Commit posted-blog tracker
-        if: always() && !cancelled()
+        if: always() && !cancelled() && env.DRY_RUN != 'true'
         run: |
           set -euo pipefail
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -146,3 +186,5 @@ jobs:
 
           echo "❌ Could not push social posted-blog tracker"
           exit 1
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}

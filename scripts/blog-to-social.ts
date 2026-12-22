@@ -1,8 +1,8 @@
-import { TwitterApi } from "twitter-api-v2";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { BlogPost } from "../src/content/blog.ts";
+import { loadOptionalImage, postToX as publishToX, redactSecrets } from "./x-client.ts";
 
 export const SITE_ORIGIN = "https://latestmortgagerates.ca";
 export const TWITTER_CHAR_LIMIT = 260;
@@ -215,32 +215,25 @@ function writeGithubOutput(name: string, value: string): void {
   fs.appendFileSync(outputFile, `${name}=${value}\n`);
 }
 
-function requireTwitterClient(): TwitterApi {
-  const apiKey = process.env.TWITTER_API_KEY;
-  const apiSecret = process.env.TWITTER_API_SECRET;
-  const accessToken = process.env.TWITTER_ACCESS_TOKEN;
-  const accessSecret = process.env.TWITTER_ACCESS_SECRET;
-
-  if (!apiKey || !apiSecret || !accessToken || !accessSecret) {
-    console.error("❌ Missing Twitter credentials (TWITTER_API_KEY, TWITTER_API_SECRET, TWITTER_ACCESS_TOKEN, TWITTER_ACCESS_SECRET)");
-    process.exit(1);
-  }
-
-  return new TwitterApi({
-    appKey: apiKey,
-    appSecret: apiSecret,
-    accessToken,
-    accessSecret,
-  });
-}
-
-async function postToX(text: string): Promise<string> {
-  const client = requireTwitterClient();
+async function postToX(text: string, imageRef?: string): Promise<string> {
   console.log("🚀 Posting to X...");
-  const tweet = await client.v2.tweet(text);
-  const id = tweet.data.id;
-  console.log(`✅ X post succeeded (${id})`);
-  console.log(`🔗 https://twitter.com/Mortgage_RateCA/status/${id}`);
+  const preferredImage = process.env.IMAGE || process.env.IMAGE_PATH || process.env.IMAGE_URL || imageRef;
+  let resolvedImage: string | undefined;
+  if (preferredImage) {
+    try {
+      await loadOptionalImage(preferredImage);
+      resolvedImage = preferredImage;
+    } catch (error) {
+      console.warn(`⚠️ Could not load image ${preferredImage}; posting text only (${redactSecrets(error)})`);
+    }
+  }
+  const id = await publishToX({
+    text,
+    imageRef: resolvedImage,
+  });
+  if (!id) {
+    throw new Error("X post did not return an id");
+  }
   return id;
 }
 
@@ -338,9 +331,9 @@ export async function amplifyBlogPosts(options: AmplifyOptions = {}): Promise<st
 
     let twitterId: string | null = null;
     try {
-      twitterId = await postToX(payloads.twitter);
+      twitterId = await postToX(payloads.twitter, post.image);
     } catch (error) {
-      console.error("❌ Twitter API error:", error);
+      console.error("❌ Twitter API error:", redactSecrets(error));
       writeGithubOutput("posted_slugs", postedNow.join(","));
       process.exit(1);
     }
@@ -375,7 +368,7 @@ function isExecutedDirectly(): boolean {
 
 if (isExecutedDirectly()) {
   amplifyBlogPosts(parseCliOptions()).catch((error) => {
-    console.error("❌ Blog amplify failed:", error);
+    console.error("❌ Blog amplify failed:", redactSecrets(error));
     process.exit(1);
   });
 }

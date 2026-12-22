@@ -1,7 +1,7 @@
-import { TwitterApi } from 'twitter-api-v2';
 import * as fs from 'fs';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
+import { envFlag, postToX, redactSecrets } from './x-client.ts';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 
@@ -278,23 +278,7 @@ function getTopRates(rates: RawRate[], rateType: string, limit: number = 4) {
 
 async function postSmartTweet() {
   try {
-    const apiKey = process.env.TWITTER_API_KEY;
-    const apiSecret = process.env.TWITTER_API_SECRET;
-    const accessToken = process.env.TWITTER_ACCESS_TOKEN;
-    const accessSecret = process.env.TWITTER_ACCESS_SECRET;
-    
-    if (!apiKey || !apiSecret || !accessToken || !accessSecret) {
-      console.error('❌ Missing Twitter credentials');
-      process.exit(1);
-    }
-
-    const client = new TwitterApi({
-      appKey: apiKey,
-      appSecret: apiSecret,
-      accessToken: accessToken,
-      accessSecret: accessSecret,
-    });
-
+    const dryRun = envFlag('DRY_RUN');
     const rates = loadRates();
     const previousData = loadPreviousData();
     const bondYield = await fetchBondYield();
@@ -365,18 +349,19 @@ async function postSmartTweet() {
       newsType = 'daily';
     }
     
-    // Save data for tomorrow's comparison
-    saveCurrentData(currentData);
-    
     console.log(`\n📝 ${newsType.toUpperCase()} tweet (${tweetText.length} chars):`);
     console.log(tweetText);
-    
-    console.log(`\n🚀 Posting tweet...`);
-    const tweet = await client.v2.tweet(tweetText);
-    
-    console.log(`\n✅ Tweet posted successfully!`);
-    console.log(`🔗 Tweet ID: ${tweet.data.id}`);
-    console.log(`🔗 Tweet URL: https://twitter.com/Mortgage_RateCA/status/${tweet.data.id}`);
+
+    await postToX({
+      text: tweetText,
+      imageRef: process.env.IMAGE || process.env.IMAGE_PATH || process.env.IMAGE_URL,
+      dryRun,
+    });
+
+    if (!dryRun) {
+      // Save data for tomorrow's comparison only after a successful post
+      saveCurrentData(currentData);
+    }
     
     // Log what triggered the post
     console.log(`\n📊 Trigger: ${newsType}`);
@@ -384,7 +369,7 @@ async function postSmartTweet() {
     console.log(`📊 Best 5-Year Fixed: ${currentData.best5YearFixed.toFixed(2)}%`);
     
   } catch (error) {
-    console.error('❌ Error posting tweet:', error);
+    console.error('❌ Error posting tweet:', redactSecrets(error));
     process.exit(1);
   }
 }

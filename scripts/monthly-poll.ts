@@ -1,7 +1,7 @@
-import { TwitterApi } from 'twitter-api-v2';
 import * as fs from 'fs';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
+import { envFlag, postToX, redactSecrets } from './x-client.ts';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 
@@ -42,23 +42,6 @@ function getBest5YearFixed(rates: RawRate[]): number | null {
 
 async function postMonthlyPoll() {
   try {
-    const apiKey = process.env.TWITTER_API_KEY;
-    const apiSecret = process.env.TWITTER_API_SECRET;
-    const accessToken = process.env.TWITTER_ACCESS_TOKEN;
-    const accessSecret = process.env.TWITTER_ACCESS_SECRET;
-    
-    if (!apiKey || !apiSecret || !accessToken || !accessSecret) {
-      console.error('❌ Missing Twitter credentials');
-      process.exit(1);
-    }
-
-    const client = new TwitterApi({
-      appKey: apiKey,
-      appSecret: apiSecret,
-      accessToken: accessToken,
-      accessSecret: accessSecret,
-    });
-
     // Load rates to get today's best rate
     const rates = loadRates();
     const bestRate = getBest5YearFixed(rates);
@@ -80,9 +63,10 @@ async function postMonthlyPoll() {
     console.log(pollText);
 
     // Post poll - Twitter polls support 2-4 options, 25 chars max each
-    console.log(`\n🚀 Posting poll...`);
-    const pollTweet = await client.v2.tweet({
+    await postToX({
       text: pollText,
+      imageRef: process.env.IMAGE || process.env.IMAGE_PATH || process.env.IMAGE_URL,
+      dryRun: envFlag('DRY_RUN'),
       poll: {
         options: [
           'Under 4%',
@@ -94,12 +78,8 @@ async function postMonthlyPoll() {
       }
     });
 
-    console.log(`\n✅ Poll posted successfully!`);
-    console.log(`🔗 Tweet ID: ${pollTweet.data.id}`);
-    console.log(`🔗 Poll URL: https://twitter.com/Mortgage_RateCA/status/${pollTweet.data.id}`);
-
   } catch (error) {
-    console.error('❌ Error posting poll:', error);
+    console.error('❌ Error posting poll:', redactSecrets(error));
     process.exit(1);
   }
 }

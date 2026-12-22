@@ -1,6 +1,6 @@
-import { TwitterApi } from 'twitter-api-v2';
 import * as fs from 'fs';
 import * as path from 'path';
+import { envFlag, postToX, redactSecrets } from './x-client.ts';
 
 // Day of week determines which rate type to tweet
 // 0=Sunday, 1=Monday, etc.
@@ -108,38 +108,6 @@ function formatTweet(topRates: Rate[], rateType: string, icon: string): string {
 
 async function postTweet() {
   try {
-    // Check for OAuth 2.0 credentials first
-    const clientId = process.env.TWITTER_CLIENT_ID;
-    const clientSecret = process.env.TWITTER_CLIENT_SECRET;
-    const accessToken = process.env.TWITTER_ACCESS_TOKEN;
-    
-    // Fall back to OAuth 1.0a if OAuth 2.0 not available
-    const apiKey = process.env.TWITTER_API_KEY;
-    const apiSecret = process.env.TWITTER_API_SECRET;
-    const accessSecret = process.env.TWITTER_ACCESS_SECRET;
-    
-    let client: TwitterApi;
-    
-    // Prefer OAuth 1.0a for posting tweets (requires user context)
-    if (apiKey && apiSecret && accessToken && accessSecret) {
-      console.log('🔐 Using OAuth 1.0a authentication');
-      client = new TwitterApi({
-        appKey: apiKey,
-        appSecret: apiSecret,
-        accessToken: accessToken,
-        accessSecret: accessSecret,
-      });
-    } else if (accessToken) {
-      // OAuth 2.0 Bearer token (App-only, read-only)
-      console.log('🔐 Using OAuth 2.0 Bearer token (read-only)');
-      console.log('⚠️  Warning: App-only auth cannot post tweets. Use OAuth 1.0a instead.');
-      client = new TwitterApi(accessToken);
-    } else {
-      console.error('❌ Missing Twitter credentials. Need:');
-      console.error('   OAuth 1.0a: TWITTER_API_KEY, TWITTER_API_SECRET, TWITTER_ACCESS_TOKEN, TWITTER_ACCESS_SECRET');
-      process.exit(1);
-    }
-
     // Get today's rate type
     const dayOfWeek = new Date().getDay();
     const { type: rateType, icon } = rateTypes[dayOfWeek];
@@ -165,16 +133,14 @@ async function postTweet() {
     console.log(`\n📝 Tweet text (${tweetText.length} chars):`);
     console.log(tweetText);
     
-    // Post tweet
-    console.log(`\n🚀 Posting tweet...`);
-    const tweet = await client.v2.tweet(tweetText);
-    
-    console.log(`\n✅ Tweet posted successfully!`);
-    console.log(`🔗 Tweet ID: ${tweet.data.id}`);
-    console.log(`🔗 Tweet URL: https://twitter.com/Mortgage_RateCA/status/${tweet.data.id}`);
+    await postToX({
+      text: tweetText,
+      imageRef: process.env.IMAGE || process.env.IMAGE_PATH || process.env.IMAGE_URL,
+      dryRun: envFlag('DRY_RUN'),
+    });
     
   } catch (error) {
-    console.error('❌ Error posting tweet:', error);
+    console.error('❌ Error posting tweet:', redactSecrets(error));
     process.exit(1);
   }
 }

@@ -75,10 +75,10 @@ By default the script submits every URL in the built sitemap (`dist/sitemap-inde
 - Schedule: Weekly on Sundays at 10:00 AM EST
 - Schedule: Monthly on the 1st (rate poll)
 - Push to `master` when `src/content/blog.ts` changes (blog amplify)
-- Manual dispatch with post type selection (`smart_tweet`, `monthly_poll`, `blog_amplify`, …)
+- Manual dispatch with post type selection (`smart_tweet`, `monthly_poll`, `blog_amplify`, `custom_post`, …)
 
 **Jobs**:
-- **Post to X**: Scheduled / manual rate updates via `scripts/smart-tweet.ts` and `scripts/monthly-poll.ts`
+- **Post to X**: Scheduled / manual rate updates via `scripts/smart-tweet.ts` and `scripts/monthly-poll.ts`, plus `custom_post` (`scripts/custom-x-post.ts`) for owner-written text and an optional image
 - **Amplify blog post**: Posts the newest unpublished blog article to X and the Facebook Page, then commits `data/social-posted-blogs.json`
 
 See **`SOCIAL.md`** for copy rules, Facebook Page secrets, dry-run, and how to dispatch a specific slug.
@@ -118,13 +118,12 @@ Required secrets (set in GitHub Settings > Secrets and variables > Actions):
 - `SFTP_USERNAME` - FTP username
 - `SFTP_PASSWORD` - FTP password
 
-### Social Media (X/Twitter)
-- `TWITTER_CLIENT_ID` - OAuth 2.0 Client ID
-- `TWITTER_CLIENT_SECRET` - OAuth 2.0 Client Secret
-- `TWITTER_ACCESS_TOKEN` - OAuth 1.0a Access Token
-- `TWITTER_API_KEY` - API Key
-- `TWITTER_API_SECRET` - API Secret
-- `TWITTER_ACCESS_SECRET` - Access Token Secret
+### Social Media (X/Twitter) — OAuth 2.0 User Context
+- `X_CLIENT_ID` - OAuth 2.0 Client ID
+- `X_CLIENT_SECRET` - OAuth 2.0 Client Secret
+- `X_ACCESS_TOKEN` - User-context access token
+- `X_REFRESH_TOKEN` - Refresh token (`offline.access`); rotated on every refresh
+- `GH_SECRETS_PAT` - Optional but recommended PAT that can write Actions secrets so rotated X tokens persist across runs
 
 ### Social Media (Facebook Page) — add these for blog amplify
 - `FACEBOOK_PAGE_ID` - Numeric Facebook Page ID
