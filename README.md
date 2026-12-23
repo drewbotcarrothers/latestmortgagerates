@@ -95,7 +95,7 @@ OpenMontage landscape YouTube builder (Top 5 rates by term): see [`video-pipelin
 
 ## Blog content cadence
 
-Weekly 5-year fixed roundups (Mondays) and Bank of Canada decision posts (announcement mornings) are added as `BlogPost` objects in `src/content/blog.ts`. See `CONTENT_CADENCE.md` for slug patterns, required links, and the rule against inventing rates. New posts on `master` are amplified to X/Facebook (`SOCIAL.md`).
+Weekly 5-year fixed roundups (Mondays) and Bank of Canada decision posts (announcement mornings) are added as `BlogPost` objects in `src/content/blog.ts`. See `CONTENT_CADENCE.md` for slug patterns, required links, and the rule against inventing rates. Amplify a post to X/Facebook with a manual `blog_amplify` dispatch (`SOCIAL.md`).
 
 ## Data Updates
 

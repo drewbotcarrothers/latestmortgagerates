@@ -8,7 +8,7 @@ This directory contains all GitHub Actions workflows for the LatestMortgageRates
 |----------|------|---------|---------|
 | **CI/CD Pipeline** | `ci-cd.yml` | Push to master, PRs | Lint, build, and deploy on code changes |
 | **Scrape & Deploy** | `scrape-and-deploy.yml` | Schedule (once daily at 6 AM ET), manual — **self-hosted `lmr-home` Mac only** (no `pull_request`) | Scrape rates, commit changes, auto-deploy |
-| **Post to Social** | `post-to-social.yml` | Schedule (daily), push of `src/content/blog.ts` to master, manual | Rate tweets plus blog amplify to X/Facebook |
+| **Post to Social** | `post-to-social.yml` | Manual `workflow_dispatch` only | On-demand X posts and blog amplify to X/Facebook |
 | **Send Email Alerts** | `send-email-alerts.yml` | Schedule (daily/weekly/monthly), manual | Send subscriber email alerts |
 
 ---
@@ -68,17 +68,13 @@ By default the script submits every URL in the built sitemap (`dist/sitemap-inde
 
 ### 3. Post to Social (`post-to-social.yml`)
 
-**Purpose**: Automated social media posts (rate tweets + new blog amplify)
+**Purpose**: On-demand social media posts (rate tweets + blog amplify). X posts run only from `workflow_dispatch`. The monthly YouTube routine dispatches this workflow with `post_type=custom_post` when the reported-rates video drops.
 
 **Triggers**:
-- Schedule: Daily at 9:00 AM EST (smart tweet)
-- Schedule: Weekly on Sundays at 10:00 AM EST
-- Schedule: Monthly on the 1st (rate poll)
-- Push to `master` when `src/content/blog.ts` changes (blog amplify)
 - Manual dispatch with post type selection (`smart_tweet`, `monthly_poll`, `blog_amplify`, `custom_post`, …)
 
 **Jobs**:
-- **Post to X**: Scheduled / manual rate updates via `scripts/smart-tweet.ts` and `scripts/monthly-poll.ts`, plus `custom_post` (`scripts/custom-x-post.ts`) for owner-written text and an optional image
+- **Post to X**: Manual rate updates via `scripts/smart-tweet.ts` and `scripts/monthly-poll.ts`, plus `custom_post` (`scripts/custom-x-post.ts`) for owner-written text and an optional image
 - **Amplify blog post**: Posts the newest unpublished blog article to X and the Facebook Page, then commits `data/social-posted-blogs.json`
 
 See **`SOCIAL.md`** for copy rules, Facebook Page secrets, dry-run, and how to dispatch a specific slug.

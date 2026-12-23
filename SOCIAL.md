@@ -4,7 +4,7 @@ Latest Mortgage Rates posts rate updates and new blog articles to **X (Twitter)*
 
 ## Blog amplify
 
-When a new `BlogPost` is added to `src/content/blog.ts` and that change lands on `master`, `.github/workflows/post-to-social.yml` runs `scripts/blog-to-social.ts`.
+Blog amplify is on-demand. Dispatch `.github/workflows/post-to-social.yml` with `post_type=blog_amplify` to run `scripts/blog-to-social.ts`.
 
 That script:
 
@@ -37,9 +37,9 @@ npx tsx scripts/x-client.ts
 DRY_RUN=true CUSTOM_TEXT="Dry-run post" IMAGE=public/logo.png npx tsx scripts/custom-x-post.ts
 ```
 
-## Scheduled rate tweets
+## On-demand rate tweets
 
-Unrelated to blog amplify. The same workflow still runs `scripts/smart-tweet.ts` daily and `scripts/monthly-poll.ts` on the 1st. See `.github/workflows/README.md`.
+Unrelated to blog amplify. X posts run only when `.github/workflows/post-to-social.yml` is dispatched. Use that dispatch to run `scripts/smart-tweet.ts` or `scripts/monthly-poll.ts`. The monthly YouTube routine dispatches `post_type=custom_post` when the reported-rates video drops. See `.github/workflows/README.md`.
 
 Optional `IMAGE` attaches a chart or table to those posts. Leave it empty to keep the existing text-only rate tweets.
 
@@ -58,7 +58,7 @@ Optional `IMAGE` attaches a chart or table to those posts. Leave it empty to kee
 
 Access tokens expire after about two hours. The posting scripts refresh automatically with `POST https://api.x.com/2/oauth2/token` (`grant_type=refresh_token`, HTTP Basic `X_CLIENT_ID:X_CLIENT_SECRET`).
 
-X **rotates** the refresh token on every refresh and invalidates the previous one. Persist the new pair or the next scheduled run will fail.
+X **rotates** the refresh token on every refresh and invalidates the previous one. Persist the new pair or the next dispatch will fail.
 
 ### Persist rotated refresh tokens (strongly recommended)
 
