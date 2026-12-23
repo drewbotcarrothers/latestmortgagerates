@@ -1,17 +1,6 @@
 name: Post to Social Media
 
 on:
-  schedule:
-    # Daily at 9:00 AM EST (14:00 UTC) - smart tweet with breaking news priority
-    - cron: '0 14 * * *'
-    # Weekly on Sundays at 10:00 AM EST (15:00 UTC)
-    - cron: '0 15 * * 0'
-    # Monthly on 1st at 9:00 AM EST - Rate check poll
-    - cron: '0 14 1 * *'
-  push:
-    branches: [master]
-    paths:
-      - 'src/content/blog.ts'
   workflow_dispatch:
     inputs:
       post_type:
@@ -59,7 +48,7 @@ concurrency:
 jobs:
   post-to-x:
     name: Post to X (Twitter)
-    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.post_type != 'blog_amplify')
+    if: inputs.post_type != 'blog_amplify'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -75,7 +64,7 @@ jobs:
         run: npm ci
 
       - name: Run custom X post
-        if: github.event_name == 'workflow_dispatch' && inputs.post_type == 'custom_post'
+        if: inputs.post_type == 'custom_post'
         run: npx tsx scripts/custom-x-post.ts
         env:
           X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
@@ -88,7 +77,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
 
       - name: Run smart tweet
-        if: (inputs.post_type == 'smart_tweet' || inputs.post_type == 'daily_rates' || github.event.schedule == '0 14 * * *') && inputs.post_type != 'custom_post'
+        if: inputs.post_type == 'smart_tweet' || inputs.post_type == 'daily_rates'
         run: npx tsx scripts/smart-tweet.ts
         env:
           X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
@@ -100,7 +89,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
 
       - name: Run monthly poll
-        if: (inputs.post_type == 'monthly_poll' || github.event.schedule == '0 14 1 * *') && inputs.post_type != 'custom_post'
+        if: inputs.post_type == 'monthly_poll'
         run: npx tsx scripts/monthly-poll.ts
         env:
           X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
@@ -113,7 +102,7 @@ jobs:
 
   blog-amplify:
     name: Amplify blog post to social
-    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.post_type == 'blog_amplify')
+    if: inputs.post_type == 'blog_amplify'
     runs-on: ubuntu-latest
     permissions:
       contents: write
