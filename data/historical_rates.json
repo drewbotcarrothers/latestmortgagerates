@@ -1,52 +1,10 @@
 {
   "metadata": {
-    "last_updated": "2026-12-24T05:53:43.950060",
-    "total_days": 80,
+    "last_updated": "2026-12-26T07:34:12.512591",
+    "total_days": 79,
     "prime_rate": 4.95
   },
   "data": [
-    {
-      "date": "2026-09-25",
-      "fixed_uninsured_best_rate": 4.14,
-      "fixed_uninsured_best_lender": "Butler Mortgage",
-      "fixed_uninsured_avg_rate": 4.84,
-      "fixed_insured_best_rate": 4.14,
-      "fixed_insured_best_lender": "ATB Financial",
-      "fixed_insured_avg_rate": 4.56,
-      "variable_uninsured_best_rate": 3.6,
-      "variable_uninsured_best_lender": "Equitable Bank",
-      "variable_uninsured_avg_rate": 3.96,
-      "variable_uninsured_spread_to_prime": 0.0,
-      "variable_insured_best_rate": 3.44,
-      "variable_insured_best_lender": "Meridian Credit Union",
-      "variable_insured_avg_rate": 3.71,
-      "variable_insured_spread_to_prime": 0.0,
-      "prime_rate": 4.45,
-      "lender_count": 25,
-      "total_rates": 227,
-      "created_at": "2026-09-25T05:55:17.027031"
-    },
-    {
-      "date": "2026-09-26",
-      "fixed_uninsured_best_rate": 4.14,
-      "fixed_uninsured_best_lender": "Butler Mortgage",
-      "fixed_uninsured_avg_rate": 4.83,
-      "fixed_insured_best_rate": 4.14,
-      "fixed_insured_best_lender": "ATB Financial",
-      "fixed_insured_avg_rate": 4.54,
-      "variable_uninsured_best_rate": 3.6,
-      "variable_uninsured_best_lender": "Equitable Bank",
-      "variable_uninsured_avg_rate": 3.95,
-      "variable_uninsured_spread_to_prime": 0.0,
-      "variable_insured_best_rate": 3.44,
-      "variable_insured_best_lender": "Meridian Credit Union",
-      "variable_insured_avg_rate": 3.69,
-      "variable_insured_spread_to_prime": 0.0,
-      "prime_rate": 4.45,
-      "lender_count": 25,
-      "total_rates": 230,
-      "created_at": "2026-09-26T06:02:12.053429"
-    },
     {
       "date": "2026-09-27",
       "fixed_uninsured_best_rate": 4.14,
@@ -1684,6 +1642,27 @@
       "lender_count": 24,
       "total_rates": 215,
       "created_at": "2026-12-24T05:53:43.946716"
+    },
+    {
+      "date": "2026-12-26",
+      "fixed_uninsured_best_rate": 4.59,
+      "fixed_uninsured_best_lender": "True North Mortgage",
+      "fixed_uninsured_avg_rate": 5.2,
+      "fixed_insured_best_rate": 4.29,
+      "fixed_insured_best_lender": "Meridian Credit Union",
+      "fixed_insured_avg_rate": 4.68,
+      "variable_uninsured_best_rate": 3.64,
+      "variable_uninsured_best_lender": "Meridian Credit Union",
+      "variable_uninsured_avg_rate": 4.55,
+      "variable_uninsured_spread_to_prime": 0.0,
+      "variable_insured_best_rate": 3.44,
+      "variable_insured_best_lender": "Meridian Credit Union",
+      "variable_insured_avg_rate": 4.26,
+      "variable_insured_spread_to_prime": 0.0,
+      "prime_rate": 4.95,
+      "lender_count": 24,
+      "total_rates": 215,
+      "created_at": "2026-12-26T07:34:12.509752"
     }
   ]
 }
