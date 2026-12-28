@@ -1,0 +1,59 @@
+name: Reddit Fallback Scrape
+
+# Manual fallback only. The daily community-rates routine dispatches this when
+# Arctic Shift and Bright Data are both unavailable. No schedule, no deploy,
+# and no commit to master — this job only uploads raw HTML artifacts.
+#
+# Self-hosted Mac runner (lmr-home). Never add pull_request triggers: this is a
+# public repo, and a fork PR would execute untrusted YAML on Andrew's Mac.
+
+on:
+  workflow_dispatch:
+    inputs:
+      since_days:
+        description: How many days back to collect
+        required: false
+        default: "3"
+        type: string
+      max_threads:
+        description: Max rate-related threads to fetch comments for
+        required: false
+        default: "25"
+        type: string
+
+env:
+  PYTHON_VERSION: "3.11"
+  NODE_VERSION: "22"
+
+jobs:
+  reddit-fallback-scrape:
+    runs-on: [self-hosted, macOS, lmr-home]
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      # Do NOT use actions/setup-python (or setup-node) on this Mac.
+      # setup-python@v5 hardcodes /Users/runner/hostedtoolcache on macOS.
+      # Same Homebrew venv path as scrape-and-deploy.yml.
+      - name: Setup Python 3.11 and Node 22 (Homebrew)
+        run: bash .github/scripts/setup-self-hosted-macos.sh
+
+      - name: Install Playwright Chromium
+        run: |
+          python -c "import playwright" 2>/dev/null || python -m pip install playwright
+          # Do not use `install-deps` or `--with-deps` (Linux apt only; fails on macOS).
+          python -m playwright install chromium
+
+      - name: Scrape public Reddit pages
+        run: python scripts/reddit_fallback_scrape.py --since-days "${{ inputs.since_days }}" --max-threads "${{ inputs.max_threads }}" --out-dir reddit_fallback_pages
+
+      - name: Upload Reddit fallback pages
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reddit-fallback-pages
+          path: reddit_fallback_pages/
+          retention-days: 7
+          if-no-files-found: error
