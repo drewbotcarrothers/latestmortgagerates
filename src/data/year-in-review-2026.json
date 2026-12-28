@@ -1,0 +1,1074 @@
+{
+  "generated": "2026-12-28",
+  "coverage": {
+    "postedScrapeFrom": "2026-03-01",
+    "postedScrapeTo": "2026-12-28",
+    "weeklySnapshotsFrom": "2026-03-01",
+    "weeklySnapshotsTo": "2026-12-28",
+    "dailyHistoricalFrom": "2026-09-29",
+    "dailyHistoricalTo": "2026-12-28",
+    "rateChangesFrom": "2026-03-04",
+    "rateChangesTo": "2026-12-23",
+    "borrowerFrom": "2026-08-04",
+    "borrowerTo": "2026-12-28",
+    "borrowerUsableRecords": 1869,
+    "bocPostedFrom": "2026-01-07",
+    "bocPostedTo": "2026-12-23"
+  },
+  "weekly": [
+    {
+      "weekStart": "2026-02-23",
+      "snapshotDate": "2026-03-01",
+      "commitDate": "2026-03-01",
+      "lowest5yFixedInsured": 3.64,
+      "lowest5yFixedInsuredLender": "nesto",
+      "lowest5yFixedUninsured": 4.19,
+      "lowest5yFixedUninsuredLender": "nesto",
+      "lowest5yVariableInsured": 3.4,
+      "lowest5yVariableUninsured": 3.85,
+      "big5Advertised5yFixedUninsured": 4.64,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-03-02",
+      "snapshotDate": "2026-03-08",
+      "commitDate": "2026-03-08",
+      "lowest5yFixedInsured": 3.64,
+      "lowest5yFixedInsuredLender": "nesto",
+      "lowest5yFixedUninsured": 4.19,
+      "lowest5yFixedUninsuredLender": "nesto",
+      "lowest5yVariableInsured": 3.4,
+      "lowest5yVariableUninsured": 3.85,
+      "big5Advertised5yFixedUninsured": null,
+      "big5Advertised5yFixedBanks": 3,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 1,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-03-09",
+      "snapshotDate": "2026-03-15",
+      "commitDate": "2026-03-15",
+      "lowest5yFixedInsured": 3.64,
+      "lowest5yFixedInsuredLender": "nesto",
+      "lowest5yFixedUninsured": 3.64,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage",
+      "lowest5yVariableInsured": 3.4,
+      "lowest5yVariableUninsured": 3.64,
+      "big5Advertised5yFixedUninsured": 4.64,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-03-16",
+      "snapshotDate": "2026-03-22",
+      "commitDate": "2026-03-22",
+      "lowest5yFixedInsured": 3.64,
+      "lowest5yFixedInsuredLender": "nesto",
+      "lowest5yFixedUninsured": 3.79,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage",
+      "lowest5yVariableInsured": 3.4,
+      "lowest5yVariableUninsured": 3.7,
+      "big5Advertised5yFixedUninsured": 4.64,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-03-23",
+      "snapshotDate": "2026-03-29",
+      "commitDate": "2026-03-29",
+      "lowest5yFixedInsured": 3.64,
+      "lowest5yFixedInsuredLender": "nesto",
+      "lowest5yFixedUninsured": 3.89,
+      "lowest5yFixedUninsuredLender": "Equitable Bank",
+      "lowest5yVariableInsured": 3.4,
+      "lowest5yVariableUninsured": 3.65,
+      "big5Advertised5yFixedUninsured": 4.64,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-03-30",
+      "snapshotDate": "2026-04-05",
+      "commitDate": "2026-04-05",
+      "lowest5yFixedInsured": 3.64,
+      "lowest5yFixedInsuredLender": "nesto",
+      "lowest5yFixedUninsured": 3.89,
+      "lowest5yFixedUninsuredLender": "Equitable Bank",
+      "lowest5yVariableInsured": 3.4,
+      "lowest5yVariableUninsured": 3.65,
+      "big5Advertised5yFixedUninsured": 4.64,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-04-06",
+      "snapshotDate": "2026-04-12",
+      "commitDate": "2026-04-12",
+      "lowest5yFixedInsured": 3.64,
+      "lowest5yFixedInsuredLender": "nesto",
+      "lowest5yFixedUninsured": 3.79,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage",
+      "lowest5yVariableInsured": 3.4,
+      "lowest5yVariableUninsured": 3.65,
+      "big5Advertised5yFixedUninsured": 4.64,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-04-13",
+      "snapshotDate": "2026-04-19",
+      "commitDate": "2026-04-19",
+      "lowest5yFixedInsured": 3.64,
+      "lowest5yFixedInsuredLender": "nesto",
+      "lowest5yFixedUninsured": 3.89,
+      "lowest5yFixedUninsuredLender": "Equitable Bank",
+      "lowest5yVariableInsured": 3.4,
+      "lowest5yVariableUninsured": 3.65,
+      "big5Advertised5yFixedUninsured": 4.64,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-04-20",
+      "snapshotDate": "2026-04-26",
+      "commitDate": "2026-04-26",
+      "lowest5yFixedInsured": 3.89,
+      "lowest5yFixedInsuredLender": "nesto",
+      "lowest5yFixedUninsured": 3.89,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage",
+      "lowest5yVariableInsured": 3.45,
+      "lowest5yVariableUninsured": 3.6,
+      "big5Advertised5yFixedUninsured": 4.64,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": 4.15,
+      "big5Advertised5yVariableBanks": 5,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-04-27",
+      "snapshotDate": "2026-05-03",
+      "commitDate": "2026-05-03",
+      "lowest5yFixedInsured": 4.04,
+      "lowest5yFixedInsuredLender": "nesto",
+      "lowest5yFixedUninsured": 3.99,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage",
+      "lowest5yVariableInsured": 3.4,
+      "lowest5yVariableUninsured": 3.3,
+      "big5Advertised5yFixedUninsured": 4.59,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": 4.15,
+      "big5Advertised5yVariableBanks": 5,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-05-04",
+      "snapshotDate": "2026-05-08",
+      "commitDate": "2026-05-08",
+      "lowest5yFixedInsured": 4.04,
+      "lowest5yFixedInsuredLender": "nesto",
+      "lowest5yFixedUninsured": 3.99,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage",
+      "lowest5yVariableInsured": 3.4,
+      "lowest5yVariableUninsured": 3.3,
+      "big5Advertised5yFixedUninsured": 4.59,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": 4.15,
+      "big5Advertised5yVariableBanks": 5,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-05-11",
+      "snapshotDate": "2026-05-17",
+      "commitDate": "2026-05-17",
+      "lowest5yFixedInsured": 4.04,
+      "lowest5yFixedInsuredLender": "nesto",
+      "lowest5yFixedUninsured": 3.94,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage",
+      "lowest5yVariableInsured": 3.4,
+      "lowest5yVariableUninsured": 3.3,
+      "big5Advertised5yFixedUninsured": 4.64,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": 4.15,
+      "big5Advertised5yVariableBanks": 5,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-05-18",
+      "snapshotDate": "2026-05-24",
+      "commitDate": "2026-05-24",
+      "lowest5yFixedInsured": 4.09,
+      "lowest5yFixedInsuredLender": "Equitable Bank",
+      "lowest5yFixedUninsured": 4.04,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage",
+      "lowest5yVariableInsured": 3.4,
+      "lowest5yVariableUninsured": 3.65,
+      "big5Advertised5yFixedUninsured": null,
+      "big5Advertised5yFixedBanks": 3,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-05-25",
+      "snapshotDate": "2026-05-31",
+      "commitDate": "2026-05-31",
+      "lowest5yFixedInsured": 4.09,
+      "lowest5yFixedInsuredLender": "Equitable Bank",
+      "lowest5yFixedUninsured": 4.04,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage",
+      "lowest5yVariableInsured": 3.4,
+      "lowest5yVariableUninsured": 3.65,
+      "big5Advertised5yFixedUninsured": null,
+      "big5Advertised5yFixedBanks": 3,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-06-01",
+      "snapshotDate": "2026-06-07",
+      "commitDate": "2026-06-07",
+      "lowest5yFixedInsured": 4.09,
+      "lowest5yFixedInsuredLender": "nesto / Equitable Bank",
+      "lowest5yFixedUninsured": 4.04,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage",
+      "lowest5yVariableInsured": 3.4,
+      "lowest5yVariableUninsured": 3.65,
+      "big5Advertised5yFixedUninsured": null,
+      "big5Advertised5yFixedBanks": 3,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-06-08",
+      "snapshotDate": "2026-06-14",
+      "commitDate": "2026-06-14",
+      "lowest5yFixedInsured": 4.09,
+      "lowest5yFixedInsuredLender": "nesto / Equitable Bank",
+      "lowest5yFixedUninsured": 3.99,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage",
+      "lowest5yVariableInsured": 3.4,
+      "lowest5yVariableUninsured": 3.65,
+      "big5Advertised5yFixedUninsured": null,
+      "big5Advertised5yFixedBanks": 3,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-06-15",
+      "snapshotDate": "2026-06-21",
+      "commitDate": "2026-06-21",
+      "lowest5yFixedInsured": 4.04,
+      "lowest5yFixedInsuredLender": "True North Mortgage",
+      "lowest5yFixedUninsured": 3.99,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage",
+      "lowest5yVariableInsured": 3.4,
+      "lowest5yVariableUninsured": 3.65,
+      "big5Advertised5yFixedUninsured": null,
+      "big5Advertised5yFixedBanks": 3,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-06-22",
+      "snapshotDate": "2026-06-28",
+      "commitDate": "2026-06-28",
+      "lowest5yFixedInsured": 4.04,
+      "lowest5yFixedInsuredLender": "True North Mortgage",
+      "lowest5yFixedUninsured": 3.94,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage",
+      "lowest5yVariableInsured": 3.4,
+      "lowest5yVariableUninsured": 3.65,
+      "big5Advertised5yFixedUninsured": null,
+      "big5Advertised5yFixedBanks": 3,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-06-29",
+      "snapshotDate": "2026-07-05",
+      "commitDate": "2026-07-05",
+      "lowest5yFixedInsured": 3.99,
+      "lowest5yFixedInsuredLender": "True North Mortgage",
+      "lowest5yFixedUninsured": 3.94,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage",
+      "lowest5yVariableInsured": 3.4,
+      "lowest5yVariableUninsured": 3.65,
+      "big5Advertised5yFixedUninsured": null,
+      "big5Advertised5yFixedBanks": 4,
+      "big5Advertised5yVariableUninsured": 4.15,
+      "big5Advertised5yVariableBanks": 5,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-07-06",
+      "snapshotDate": "2026-07-12",
+      "commitDate": "2026-07-12",
+      "lowest5yFixedInsured": 4.04,
+      "lowest5yFixedInsuredLender": "nesto",
+      "lowest5yFixedUninsured": 3.94,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage",
+      "lowest5yVariableInsured": 3.4,
+      "lowest5yVariableUninsured": 3.65,
+      "big5Advertised5yFixedUninsured": null,
+      "big5Advertised5yFixedBanks": 3,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-07-13",
+      "snapshotDate": "2026-07-19",
+      "commitDate": "2026-07-19",
+      "lowest5yFixedInsured": 4.09,
+      "lowest5yFixedInsuredLender": "nesto / True North Mortgage / Equitable Bank",
+      "lowest5yFixedUninsured": 3.94,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage",
+      "lowest5yVariableInsured": 3.4,
+      "lowest5yVariableUninsured": 3.65,
+      "big5Advertised5yFixedUninsured": null,
+      "big5Advertised5yFixedBanks": 3,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-07-20",
+      "snapshotDate": "2026-07-26",
+      "commitDate": "2026-07-26",
+      "lowest5yFixedInsured": 3.59,
+      "lowest5yFixedInsuredLender": "Equitable Bank",
+      "lowest5yFixedUninsured": 3.74,
+      "lowest5yFixedUninsuredLender": "Wealthsimple / Equitable Bank",
+      "lowest5yVariableInsured": 2.95,
+      "lowest5yVariableUninsured": 3.15,
+      "big5Advertised5yFixedUninsured": null,
+      "big5Advertised5yFixedBanks": 4,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 3,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-07-27",
+      "snapshotDate": "2026-08-02",
+      "commitDate": "2026-08-02",
+      "lowest5yFixedInsured": 3.59,
+      "lowest5yFixedInsuredLender": "Equitable Bank",
+      "lowest5yFixedUninsured": 3.74,
+      "lowest5yFixedUninsuredLender": "Wealthsimple / Equitable Bank",
+      "lowest5yVariableInsured": 2.95,
+      "lowest5yVariableUninsured": 3.15,
+      "big5Advertised5yFixedUninsured": null,
+      "big5Advertised5yFixedBanks": 4,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 3,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-08-03",
+      "snapshotDate": "2026-08-09",
+      "commitDate": "2026-08-09",
+      "lowest5yFixedInsured": 3.59,
+      "lowest5yFixedInsuredLender": "Equitable Bank",
+      "lowest5yFixedUninsured": 3.74,
+      "lowest5yFixedUninsuredLender": "Wealthsimple / Equitable Bank",
+      "lowest5yVariableInsured": 2.95,
+      "lowest5yVariableUninsured": 3.15,
+      "big5Advertised5yFixedUninsured": null,
+      "big5Advertised5yFixedBanks": 4,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 3,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-08-10",
+      "snapshotDate": "2026-08-16",
+      "commitDate": "2026-08-16",
+      "lowest5yFixedInsured": 3.59,
+      "lowest5yFixedInsuredLender": "Equitable Bank",
+      "lowest5yFixedUninsured": 3.74,
+      "lowest5yFixedUninsuredLender": "Equitable Bank",
+      "lowest5yVariableInsured": 2.95,
+      "lowest5yVariableUninsured": 3.15,
+      "big5Advertised5yFixedUninsured": null,
+      "big5Advertised5yFixedBanks": 3,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 1,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-08-17",
+      "snapshotDate": "2026-08-23",
+      "commitDate": "2026-08-23",
+      "lowest5yFixedInsured": 3.59,
+      "lowest5yFixedInsuredLender": "Equitable Bank",
+      "lowest5yFixedUninsured": 3.74,
+      "lowest5yFixedUninsuredLender": "Equitable Bank",
+      "lowest5yVariableInsured": 2.95,
+      "lowest5yVariableUninsured": 3.15,
+      "big5Advertised5yFixedUninsured": null,
+      "big5Advertised5yFixedBanks": 3,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 1,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-08-24",
+      "snapshotDate": "2026-08-30",
+      "commitDate": "2026-08-30",
+      "lowest5yFixedInsured": 3.59,
+      "lowest5yFixedInsuredLender": "Equitable Bank",
+      "lowest5yFixedUninsured": 3.74,
+      "lowest5yFixedUninsuredLender": "Equitable Bank",
+      "lowest5yVariableInsured": 2.95,
+      "lowest5yVariableUninsured": 3.15,
+      "big5Advertised5yFixedUninsured": null,
+      "big5Advertised5yFixedBanks": 3,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 1,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-08-31",
+      "snapshotDate": "2026-09-06",
+      "commitDate": "2026-09-06",
+      "lowest5yFixedInsured": 3.59,
+      "lowest5yFixedInsuredLender": "Equitable Bank",
+      "lowest5yFixedUninsured": 3.74,
+      "lowest5yFixedUninsuredLender": "Equitable Bank",
+      "lowest5yVariableInsured": 2.95,
+      "lowest5yVariableUninsured": 3.15,
+      "big5Advertised5yFixedUninsured": null,
+      "big5Advertised5yFixedBanks": 3,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 1,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-09-07",
+      "snapshotDate": "2026-09-13",
+      "commitDate": "2026-09-13",
+      "lowest5yFixedInsured": 3.59,
+      "lowest5yFixedInsuredLender": "Equitable Bank",
+      "lowest5yFixedUninsured": 3.74,
+      "lowest5yFixedUninsuredLender": "Equitable Bank",
+      "lowest5yVariableInsured": 2.95,
+      "lowest5yVariableUninsured": 3.15,
+      "big5Advertised5yFixedUninsured": null,
+      "big5Advertised5yFixedBanks": 3,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 1,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-09-14",
+      "snapshotDate": "2026-09-20",
+      "commitDate": "2026-09-20",
+      "lowest5yFixedInsured": 4.06,
+      "lowest5yFixedInsuredLender": "Coast Capital Savings",
+      "lowest5yFixedUninsured": 4.09,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage",
+      "lowest5yVariableInsured": 3.44,
+      "lowest5yVariableUninsured": 3.64,
+      "big5Advertised5yFixedUninsured": 4.94,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-09-21",
+      "snapshotDate": "2026-09-27",
+      "commitDate": "2026-09-27",
+      "lowest5yFixedInsured": 4.14,
+      "lowest5yFixedInsuredLender": "ATB Financial",
+      "lowest5yFixedUninsured": 4.14,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage",
+      "lowest5yVariableInsured": 3.44,
+      "lowest5yVariableUninsured": 3.6,
+      "big5Advertised5yFixedUninsured": 4.94,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-09-28",
+      "snapshotDate": "2026-10-04",
+      "commitDate": "2026-10-04",
+      "lowest5yFixedInsured": 4.14,
+      "lowest5yFixedInsuredLender": "ATB Financial",
+      "lowest5yFixedUninsured": 4.29,
+      "lowest5yFixedUninsuredLender": "RFA Bank",
+      "lowest5yVariableInsured": 3.44,
+      "lowest5yVariableUninsured": 3.6,
+      "big5Advertised5yFixedUninsured": 5.04,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-10-05",
+      "snapshotDate": "2026-10-11",
+      "commitDate": "2026-10-11",
+      "lowest5yFixedInsured": 4.34,
+      "lowest5yFixedInsuredLender": "ATB Financial",
+      "lowest5yFixedUninsured": 4.29,
+      "lowest5yFixedUninsuredLender": "RFA Bank",
+      "lowest5yVariableInsured": 3.25,
+      "lowest5yVariableUninsured": 3.64,
+      "big5Advertised5yFixedUninsured": 5.14,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-10-12",
+      "snapshotDate": "2026-10-18",
+      "commitDate": "2026-10-18",
+      "lowest5yFixedInsured": 4.34,
+      "lowest5yFixedInsuredLender": "ATB Financial",
+      "lowest5yFixedUninsured": 4.59,
+      "lowest5yFixedUninsuredLender": "ATB Financial",
+      "lowest5yVariableInsured": 3.25,
+      "lowest5yVariableUninsured": 3.64,
+      "big5Advertised5yFixedUninsured": 5.14,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": null
+    },
+    {
+      "weekStart": "2026-10-19",
+      "snapshotDate": "2026-10-25",
+      "commitDate": "2026-10-25",
+      "lowest5yFixedInsured": 4.34,
+      "lowest5yFixedInsuredLender": "ATB Financial",
+      "lowest5yFixedUninsured": 4.59,
+      "lowest5yFixedUninsuredLender": "ATB Financial",
+      "lowest5yVariableInsured": 3.25,
+      "lowest5yVariableUninsured": 3.64,
+      "big5Advertised5yFixedUninsured": 5.14,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": 6.19
+    },
+    {
+      "weekStart": "2026-10-26",
+      "snapshotDate": "2026-11-01",
+      "commitDate": "2026-11-01",
+      "lowest5yFixedInsured": 4.34,
+      "lowest5yFixedInsuredLender": "ATB Financial",
+      "lowest5yFixedUninsured": 4.59,
+      "lowest5yFixedUninsuredLender": "ATB Financial",
+      "lowest5yVariableInsured": 3.45,
+      "lowest5yVariableUninsured": 3.89,
+      "big5Advertised5yFixedUninsured": 5.15,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": 6.19
+    },
+    {
+      "weekStart": "2026-11-02",
+      "snapshotDate": "2026-11-08",
+      "commitDate": "2026-11-08",
+      "lowest5yFixedInsured": 4.34,
+      "lowest5yFixedInsuredLender": "ATB Financial",
+      "lowest5yFixedUninsured": 4.59,
+      "lowest5yFixedUninsuredLender": "ATB Financial / True North Mortgage",
+      "lowest5yVariableInsured": 3.6,
+      "lowest5yVariableUninsured": 3.94,
+      "big5Advertised5yFixedUninsured": 5.15,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": 6.19
+    },
+    {
+      "weekStart": "2026-11-09",
+      "snapshotDate": "2026-11-15",
+      "commitDate": "2026-11-15",
+      "lowest5yFixedInsured": 4.34,
+      "lowest5yFixedInsuredLender": "ATB Financial",
+      "lowest5yFixedUninsured": 4.59,
+      "lowest5yFixedUninsuredLender": "ATB Financial / True North Mortgage",
+      "lowest5yVariableInsured": 3.6,
+      "lowest5yVariableUninsured": 3.94,
+      "big5Advertised5yFixedUninsured": 5.15,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": 6.19
+    },
+    {
+      "weekStart": "2026-11-16",
+      "snapshotDate": "2026-11-22",
+      "commitDate": "2026-11-22",
+      "lowest5yFixedInsured": 4.34,
+      "lowest5yFixedInsuredLender": "ATB Financial",
+      "lowest5yFixedUninsured": 4.59,
+      "lowest5yFixedUninsuredLender": "ATB Financial / True North Mortgage",
+      "lowest5yVariableInsured": 3.6,
+      "lowest5yVariableUninsured": 3.94,
+      "big5Advertised5yFixedUninsured": 5.14,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": 6.19
+    },
+    {
+      "weekStart": "2026-11-23",
+      "snapshotDate": "2026-11-29",
+      "commitDate": "2026-11-29",
+      "lowest5yFixedInsured": 4.39,
+      "lowest5yFixedInsuredLender": "True North Mortgage",
+      "lowest5yFixedUninsured": 4.59,
+      "lowest5yFixedUninsuredLender": "True North Mortgage",
+      "lowest5yVariableInsured": 3.6,
+      "lowest5yVariableUninsured": 3.94,
+      "big5Advertised5yFixedUninsured": 5.15,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": 6.19
+    },
+    {
+      "weekStart": "2026-11-30",
+      "snapshotDate": "2026-12-06",
+      "commitDate": "2026-12-06",
+      "lowest5yFixedInsured": 4.39,
+      "lowest5yFixedInsuredLender": "True North Mortgage",
+      "lowest5yFixedUninsured": 4.59,
+      "lowest5yFixedUninsuredLender": "True North Mortgage",
+      "lowest5yVariableInsured": 3.6,
+      "lowest5yVariableUninsured": 3.94,
+      "big5Advertised5yFixedUninsured": 5.24,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": 6.19
+    },
+    {
+      "weekStart": "2026-12-07",
+      "snapshotDate": "2026-12-13",
+      "commitDate": "2026-12-13",
+      "lowest5yFixedInsured": 4.29,
+      "lowest5yFixedInsuredLender": "Meridian Credit Union",
+      "lowest5yFixedUninsured": 4.59,
+      "lowest5yFixedUninsuredLender": "True North Mortgage",
+      "lowest5yVariableInsured": 3.44,
+      "lowest5yVariableUninsured": 3.64,
+      "big5Advertised5yFixedUninsured": 5.29,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": 6.19
+    },
+    {
+      "weekStart": "2026-12-14",
+      "snapshotDate": "2026-12-18",
+      "commitDate": "2026-12-18",
+      "lowest5yFixedInsured": 4.29,
+      "lowest5yFixedInsuredLender": "Meridian Credit Union",
+      "lowest5yFixedUninsured": 4.59,
+      "lowest5yFixedUninsuredLender": "True North Mortgage",
+      "lowest5yVariableInsured": 3.44,
+      "lowest5yVariableUninsured": 3.64,
+      "big5Advertised5yFixedUninsured": 5.24,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": 6.19
+    },
+    {
+      "weekStart": "2026-12-21",
+      "snapshotDate": "2026-12-27",
+      "commitDate": "2026-12-27",
+      "lowest5yFixedInsured": 4.29,
+      "lowest5yFixedInsuredLender": "Meridian Credit Union",
+      "lowest5yFixedUninsured": 4.59,
+      "lowest5yFixedUninsuredLender": "True North Mortgage",
+      "lowest5yVariableInsured": 3.44,
+      "lowest5yVariableUninsured": 3.64,
+      "big5Advertised5yFixedUninsured": 5.24,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": 6.19
+    },
+    {
+      "weekStart": "2026-12-28",
+      "snapshotDate": "2026-12-28",
+      "commitDate": "2026-12-28",
+      "lowest5yFixedInsured": 4.29,
+      "lowest5yFixedInsuredLender": "Meridian Credit Union",
+      "lowest5yFixedUninsured": 4.59,
+      "lowest5yFixedUninsuredLender": "True North Mortgage",
+      "lowest5yVariableInsured": 3.44,
+      "lowest5yVariableUninsured": 3.64,
+      "big5Advertised5yFixedUninsured": 5.24,
+      "big5Advertised5yFixedBanks": 5,
+      "big5Advertised5yVariableUninsured": null,
+      "big5Advertised5yVariableBanks": 4,
+      "big5PostedShelfMedian": 6.19
+    }
+  ],
+  "postedMonthEnd": [
+    {
+      "asOf": "2026-03-31",
+      "snapshotDate": "2026-03-31",
+      "big5Advertised5yFixedUninsured": 4.64,
+      "big5FixedBanks": 5,
+      "big5Advertised5yVariableUninsured": 4.22,
+      "big5VariableBanks": 4,
+      "lowest5yFixedInsured": 3.64,
+      "lowest5yFixedInsuredLender": "nesto",
+      "lowest5yFixedUninsured": 3.89,
+      "lowest5yFixedUninsuredLender": "Equitable Bank"
+    },
+    {
+      "asOf": "2026-04-30",
+      "snapshotDate": "2026-04-30",
+      "big5Advertised5yFixedUninsured": 4.64,
+      "big5FixedBanks": 5,
+      "big5Advertised5yVariableUninsured": 4.15,
+      "big5VariableBanks": 5,
+      "lowest5yFixedInsured": 3.89,
+      "lowest5yFixedInsuredLender": "nesto",
+      "lowest5yFixedUninsured": 3.99,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage"
+    },
+    {
+      "asOf": "2026-05-31",
+      "snapshotDate": "2026-05-31",
+      "big5Advertised5yFixedUninsured": null,
+      "big5FixedBanks": 3,
+      "big5Advertised5yVariableUninsured": 4.15,
+      "big5VariableBanks": 4,
+      "lowest5yFixedInsured": 4.09,
+      "lowest5yFixedInsuredLender": "Equitable Bank",
+      "lowest5yFixedUninsured": 4.04,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage"
+    },
+    {
+      "asOf": "2026-06-30",
+      "snapshotDate": "2026-06-30",
+      "big5Advertised5yFixedUninsured": null,
+      "big5FixedBanks": 3,
+      "big5Advertised5yVariableUninsured": 4.15,
+      "big5VariableBanks": 4,
+      "lowest5yFixedInsured": 4.04,
+      "lowest5yFixedInsuredLender": "True North Mortgage",
+      "lowest5yFixedUninsured": 3.94,
+      "lowest5yFixedUninsuredLender": "Butler Mortgage"
+    },
+    {
+      "asOf": "2026-07-31",
+      "snapshotDate": "2026-07-31",
+      "big5Advertised5yFixedUninsured": null,
+      "big5FixedBanks": 4,
+      "big5Advertised5yVariableUninsured": 3.65,
+      "big5VariableBanks": 3,
+      "lowest5yFixedInsured": 3.59,
+      "lowest5yFixedInsuredLender": "Equitable Bank",
+      "lowest5yFixedUninsured": 3.74,
+      "lowest5yFixedUninsuredLender": "Wealthsimple / Equitable Bank"
+    },
+    {
+      "asOf": "2026-08-31",
+      "snapshotDate": "2026-08-31",
+      "big5Advertised5yFixedUninsured": null,
+      "big5FixedBanks": 3,
+      "big5Advertised5yVariableUninsured": null,
+      "big5VariableBanks": 1,
+      "lowest5yFixedInsured": 3.59,
+      "lowest5yFixedInsuredLender": "Equitable Bank",
+      "lowest5yFixedUninsured": 3.74,
+      "lowest5yFixedUninsuredLender": "Equitable Bank"
+    },
+    {
+      "asOf": "2026-09-30",
+      "snapshotDate": "2026-09-30",
+      "big5Advertised5yFixedUninsured": 5.04,
+      "big5FixedBanks": 5,
+      "big5Advertised5yVariableUninsured": 4.1,
+      "big5VariableBanks": 4,
+      "lowest5yFixedInsured": 4.14,
+      "lowest5yFixedInsuredLender": "ATB Financial",
+      "lowest5yFixedUninsured": 4.29,
+      "lowest5yFixedUninsuredLender": "RFA Bank"
+    },
+    {
+      "asOf": "2026-10-31",
+      "snapshotDate": "2026-10-31",
+      "big5Advertised5yFixedUninsured": 5.15,
+      "big5FixedBanks": 5,
+      "big5Advertised5yVariableUninsured": 4.425,
+      "big5VariableBanks": 4,
+      "lowest5yFixedInsured": 4.34,
+      "lowest5yFixedInsuredLender": "ATB Financial",
+      "lowest5yFixedUninsured": 4.59,
+      "lowest5yFixedUninsuredLender": "ATB Financial"
+    },
+    {
+      "asOf": "2026-11-30",
+      "snapshotDate": "2026-11-30",
+      "big5Advertised5yFixedUninsured": 5.15,
+      "big5FixedBanks": 5,
+      "big5Advertised5yVariableUninsured": 4.425,
+      "big5VariableBanks": 4,
+      "lowest5yFixedInsured": 4.39,
+      "lowest5yFixedInsuredLender": "True North Mortgage",
+      "lowest5yFixedUninsured": 4.59,
+      "lowest5yFixedUninsuredLender": "True North Mortgage"
+    },
+    {
+      "asOf": "2026-12-28",
+      "snapshotDate": "2026-12-28",
+      "big5Advertised5yFixedUninsured": 5.24,
+      "big5FixedBanks": 5,
+      "big5Advertised5yVariableUninsured": 4.725,
+      "big5VariableBanks": 4,
+      "lowest5yFixedInsured": 4.29,
+      "lowest5yFixedInsuredLender": "Meridian Credit Union",
+      "lowest5yFixedUninsured": 4.59,
+      "lowest5yFixedUninsuredLender": "True North Mortgage"
+    }
+  ],
+  "bocConventional5yPosted": [
+    {
+      "date": "2026-01-07",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-01-14",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-01-21",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-01-28",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-02-04",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-02-11",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-02-18",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-02-25",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-03-04",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-03-11",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-03-18",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-03-25",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-04-01",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-04-08",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-04-15",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-04-22",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-04-29",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-05-06",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-05-13",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-05-20",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-05-27",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-06-03",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-06-10",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-06-17",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-06-24",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-07-01",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-07-08",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-07-15",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-07-22",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-07-29",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-08-05",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-08-12",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-08-19",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-08-26",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-09-02",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-09-09",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-09-16",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-09-23",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-09-30",
+      "rate": 6.09
+    },
+    {
+      "date": "2026-10-07",
+      "rate": 6.19
+    },
+    {
+      "date": "2026-10-14",
+      "rate": 6.19
+    },
+    {
+      "date": "2026-10-21",
+      "rate": 6.19
+    },
+    {
+      "date": "2026-10-28",
+      "rate": 6.19
+    },
+    {
+      "date": "2026-11-04",
+      "rate": 6.19
+    },
+    {
+      "date": "2026-11-11",
+      "rate": 6.19
+    },
+    {
+      "date": "2026-11-18",
+      "rate": 6.19
+    },
+    {
+      "date": "2026-11-25",
+      "rate": 6.19
+    },
+    {
+      "date": "2026-12-02",
+      "rate": 6.19
+    },
+    {
+      "date": "2026-12-09",
+      "rate": 6.19
+    },
+    {
+      "date": "2026-12-16",
+      "rate": 6.19
+    },
+    {
+      "date": "2026-12-23",
+      "rate": 6.19
+    }
+  ],
+  "rateChangeSummary": {
+    "totalAdvertised": 1530,
+    "cuts": 641,
+    "hikes": 889,
+    "lenders": 34
+  }
+}

@@ -1,6 +1,7 @@
 import { october2026Report } from "../lib/communityReportCopy";
 import { december2026Report } from "../lib/december2026Report";
 import { november2026Report } from "../lib/november2026Report";
+import { yearInReview2026Report } from "../lib/yearInReview2026";
 import { bondYieldsBlogPost } from "../lib/bondYieldArticle";
 import { fixedVariablePost, trendPost } from "../lib/dataLedPosts";
 
@@ -26,11 +27,27 @@ export interface BlogPost {
 const decemberReport = december2026Report();
 const novemberReport = november2026Report();
 const octoberReport = october2026Report();
+const yearInReview = yearInReview2026Report();
 const bondPost = bondYieldsBlogPost();
 const trend = trendPost();
 const fixedVariable = fixedVariablePost();
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: yearInReview.slug,
+    title: yearInReview.title,
+    excerpt: yearInReview.excerpt,
+    content: yearInReview.content,
+    author: yearInReview.author,
+    authorTitle: yearInReview.authorTitle,
+    date: yearInReview.date,
+    updatedDate: yearInReview.updatedDate,
+    category: yearInReview.category,
+    tags: yearInReview.tags,
+    readTime: yearInReview.readTime,
+    featured: yearInReview.featured,
+    image: yearInReview.image,
+  },
   {
     slug: "bank-of-canada-raises-rate-december-2026",
     title: "Bank of Canada Raises Rate to 2.75%: What It Means for Mortgage Renewals",

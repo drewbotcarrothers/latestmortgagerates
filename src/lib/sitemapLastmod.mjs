@@ -52,6 +52,7 @@ function parseBlogDates(root, communityAsOf) {
     ]) {
       dates.set(slug, communityIso);
     }
+    dates.set("2026-canadian-mortgage-rates-year-in-review", "2026-12-28T00:00:00.000Z");
   }
   return dates;
 }
