@@ -20,6 +20,7 @@ import NovemberReportCharts from "@/components/community/NovemberReportCharts";
 import { chartProducts, formatAsOf } from "@/lib/communityRates";
 import { DECEMBER_CHART_MARKER, datasetFieldsForDecemberReport } from "@/lib/december2026Report";
 import { datasetFieldsForMonthlyReport, NOVEMBER_CHART_MARKER } from "@/lib/november2026Report";
+import { YEAR_IN_REVIEW_SLUG, yearInReviewDatasetJsonLd } from "@/lib/yearInReview2026";
 import { articleJsonLd, blogDateModified, isMonthlyRateReport } from "@/lib/articleSchema";
 import { monthlyReportDatasetJsonLd } from "@/lib/datasetSchema";
 import JsonLd from "@/components/JsonLd";
@@ -194,6 +195,7 @@ export default function BlogPostPage({
           })}
         />
       ) : null}
+      {post.slug === YEAR_IN_REVIEW_SLUG ? <JsonLd data={yearInReviewDatasetJsonLd()} /> : null}
       
       <main className="min-h-screen bg-slate-50">
         <Header currentPage="blog" />

@@ -61,6 +61,7 @@ export function buildLlmsTxt(): string {
     link("/mortgage-break-costs/", "Mortgage break costs", "What breaking a 5-year fixed costs at each Big Five bank"),
     link("/mortgage-rate-forecast-2027/", "Canadian mortgage rate forecast 2027", "Published forecasts from Canadian institutions"),
     link("/reports/discount-by-bank/", "Discount by bank", "How far rates self-reported by Canadian borrowers online sit below each bank's posted rate"),
+    link("/blog/2026-canadian-mortgage-rates-year-in-review/", "2026 in Canadian mortgage rates", "Year-in-review of posted rates, Bank of Canada decisions, and borrower-reported medians"),
     link("/rate-data/", "Rate data", "The posted-rate file behind the tables"),
     link("/methodology/", "Methodology", "How posted rates and borrower-reported rates are compiled"),
     link("/trends/", "Rate trends", "Posted-rate history from the daily scrape"),
