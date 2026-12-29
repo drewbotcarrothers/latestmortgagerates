@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-28T22:29:39.956242",
+  "generated_at": "2026-12-29T10:51:50.018451",
   "total_rates": 215,
   "cleaning_stats": {
-    "input_count": 277,
+    "input_count": 279,
     "removed_aggregator": 0,
     "removed_duplicates": 21,
     "removed_unrealistic": 0,
     "removed_no_metadata": 0,
-    "removed_inferior": 41,
+    "removed_inferior": 43,
     "flagged_suspicious": 3,
     "output_count": 215,
     "by_lender": {
@@ -58,7 +58,7 @@
       "rfa_live_scrape": 14,
       "cmls_live_scrape": 15,
       "butlermortgage_live_scrape": 9,
-      "truenorth_fallback_2026-07-19": 14,
+      "truenorth_live_scrape": 14,
       "equitable_live_scrape": 5,
       "hometrust_live_scrape": 10
     }
