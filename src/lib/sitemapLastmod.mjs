@@ -17,6 +17,9 @@ const DAILY_RATE_PATHS = new Set([
   "/mortgage-break-costs/",
   "/mortgage-rate-forecast-2027/",
   "/press/",
+  "/income-needed-to-buy-a-home-canada/",
+  "/mortgage-market-drivers/",
+  "/mortgage-renewal-wave-tracker/",
 ]);
 
 const COMMUNITY_DATA_PATHS = new Set([

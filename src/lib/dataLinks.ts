@@ -7,6 +7,21 @@ export interface DataLink {
 /** Hub links for the rate-data pages. Trailing slashes match the site. */
 export const DATA_LINKS: DataLink[] = [
   {
+    href: "/income-needed-to-buy-a-home-canada/",
+    title: "Income needed to buy a home in Canada",
+    description: "Live OSFI B-20 stress-test household income required across 15 major Canadian cities",
+  },
+  {
+    href: "/mortgage-market-drivers/",
+    title: "Canadian mortgage market drivers",
+    description: "Live Bank of Canada overnight policy rate, 5-year GoC bond yield trend, and lender spreads",
+  },
+  {
+    href: "/mortgage-renewal-wave-tracker/",
+    title: "2026–2027 renewal wave & stress tracker",
+    description: "Cohort-by-cohort renewal payment shock vs. relief using today's posted and negotiated rates",
+  },
+  {
     href: "/mortgage-rate-history/",
     title: "Canadian mortgage rate history (weekly)",
     description: "Weekly lowest 5-year rates, the Big Five posted median, and big-bank prime, with a CSV download",

@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Page from "../../views/data/IncomeNeededPage";
+
+const buildDateIso = new Date().toISOString();
+---
+<BaseLayout
+  title="Income Needed to Buy a Home in Canada (2026–2027) | By City"
+  description="Live OSFI B-20 stress-test income needed to buy a home across 15 major Canadian cities. Toggle 20% down vs. minimum down, 25 vs. 30-year amortization, and rate changes."
+  keywords="income needed to buy a home in Canada, salary needed to buy a house Toronto Vancouver Calgary, Canadian housing affordability calculator, OSFI mortgage stress test income"
+  canonical="https://latestmortgagerates.ca/income-needed-to-buy-a-home-canada/"
+>
+  <Page buildDateIso={buildDateIso} client:load />
+</BaseLayout>

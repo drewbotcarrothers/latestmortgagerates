@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Page from "../../views/data/RenewalWaveTrackerPage";
+
+const buildDateIso = new Date().toISOString();
+---
+<BaseLayout
+  title="2026–2027 Canadian Mortgage Renewal Wave & Stress Tracker"
+  description="Track Canada's 2026–2027 mortgage renewal wave by borrower cohort. Compare 2021–2022 pandemic fixed shocks vs. 2023–2024 3-year fixed payment relief using live rates."
+  keywords="Canadian mortgage renewal wave 2026 2027, mortgage renewal stress tracker Canada, renewal payment shock cohorts, Bank of Canada renewal wave"
+  canonical="https://latestmortgagerates.ca/mortgage-renewal-wave-tracker/"
+>
+  <Page buildDateIso={buildDateIso} client:load />
+</BaseLayout>
