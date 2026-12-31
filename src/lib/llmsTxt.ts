@@ -63,6 +63,10 @@ export function buildLlmsTxt(): string {
     link("/reports/discount-by-bank/", "Discount by bank", "How far rates self-reported by Canadian borrowers online sit below each bank's posted rate"),
     link("/blog/2026-canadian-mortgage-rates-year-in-review/", "2026 in Canadian mortgage rates", "Year-in-review of posted rates, Bank of Canada decisions, and borrower-reported medians"),
     link("/rate-data/", "Rate data", "The posted-rate file behind the tables"),
+    link("/income-needed-to-buy-a-home-canada/", "Income needed to buy a home in Canada", "Live OSFI B-20 qualifying household income across 15 Canadian cities"),
+    link("/mortgage-market-drivers/", "Canadian mortgage market drivers", "Bank of Canada policy rate, 5-year GoC bond yield trend, and fixed spreads"),
+    link("/mortgage-renewal-wave-tracker/", "2026–2027 renewal wave tracker", "Cohort-by-cohort renewal payment shock vs. relief across Canadian borrowers"),
+    link("/press/", "Press and open data briefs", "Live headline benchmarks, citations, and open Canadian mortgage datasets"),
     link("/methodology/", "Methodology", "How posted rates and borrower-reported rates are compiled"),
     link("/trends/", "Rate trends", "Posted-rate history from the daily scrape"),
     link(

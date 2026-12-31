@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Page from "../../views/data/MarketDriversPage";
+
+const buildDateIso = new Date().toISOString();
+---
+<BaseLayout
+  title="Canadian Mortgage Market Drivers | BoC Rate & 5-Yr Bond Yields"
+  description="Track the live Bank of Canada overnight policy rate, 5-year Government of Canada bond yield trend, lender fixed-to-bond spreads, and the 2027 BoC decision calendar."
+  keywords="Canadian mortgage market drivers, Canada 5 year bond yield mortgage rates, Bank of Canada rate schedule 2027, fixed mortgage spread over bond yield"
+  canonical="https://latestmortgagerates.ca/mortgage-market-drivers/"
+>
+  <Page buildDateIso={buildDateIso} client:idle />
+</BaseLayout>
