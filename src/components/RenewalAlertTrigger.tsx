@@ -18,7 +18,13 @@ const MONTHS = [
   { value: 12, label: "December" },
 ];
 
-export default function RenewalAlertTrigger({ className = "" }: { className?: string }) {
+export default function RenewalAlertTrigger({
+  className = "",
+  onDownload,
+}: {
+  className?: string;
+  onDownload?: (meta: { renewalYear: number; renewalMonth: number; targetRate: string }) => void;
+}) {
   const [month, setMonth] = useState(6);
   const [year, setYear] = useState(2027);
   const [targetRate, setTargetRate] = useState("4.25");
@@ -39,6 +45,7 @@ export default function RenewalAlertTrigger({ className = "" }: { className?: st
     link.download = `mortgage-renewal-120day-reminder-${year}-${String(month).padStart(2, "0")}.ics`;
     link.click();
     URL.revokeObjectURL(url);
+    onDownload?.({ renewalYear: year, renewalMonth: month, targetRate });
     setDownloaded(true);
     window.setTimeout(() => setDownloaded(false), 3000);
   };
