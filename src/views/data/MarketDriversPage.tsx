@@ -300,6 +300,11 @@ export default function MarketDriversPage({ buildDateIso }: { buildDateIso: stri
                     </a>
                   </li>
                   <li>
+                    <a href="/housing-market-forecast-2027/" className="text-teal-700 font-medium hover:underline">
+                      → 2027 Canadian Housing Price Forecast
+                    </a>
+                  </li>
+                  <li>
                     <a href="/income-needed-to-buy-a-home-canada/" className="text-teal-700 font-medium hover:underline">
                       → Income Needed to Buy a Home (By City)
                     </a>

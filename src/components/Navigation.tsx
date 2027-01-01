@@ -64,6 +64,7 @@ const MENUS: NavMenu[] = [
       { href: "/rates/quebec/", label: "Quebec rates" },
       { href: "/income-needed-to-buy-a-home-canada/", label: "Income needed by city" },
       { href: "/mortgage-market-drivers/", label: "Market drivers (BoC & bonds)" },
+      { href: "/housing-market-forecast-2027/", label: "Housing forecast 2027" },
       { href: "/mortgage-renewal-wave-tracker/", label: "Renewal wave tracker" },
     ],
   },
@@ -198,6 +199,7 @@ function sectionFromPath(path: string): string | null {
     path.startsWith("/mortgage-break-costs") ||
     path.startsWith("/rate-changes") ||
     path.startsWith("/mortgage-rate-forecast") ||
+    path.startsWith("/housing-market-forecast") ||
     path.startsWith("/income-needed-to-buy-a-home-canada") ||
     path.startsWith("/mortgage-market-drivers") ||
     path.startsWith("/mortgage-renewal-wave-tracker") ||

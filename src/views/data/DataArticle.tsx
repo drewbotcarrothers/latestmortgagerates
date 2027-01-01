@@ -12,6 +12,7 @@ export default function DataArticle({
   children,
   badge,
   breadcrumb,
+  showFooter = true,
 }: {
   title: string;
   lead: string;
@@ -21,6 +22,8 @@ export default function DataArticle({
   badge?: string;
   /** Override when this page is the hub itself. */
   breadcrumb?: { name: string; url?: string }[];
+  /** Set false when the page shell renders the footer after a slot below the article. */
+  showFooter?: boolean;
 }) {
   const crumbs = breadcrumb ?? [
     { name: "Home", url: "/" },
@@ -56,7 +59,7 @@ export default function DataArticle({
           <div className="mt-8 space-y-10 text-slate-700 leading-relaxed">{children}</div>
           <DataLinks current={currentPath} />
         </article>
-        <Footer />
+        {showFooter ? <Footer /> : null}
       </main>
     </>
   );

@@ -52,6 +52,11 @@ export const DATA_LINKS: DataLink[] = [
     description: "Published bank forecasts for the policy rate and 5-year yields",
   },
   {
+    href: "/housing-market-forecast-2027/",
+    title: "Housing price forecast 2027",
+    description: "Scorecard of whether Canadian home prices are more likely to rise or fall in 2027",
+  },
+  {
     href: "/reports/discount-by-bank/",
     title: "Discount below posted, by bank",
     description: "Median points below each lender's own posted rate, when N is at least 10",

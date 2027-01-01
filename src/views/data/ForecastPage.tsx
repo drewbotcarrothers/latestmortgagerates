@@ -131,6 +131,11 @@ export default function ForecastPage({
           It does not state how large those increases are, so this page does not turn that sentence into a policy-rate number.
           CIBC's end-2027 figures are from the June 24, 2026 forecast update, which is older than the October tables from the other banks.
         </p>
+        <p className="mt-3">
+          Rate forecasts are one input to home prices. The{" "}
+          <a href="/housing-market-forecast-2027/" className="text-teal-700 hover:underline">2027 housing price forecast scorecard</a>
+          {" "}weighs rates alongside population, supply, renewals and the published city forecasts.
+        </p>
       </section>
     </DataArticle>
   );
