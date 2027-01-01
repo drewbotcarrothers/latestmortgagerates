@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-31T18:19:12Z",
+  "last_updated": "2027-01-01T12:29:17Z",
   "total_rates": 279,
   "total_lenders": 24,
   "live_rates": 271,
@@ -39,203 +39,203 @@
       "lender": "rbc",
       "success": true,
       "rates_found": 11,
-      "duration": 0.23907899856567383,
+      "duration": 0.28938794136047363,
       "error": null
     },
     {
       "lender": "td",
       "success": true,
       "rates_found": 24,
-      "duration": 0.5754978656768799,
+      "duration": 0.4075021743774414,
       "error": null
     },
     {
       "lender": "bmo",
       "success": true,
       "rates_found": 10,
-      "duration": 1.1668331623077393,
+      "duration": 0.705284833908081,
       "error": null
     },
     {
       "lender": "scotiabank",
       "success": true,
       "rates_found": 8,
-      "duration": 0.39232587814331055,
+      "duration": 0.3903501033782959,
       "error": null
     },
     {
       "lender": "cibc",
       "success": true,
       "rates_found": 11,
-      "duration": 0.9676380157470703,
+      "duration": 0.7816460132598877,
       "error": null
     },
     {
       "lender": "nationalbank",
       "success": true,
       "rates_found": 3,
-      "duration": 4.313320159912109,
+      "duration": 3.3174469470977783,
       "error": null
     },
     {
       "lender": "nesto",
       "success": true,
       "rates_found": 4,
-      "duration": 2.829481840133667,
+      "duration": 2.877857208251953,
       "error": null
     },
     {
       "lender": "tangerine",
       "success": true,
       "rates_found": 16,
-      "duration": 4.481957912445068,
+      "duration": 3.199474811553955,
       "error": null
     },
     {
       "lender": "eqbank",
       "success": true,
       "rates_found": 0,
-      "duration": 0.12633705139160156,
+      "duration": 0.1085362434387207,
       "error": "skipped: EQ Bank no longer publishes direct mortgage rates"
     },
     {
       "lender": "simplii",
       "success": true,
       "rates_found": 5,
-      "duration": 0.6477420330047607,
+      "duration": 0.8881509304046631,
       "error": null
     },
     {
       "lender": "alterna",
       "success": true,
       "rates_found": 16,
-      "duration": 0.34459805488586426,
+      "duration": 0.3070230484008789,
       "error": null
     },
     {
       "lender": "wealthsimple",
       "success": true,
       "rates_found": 2,
-      "duration": 3.6532130241394043,
+      "duration": 3.6030259132385254,
       "error": null
     },
     {
       "lender": "meridian",
       "success": true,
       "rates_found": 8,
-      "duration": 3.266169786453247,
+      "duration": 3.136040210723877,
       "error": null
     },
     {
       "lender": "desjardins",
       "success": true,
       "rates_found": 19,
-      "duration": 0.47879910469055176,
+      "duration": 1.3081448078155518,
       "error": null
     },
     {
       "lender": "vancity",
       "success": true,
       "rates_found": 3,
-      "duration": 0.4699060916900635,
+      "duration": 0.7794151306152344,
       "error": null
     },
     {
       "lender": "coastcapital",
       "success": true,
       "rates_found": 4,
-      "duration": 0.5034599304199219,
+      "duration": 0.8025999069213867,
       "error": null
     },
     {
       "lender": "atb",
       "success": true,
       "rates_found": 26,
-      "duration": 0.32021284103393555,
+      "duration": 0.36424708366394043,
       "error": null
     },
     {
       "lender": "firstnational",
       "success": true,
       "rates_found": 28,
-      "duration": 3.998835802078247,
+      "duration": 4.147732973098755,
       "error": null
     },
     {
       "lender": "mcap",
       "success": true,
       "rates_found": 0,
-      "duration": 0.09026980400085449,
+      "duration": 0.09212303161621094,
       "error": "skipped: MCAP does not publish public consumer mortgage rates"
     },
     {
       "lender": "laurentian",
       "success": false,
       "rates_found": 0,
-      "duration": 4.467417001724243,
+      "duration": 4.510458946228027,
       "error": "Scraper returned no rates; previous rows will be kept"
     },
     {
       "lender": "manulife",
       "success": true,
       "rates_found": 11,
-      "duration": 0.5572490692138672,
+      "duration": 0.7753870487213135,
       "error": null
     },
     {
       "lender": "rfa",
       "success": true,
       "rates_found": 14,
-      "duration": 0.9113383293151855,
+      "duration": 1.7421419620513916,
       "error": null
     },
     {
       "lender": "cmls",
       "success": true,
       "rates_found": 16,
-      "duration": 0.3840160369873047,
+      "duration": 0.31310391426086426,
       "error": null
     },
     {
       "lender": "butlermortgage",
       "success": true,
       "rates_found": 9,
-      "duration": 0.24520611763000488,
+      "duration": 0.21439099311828613,
       "error": null
     },
     {
       "lender": "streetcapital",
       "success": true,
       "rates_found": 0,
-      "duration": 0.09620475769042969,
+      "duration": 0.08866715431213379,
       "error": "skipped: Street Capital no longer publishes rates"
     },
     {
       "lender": "centum",
       "success": true,
       "rates_found": 0,
-      "duration": 0.0977022647857666,
+      "duration": 0.08747386932373047,
       "error": "skipped: Centum is a brokerage, not a direct lender"
     },
     {
       "lender": "truenorth",
       "success": true,
       "rates_found": 16,
-      "duration": 5.8476722240448,
+      "duration": 5.883855104446411,
       "error": null
     },
     {
       "lender": "equitable",
       "success": true,
       "rates_found": 5,
-      "duration": 0.5706140995025635,
+      "duration": 0.8317902088165283,
       "error": null
     },
     {
       "lender": "hometrust",
       "success": true,
       "rates_found": 10,
-      "duration": 0.3893249034881592,
+      "duration": 0.45086169242858887,
       "error": null
     }
   ]
