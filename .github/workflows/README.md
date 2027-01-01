@@ -27,7 +27,7 @@ This directory contains all GitHub Actions workflows for the LatestMortgageRates
 **Jobs**:
 1. **Lint & Type Check**: Runs ESLint and TypeScript checks
 2. **Build**: Builds the Astro static site and uploads artifacts
-3. **Deploy**: Deploys to Hostinger via FTP (only on push to master), then notifies IndexNow
+3. **Deploy**: Deploys to Hostinger via explicit FTPS (only on push to master), then notifies IndexNow
 
 **IndexNow** (`scripts/indexnow.mjs`): After the FTP upload succeeds on `master`, the deploy job POSTs URLs to `https://api.indexnow.org/indexnow`. The JSON body is `host` (`latestmortgagerates.ca`), `key`, `keyLocation`, and `urlList`. The public key file is `public/f0956c5fe15867d30a585c942ef7d5be.txt` (the file name and the file body are the same 32-character hex key). Astro copies it to the site root, so the live key URL is `https://latestmortgagerates.ca/f0956c5fe15867d30a585c942ef7d5be.txt`.
 
@@ -56,13 +56,13 @@ By default the script submits every URL in the built sitemap (`dist/sitemap-inde
 1. **Scrape**: Runs Python/Playwright scraper for 25+ lenders
 2. **Commit**: Commits rate changes to repository
 3. **Build**: Rebuilds the application with new data
-4. **Deploy**: Deploys updated site to Hostinger via FTP
+4. **Deploy**: Deploys updated site to Hostinger via explicit FTPS
 
 **Features**:
 - Homebrew Python 3.11 + Node 22 (does **not** use `actions/setup-python` / `setup-node`; those need `/Users/runner/hostedtoolcache` on macOS — see `RUNNER.md`)
 - Playwright Chromium + WebKit via `python -m playwright install chromium` / `webkit` (no Linux apt/`install-deps`). WebKit is the Safari-like fallback for BMO.
 - Optional proxy secrets as fallback only; home IP is the primary BMO path
-- Hostinger FTP deploy and git commit of `data/` are unchanged
+- Hostinger explicit FTPS deploy and git commit of `data/` are unchanged
 
 ---
 
@@ -110,7 +110,7 @@ See **`SOCIAL.md`** for copy rules, Facebook Page secrets, dry-run, and how to d
 Required secrets (set in GitHub Settings > Secrets and variables > Actions):
 
 ### Deployment
-- `SFTP_HOST` - Hostinger FTP server
+- `SFTP_HOST` - Hostinger FTP server (same secret; deploys use explicit FTPS on port 21)
 - `SFTP_USERNAME` - FTP username
 - `SFTP_PASSWORD` - FTP password
 
@@ -175,10 +175,12 @@ Add these badges to your main README.md:
 
 ### Common Issues
 
-**FTP Deployment Fails**
+**FTPS Deployment Fails**
 - Check secrets are set correctly in GitHub
-- Verify FTP credentials work with FileZilla
+- Verify credentials work with FileZilla using **Require explicit FTP over TLS** on port 21
 - Check server path is correct
+- Keep `protocol: ftps` and `security: loose` (the FTP certificate is `*.hstgr.io`)
+- Plain `protocol: ftp` stops working on Hostinger on 6 January 2027
 
 **FTPError: 550 api/version/index.html: Not a directory**
 - Hostinger has a Next.js leftover **file** `api/version` and (after the failed Astro FTP) a **directory** `api/rates/`. Emit `api/version.json` + file `api/version`, and `api/rates.json` + `api/rates/index.html`. Never emit `api/version/index.html` or a file named `api/rates`. See `scripts/verify-static-api.mjs`.

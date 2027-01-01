@@ -183,14 +183,17 @@ jobs:
           cp data/metadata.json dist/
           cat dist/build-info.txt
 
-      # Step 5: Deploy to Hostinger via FTP (retry only if attempt 1 fails).
-      # Attempt 1 uses continue-on-error so a transient FTP blip can be retried;
+      # Step 5: Deploy to Hostinger via explicit FTPS (retry only if attempt 1 fails).
+      # Hostinger requires FTP over TLS from 6 Jan 2027. protocol ftps is AUTH TLS
+      # on port 21. Do not use ftp, ftps-legacy, or sftp. Keep security: loose
+      # because the FTP certificate is *.hstgr.io, not the site hostname.
+      # Attempt 1 uses continue-on-error so a transient FTPS blip can be retried;
       # GitHub still marks that step with a check. The wait + attempt 2 steps
       # are skipped when attempt 1 succeeds (outcome == success).
       # Do not enable dangerous-clean-slate — it would wipe public_html extras
-      # (PHP, Hostinger files). API JSON is emitted as flat files so FTP can
+      # (PHP, Hostinger files). API JSON is emitted as flat files so FTPS can
       # overwrite Next.js leftover file api/version and update api/rates/.
-      - name: Deploy to Hostinger (FTP - Attempt 1)
+      - name: Deploy to Hostinger (FTPS - Attempt 1)
         id: deploy1
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -198,26 +201,27 @@ jobs:
           username: ${{ secrets.SFTP_USERNAME }}
           password: ${{ secrets.SFTP_PASSWORD }}
           port: 21
-          protocol: ftp
+          protocol: ftps
+          security: loose
           local-dir: ./dist/
           server-dir: ./
           timeout: 120000
         continue-on-error: true
 
-      - name: FTP attempt 1 status
+      - name: FTPS attempt 1 status
         run: |
-          echo "FTP attempt 1 outcome: ${{ steps.deploy1.outcome }}"
+          echo "FTPS attempt 1 outcome: ${{ steps.deploy1.outcome }}"
           if [ "${{ steps.deploy1.outcome }}" = "success" ]; then
-            echo "FTP succeeded; skipping retry."
+            echo "FTPS succeeded; skipping retry."
           else
-            echo "FTP attempt 1 failed; waiting 2 minutes before retry."
+            echo "FTPS attempt 1 failed; waiting 2 minutes before retry."
           fi
 
       - name: Wait 2 minutes before retry
         if: steps.deploy1.outcome == 'failure'
         run: sleep 120
 
-      - name: Deploy to Hostinger (FTP - Attempt 2)
+      - name: Deploy to Hostinger (FTPS - Attempt 2)
         if: steps.deploy1.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -225,7 +229,8 @@ jobs:
           username: ${{ secrets.SFTP_USERNAME }}
           password: ${{ secrets.SFTP_PASSWORD }}
           port: 21
-          protocol: ftp
+          protocol: ftps
+          security: loose
           local-dir: ./dist/
           server-dir: ./
           timeout: 120000
