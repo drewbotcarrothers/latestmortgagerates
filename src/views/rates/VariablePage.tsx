@@ -186,8 +186,8 @@ export default function VariableRatesPage({ buildDateIso }: { buildDateIso: stri
                 answer: "A variable rate mortgage has an interest rate that fluctuates with your lender's prime rate. When the Bank of Canada changes its overnight rate, lenders adjust their prime rate, which affects your mortgage rate. Your payment typically stays the same, but the amount going to principal vs. interest changes.",
               },
               {
-                question: "Should I choose variable or fixed in 2026?",
-                answer: "Variable rates are currently competitive with fixed rates and offer potential savings if rates fall further. However, they carry risk if rates rise. Fixed rates provide payment certainty. The choice depends on your risk tolerance and financial stability.",
+                question: "Should I choose variable or fixed in 2027?",
+                answer: "Compare both the live spread between variable and fixed quotes and your tolerance for prime-rate moves. After the Bank of Canada's late-2026 hikes, variable mortgages carry upside payment or trigger-rate risk if prime moves higher again, while fixed rates lock in payment certainty for the term.",
               },
               {
                 question: "What does 'Prime - 1.05%' mean?",

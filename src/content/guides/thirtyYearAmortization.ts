@@ -15,7 +15,7 @@ import {
 export const thirtyYearAmortization: InDepthGuide = {
   slug: "30-year-amortization-canada",
   path: "/guides/30-year-amortization-canada/",
-  metaTitle: "30-Year Mortgage Amortization in Canada (2026) | Latest Mortgage Rates",
+  metaTitle: "30-Year Mortgage Amortization in Canada (2027) | Latest Mortgage Rates",
   description:
     "Who can take a 30-year insured mortgage in Canada, how it changes the payment and the stress test, what the extra interest costs, and how prepayments pull the loan back toward 25 years.",
   keywords:

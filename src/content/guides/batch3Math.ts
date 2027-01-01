@@ -247,8 +247,8 @@ const exampleShortfall = monthInterest(vrmBalance, exampleNowRate) - exampleOldP
 
 export const DECISION = {
   policy: BOC_POLICY_RATE,
-  bankRate: 2.75,
-  depositRate: 2.45,
+  bankRate: Number((BOC_POLICY_RATE + 0.25).toFixed(2)),
+  depositRate: Number((BOC_POLICY_RATE - 0.05).toFixed(2)),
   prime: PRIME_RATE,
   spread: PRIME_SPREAD,
   balance: vrmBalance,
@@ -272,14 +272,14 @@ export const DECISION = {
   exampleNowRate,
   exampleShortfall,
   dates: [
-    ["January 28", "Announcement and Monetary Policy Report"],
-    ["March 18", "Announcement"],
-    ["April 29", "Announcement and Monetary Policy Report"],
-    ["June 10", "Announcement"],
-    ["July 15", "Announcement and Monetary Policy Report"],
-    ["September 2", "Announcement"],
-    ["October 28", "Announcement and Monetary Policy Report"],
-    ["December 9", "Announcement"],
+    ["January 27, 2027", "Announcement and Monetary Policy Report"],
+    ["March 3, 2027", "Announcement"],
+    ["April 28, 2027", "Announcement and Monetary Policy Report"],
+    ["June 2, 2027", "Announcement"],
+    ["July 21, 2027", "Announcement and Monetary Policy Report"],
+    ["September 8, 2027", "Announcement"],
+    ["October 27, 2027", "Announcement and Monetary Policy Report"],
+    ["December 8, 2027", "Announcement"],
   ] as [string, string][],
 };
 

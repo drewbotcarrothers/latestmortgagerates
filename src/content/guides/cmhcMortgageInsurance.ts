@@ -19,9 +19,9 @@ import {
 export const cmhcMortgageInsurance: InDepthGuide = {
   slug: "cmhc-mortgage-insurance-canada",
   path: "/guides/cmhc-mortgage-insurance-canada/",
-  metaTitle: "CMHC Mortgage Insurance in Canada (2026) | Latest Mortgage Rates",
+  metaTitle: "CMHC Mortgage Insurance in Canada (2027) | Latest Mortgage Rates",
   description:
-    "How Canadian mortgage default insurance works in 2026: premium tiers, the 5% and 10% down-payment rules, the under-$1.5 million price cap, provincial tax, and insured versus insurable rates.",
+    "How Canadian mortgage default insurance works in 2027: premium tiers, the 5% and 10% down-payment rules, the under-$1.5 million price cap, provincial tax, and insured versus insurable rates.",
   keywords:
     "CMHC mortgage insurance Canada, default insurance premium, minimum down payment, insured mortgage cap 1.5 million, insurable vs uninsured",
   cardTitle: "CMHC mortgage insurance",

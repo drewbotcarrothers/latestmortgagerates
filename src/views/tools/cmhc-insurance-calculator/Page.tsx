@@ -106,7 +106,7 @@ export default function CMHCCalculatorPage() {
               },
               {
                 question: "Is CMHC insurance tax deductible?",
-                answer: "The premium itself is not a personal tax deduction on a home you live in. Ontario (8% retail sales tax), Quebec (9% tax on insurance premiums, rising to 9.975% for premiums paid after December 31, 2026), and Saskatchewan (6% PST) tax the premium. CMHC says that provincial tax cannot be added to the loan. The calculator does not include it.",
+                answer: "The premium itself is not a personal tax deduction on a home you live in. Ontario (8% retail sales tax), Quebec (9.975% tax on insurance premiums effective January 1, 2027, up from 9%), and Saskatchewan (6% PST) tax the premium. CMHC says that provincial tax cannot be added to the loan. The calculator does not include it.",
               },
               ...cmhcInsuranceFaqs(),
             ]}

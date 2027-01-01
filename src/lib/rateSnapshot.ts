@@ -76,7 +76,7 @@ function lowestOf(rows: PublishedRate[]): LowestRate | null {
     rate,
     label: formatPosted(rate),
     lenders,
-    mortgageType: tied[0].mortgage_type,
+    mortgageType: tied[0].mortgage_type ?? "uninsured",
   };
 }
 

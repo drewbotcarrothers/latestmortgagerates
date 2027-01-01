@@ -16,9 +16,9 @@ import {
 export const renewalVsRefinance: InDepthGuide = {
   slug: "mortgage-renewal-vs-refinance-vs-heloc",
   path: "/guides/mortgage-renewal-vs-refinance-vs-heloc/",
-  metaTitle: "Mortgage Renewal vs Refinance vs HELOC (2026) | Latest Mortgage Rates",
+  metaTitle: "Mortgage Renewal vs Refinance vs HELOC (2027) | Latest Mortgage Rates",
   description:
-    "How a Canadian mortgage renewal, a refinance, and a HELOC differ in 2026: the 80% limit, the 65% revolving cap, penalties, the stress test, and a worked decision on one house.",
+    "How a Canadian mortgage renewal, a refinance, and a HELOC differ in 2027: the 80% limit, the 65% revolving cap, penalties, the stress test, and a worked decision on one house.",
   keywords:
     "mortgage renewal vs refinance Canada, HELOC 65 percent limit, refinance 80 percent LTV, straight switch stress test, refinance penalty",
   cardTitle: "Renewal, refinance, or HELOC",

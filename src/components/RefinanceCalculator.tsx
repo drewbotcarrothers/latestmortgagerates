@@ -2,6 +2,18 @@
 
 import { useState, useMemo } from "react";
 import { calculateRefinance } from "../lib/mortgageMath";
+import { publishedRates } from "../lib/publishedRates";
+import { formatLongDate, latestScrapeDate } from "../lib/dataFormat";
+
+const LIVE_FIVE_YEAR_FIXED = publishedRates
+  .filter((row) => row.term_months === 60 && row.rate_type === "fixed")
+  .reduce<number | null>((min, row) => (min === null || row.rate < min ? row.rate : min), null);
+
+const LIVE_FIVE_YEAR_VARIABLE = publishedRates
+  .filter((row) => row.term_months === 60 && row.rate_type === "variable")
+  .reduce<number | null>((min, row) => (min === null || row.rate < min ? row.rate : min), null);
+
+const LIVE_RATES_AS_OF = latestScrapeDate(publishedRates);
 
 interface RefinanceParams {
   currentBalance: number;
@@ -242,19 +254,25 @@ export default function RefinanceCalculator() {
           
           {/* Quick Summary */}
           <div className="bg-emerald-50 rounded-xl p-4 border border-emerald-200">
-            <h4 className="font-semibold text-emerald-900 mb-3">Current Best Rates</h4>
+            <h4 className="font-semibold text-emerald-900 mb-3">Lowest Posted 5-Year Rates</h4>
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
                 <span className="text-emerald-700">5-Year Fixed</span>
-                <span className="font-bold text-emerald-900">~3.64%</span>
+                <span className="font-bold text-emerald-900">
+                  {LIVE_FIVE_YEAR_FIXED != null ? `${LIVE_FIVE_YEAR_FIXED.toFixed(2)}%` : "—"}
+                </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-emerald-700">5-Year Variable</span>
-                <span className="font-bold text-emerald-900">~3.40%</span>
+                <span className="font-bold text-emerald-900">
+                  {LIVE_FIVE_YEAR_VARIABLE != null ? `${LIVE_FIVE_YEAR_VARIABLE.toFixed(2)}%` : "—"}
+                </span>
               </div>
             </div>
-            <p className="text-xs text-emerald-600 mt-3">
-              Rates as of March 2026. Check current rates for accurate calculations.
+            <p className="text-xs text-emerald-700 mt-3">
+              {LIVE_RATES_AS_OF
+                ? `Lowest advertised rates in our ${formatLongDate(LIVE_RATES_AS_OF)} rate file. Refinances are uninsured — compare uninsured quotes for exact pricing.`
+                : "Lowest advertised rates in our live rate file. Refinances are uninsured — compare uninsured quotes for exact pricing."}
             </p>
           </div>
         </div>

@@ -19,7 +19,7 @@ const pageHistory = {
   citation: rateHistoryCitation(history.asOf),
 };
 const lead = rateHistoryLead(pageHistory);
-const firstSnapshot = history.rows.find((row) => row.lowest_snapshot_date)?.lowest_snapshot_date ?? history.asOf;
+const firstSnapshot = history.rows.find((row: { lowest_snapshot_date?: string | null }) => row.lowest_snapshot_date)?.lowest_snapshot_date ?? history.asOf;
 const dataset = datasetJsonLd({
   name: "Canadian mortgage rate history (weekly)",
   description: lead,

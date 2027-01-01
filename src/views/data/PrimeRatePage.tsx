@@ -95,7 +95,7 @@ export default function PrimeRatePage({ policy }: { policy: PolicySeries }) {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold text-slate-900">Bank of Canada policy rate, 2022 to 2026</h2>
+        <h2 className="text-2xl font-bold text-slate-900">Bank of Canada policy rate, 2022 to 2027</h2>
         <p className="mt-3">
           The chart and table are Bank of Canada Valet series {policy.series}, the target for the overnight rate.
           Each row is the first date the series prints a new target, except the opening row, which is the rate already in force at the start of the window.

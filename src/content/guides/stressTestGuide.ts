@@ -21,16 +21,16 @@ function caseParagraphs(): string[] {
 export const stressTestGuide: InDepthGuide = {
   slug: "mortgage-stress-test",
   path: "/guides/mortgage-stress-test/",
-  metaTitle: "Mortgage Stress Test 2026: Qualifying Rate, GDS and TDS",
+  metaTitle: "Mortgage Stress Test 2027: Qualifying Rate, GDS and TDS",
   description:
-    "How Canada's mortgage stress test works in 2026: the minimum qualifying rate, GDS and TDS, worked examples at three incomes, and the renewals and switches that skip it.",
+    "How Canada's mortgage stress test works in 2027: the minimum qualifying rate, GDS and TDS, worked examples at three incomes, and the renewals and switches that skip it.",
   keywords:
     "mortgage stress test Canada, minimum qualifying rate, GDS TDS, OSFI B-20, insured mortgage stress test",
   cardTitle: "Mortgage stress test, explained",
   cardDescription:
     "The qualifying rate, the 39% and 44% debt ratios, worked files at three incomes, and the renewals that do not re-run the test.",
   h1: "The mortgage stress test, explained",
-  dek: "You pay the contract rate. The lender qualifies you at a higher one, then checks whether housing costs and other debts fit your gross income. Here is the 2026 version of that test, with the dollars written out.",
+  dek: "You pay the contract rate. The lender qualifies you at a higher one, then checks whether housing costs and other debts fit your gross income. Here is the 2027 version of that test, with the dollars written out.",
   sourcesLine:
     "Sources: OSFI, FCAC, CMHC, the Department of Finance, the CRA, and the Income Tax Act. Lender ratio caps on an uninsured file can differ.",
   reviewedIso: GUIDE_REVIEWED_ISO,

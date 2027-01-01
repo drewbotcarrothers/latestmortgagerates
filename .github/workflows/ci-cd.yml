@@ -40,7 +40,6 @@ jobs:
 
       - name: Astro check
         run: npm run check --if-present
-        continue-on-error: true
 
   build:
     name: Build

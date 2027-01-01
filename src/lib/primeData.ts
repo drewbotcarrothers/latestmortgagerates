@@ -32,7 +32,22 @@ export const BIG6 = [
   { slug: "nationalbank", name: "National Bank" },
 ] as const;
 
-export const primeAnnouncements = announcementsFile;
+export interface BocAnnouncement {
+  date: string;
+  monetaryPolicyReport: boolean;
+}
+
+export interface BocAnnouncementsFile {
+  source: string;
+  sourceTitle: string;
+  keyRatePage: string;
+  announcementTime: string;
+  mprNote: string;
+  remaining2026: readonly BocAnnouncement[];
+  year2027: readonly BocAnnouncement[];
+}
+
+export const primeAnnouncements: BocAnnouncementsFile = announcementsFile;
 
 export function scrapedPrimes(rows: readonly PrimeRateRow[]): ScrapedPrime[] {
   const found = new Map<string, ScrapedPrime>();
