@@ -121,7 +121,7 @@ export default function StressTestPage({ children }: { children?: React.ReactNod
 
         <div className="max-w-7xl mx-auto px-4 pt-8">
           <section className="bg-white rounded-xl border border-slate-200 p-6 md:p-8">
-            <h2 className="text-2xl font-bold text-slate-900 mb-3">How the 2026 stress test works</h2>
+            <h2 className="text-2xl font-bold text-slate-900 mb-3">How the 2027 stress test works</h2>
             <p className="text-slate-600 mb-3 leading-relaxed">
               You still pay the contract rate. OSFI, the federal banking regulator, requires federally regulated lenders to qualify an uninsured mortgage at a higher rate, then check that payment against gross debt service and total debt service. The form below does that arithmetic. It is not a credit decision.
             </p>
@@ -261,7 +261,7 @@ export default function StressTestPage({ children }: { children?: React.ReactNod
                 <h2 className="text-2xl font-bold text-slate-900 mb-4">The same mortgage at three incomes</h2>
                 <p className="text-slate-600 mb-4">
                   Mortgage {STRESS.mortgage.toLocaleString("en-CA", { style: "currency", currency: "CAD", maximumFractionDigits: 0 })}, {STRESS.years} years, contract rate {STRESS.contract.toFixed(2)}% (the rounded borrower-reported 5-year fixed median, not a lender quote). The qualifying rate is {STRESS.qualifying.toFixed(2)}%, the greater of that contract plus 2 points and the {STRESS.floor.toFixed(2)}% floor. Property tax is $350 a month, heat is $150, and other debts are $450. No condo fee is included. The 39% and 44% ceilings are CMHC’s insured caps. OSFI does not publish them as a universal uninsured limit. Read the{" "}
-                  <a href="/guides/mortgage-stress-test/" className="text-teal-700 font-medium hover:underline">Mortgage Stress Test 2026 guide</a>{" "}
+                  <a href="/guides/mortgage-stress-test/" className="text-teal-700 font-medium hover:underline">Mortgage Stress Test 2027 guide</a>{" "}
                   for the straight-switch exemption and the same three incomes in prose.
                 </p>
                 <div className="overflow-x-auto">

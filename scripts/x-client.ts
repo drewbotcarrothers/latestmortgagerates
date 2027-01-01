@@ -314,8 +314,18 @@ function runGhSecretSet(name: string, value: string, pat: string, repo: string):
   });
 }
 
+interface LibsodiumWrappers {
+  ready: Promise<void>;
+  base64_variants: { ORIGINAL: number };
+  from_base64(input: string, variant?: number): Uint8Array;
+  from_string(input: string): Uint8Array;
+  crypto_box_seal(message: Uint8Array, publicKey: Uint8Array): Uint8Array;
+  to_base64(input: Uint8Array, variant?: number): string;
+}
+
 async function encryptGithubSecret(publicKeyB64: string, secret: string): Promise<string> {
-  const sodium = await import("libsodium-wrappers");
+  const moduleName = "libsodium-wrappers";
+  const sodium = (await import(moduleName)) as LibsodiumWrappers;
   await sodium.ready;
   const key = sodium.from_base64(publicKeyB64, sodium.base64_variants.ORIGINAL);
   const sealed = sodium.crypto_box_seal(sodium.from_string(secret), key);

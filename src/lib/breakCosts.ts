@@ -146,7 +146,7 @@ export function buildBreakExamples(rows: readonly RateRow[]): BreakExample[] {
       comparisonRate: null,
       ird: null,
       threeMonth: contractRate == null ? null : Math.round(threeMonthInterestOnBalance(BREAK_BALANCE, contractRate)),
-      penalty: null,
+      penalty: null as number | null,
       binding: null as BreakExample["binding"],
       complete: false,
       reason: "",
@@ -187,7 +187,7 @@ export function buildBreakExamples(rows: readonly RateRow[]): BreakExample[] {
 }
 
 export function breakFileDate(rows: readonly RateRow[]): string | null {
-  const slugs = new Set(BIG5_BREAK.map((bank) => bank.slug));
+  const slugs = new Set<string>(BIG5_BREAK.map((bank) => bank.slug));
   return latestScrapeDate(rows.filter((row) => row.lender_slug && slugs.has(row.lender_slug)));
 }
 

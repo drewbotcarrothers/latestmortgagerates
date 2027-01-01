@@ -98,22 +98,22 @@ export default function Home() {
     if (change.filter_type === "search") {
       window.clearTimeout(searchTimer.current);
       searchTimer.current = window.setTimeout(() => {
-        trackEvent("filter_change", change);
+        trackEvent("filter_change", { ...change });
       }, 400);
     } else {
-      trackEvent("filter_change", change);
+      trackEvent("filter_change", { ...change });
     }
   };
 
   const trackLender = (
-    rate: { lender_name: string; term_months: number; rate_type: string; mortgage_type: string; rate: number },
+    rate: { lender_name: string; term_months: number; rate_type: string; mortgage_type?: string | null; rate: number },
     source: "hero_card" | "table",
   ) => {
     trackEvent("lender_table_click", {
       lender: rate.lender_name,
       term: termAnalyticsValue(String(rate.term_months)),
       rate_type: rate.rate_type,
-      down_payment_tier: rate.mortgage_type,
+      down_payment_tier: rate.mortgage_type ?? "unknown",
       rate: rate.rate,
       source,
     });

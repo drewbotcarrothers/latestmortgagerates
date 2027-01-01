@@ -35,8 +35,8 @@ describe("SEO refresh", () => {
     assert.match(mortgage, /Mortgage Payment Calculator Canada \| CMHC & Frequencies/);
     assert.match(mortgage, /semi-annual compounding/);
     assert.match(mortgage, /CMHC insurance/);
-    assert.match(read("src/content/guides/stressTestGuide.ts"), /Mortgage Stress Test 2026/);
-    assert.match(stressTestGuide.metaTitle, /Mortgage Stress Test 2026/);
+    assert.match(read("src/content/guides/stressTestGuide.ts"), /Mortgage Stress Test 2027/);
+    assert.match(stressTestGuide.metaTitle, /Mortgage Stress Test 2027/);
   });
 
   it("redirects the thin first-time buyer post and drops it from the blog", () => {

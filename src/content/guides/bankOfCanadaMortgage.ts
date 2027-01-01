@@ -14,21 +14,21 @@ import {
 export const bankOfCanadaMortgage: InDepthGuide = {
   slug: "bank-of-canada-rate-and-your-mortgage",
   path: "/guides/bank-of-canada-rate-and-your-mortgage/",
-  metaTitle: "Bank of Canada Rate and Your Mortgage (2026) | Latest Mortgage Rates",
+  metaTitle: "Bank of Canada Rate and Your Mortgage (2027) | Latest Mortgage Rates",
   description:
-    "How the Bank of Canada overnight rate moves prime, variable mortgages, and HELOCs, why fixed rates follow bond yields, and how to read a decision day. Includes the eight 2026 dates.",
+    "How the Bank of Canada overnight rate moves prime, variable mortgages, and HELOCs, why fixed rates follow bond yields, and how to read a decision day. Includes all eight 2027 dates.",
   keywords:
-    "Bank of Canada overnight rate mortgage, prime rate variable mortgage, trigger rate, fixed rates bond yields, 2026 rate announcement dates",
+    "Bank of Canada overnight rate mortgage, prime rate variable mortgage, trigger rate, fixed rates bond yields, 2027 rate announcement dates",
   cardTitle: "Bank of Canada rate and your mortgage",
   cardDescription:
     "Overnight rate, prime, variable versus adjustable payments, trigger rates, and why a fixed quote can move when the Bank holds.",
   h1: "The Bank of Canada rate and your mortgage",
   dek: "The overnight rate is the Bank's target for one day of lending between banks. Prime follows it. A variable or adjustable mortgage, and most HELOCs, follow prime. A new fixed rate follows the bond market, which does not wait for the announcement.",
   sourcesLine:
-    "Sources: the Bank of Canada decision of October 28, 2026, the September 2, 2026 hold, the policy-rate page, the 2026 announcement schedule, and FCAC's pages on trigger rates and HELOCs. Your contract names the prime and the payment rule.",
-  reviewedIso: "2026-11-09T17:00:00Z",
+    "Sources: the Bank of Canada policy-rate page (through the December 9, 2026 hike to 2.75%), the 2027 announcement schedule, and FCAC's pages on trigger rates and HELOCs. Your contract names the prime and the payment rule.",
+  reviewedIso: "2027-01-01T12:00:00Z",
   publishedIso: GUIDE_REVIEWED_ISO_BATCH3,
-  updatedDate: "2026-11-09",
+  updatedDate: "2027-01-01",
   howTo: {
     name: "How to read a Bank of Canada decision against your mortgage",
     description:
@@ -57,20 +57,20 @@ export const bankOfCanadaMortgage: InDepthGuide = {
       id: "overnight",
       heading: "The overnight rate is not your mortgage rate",
       paragraphs: [
-        `<a href="${SOURCES.bocOct}">On October 28, 2026</a> the Bank of Canada raised the target for the overnight rate by 25 basis points to ${pct(d.policy)}. The Bank Rate is ${pct(d.bankRate)} and the deposit rate is ${pct(d.depositRate)}. The next scheduled announcement is December 9, 2026. The next Monetary Policy Report is January 27, 2027. <a href="${SOURCES.boc}">On September 2, 2026</a> the Bank had held the target at 2.25%, with the Bank Rate at 2.50% and the deposit rate at 2.20%.`,
-        `Those three rates are how the Bank keeps the overnight market inside a corridor. The target is the middle. The Bank Rate on this decision, a quarter point higher, is what the Bank charges on overnight loans to financial institutions. The deposit rate on this decision is 2.45%. None of them is a five-year mortgage. A borrower who hears "rates are ${pct(d.policy)}" and expects a ${pct(d.policy)} mortgage is reading the wrong market. The <a href="/blog/bank-of-canada-raises-rate-october-2026/">October 2026 recap</a> is this decision in plain language. The <a href="/blog/bank-of-canada-holds-rate-september-2026/">September 2026 recap</a> is the hold before it. The <a href="/trends/">trends page</a> is what posted mortgage quotes did around those dates.`,
+        `On December 9, 2026 the Bank of Canada raised the target for the overnight rate by 25 basis points to ${pct(d.policy)}, following its <a href="${SOURCES.bocOct}">October 28, 2026</a> 25-basis-point increase to 2.50%. The Bank Rate is ${pct(d.bankRate)} and the deposit rate is ${pct(d.depositRate)}. The next scheduled announcement — accompanied by the Monetary Policy Report — is January 27, 2027.`,
+        `Those three rates are how the Bank keeps the overnight market inside a corridor. The target is the middle. The Bank Rate on this decision, a quarter point higher, is what the Bank charges on overnight loans to financial institutions. The deposit rate is ${pct(d.depositRate)}. None of them is a five-year mortgage. A borrower who hears "rates are ${pct(d.policy)}" and expects a ${pct(d.policy)} mortgage is reading the wrong market. Read our <a href="/blog/bank-of-canada-january-2027-rate-decision-preview/">January 27, 2027 rate decision preview</a>, our <a href="/blog/bank-of-canada-raises-rate-october-2026/">October 2026 recap</a>, or check the <a href="/trends/">trends page</a> for what posted mortgage quotes did around those dates.`,
         `Prime is a lender's number. Big-bank prime on this site is ${pct(d.prime)}, the policy rate plus ${pct(d.spread)}. The Bank does not publish prime, so ${pct(d.prime)} is this site's usual spread, not a lender press release. Lenders move prime, usually by the same amount as the target, and they do not have to. TD publishes a mortgage prime of its own, separate from the headline prime used here, so a discount of "prime minus 0.60" is a different rate at TD than at a bank using ${pct(d.prime)}. Read the definition in the commitment before you compare two variable specials.`,
       ],
     },
     {
       id: "dates",
-      heading: "The eight decision dates in 2026",
+      heading: "The eight decision dates in 2027",
       paragraphs: [
-        `<a href="${SOURCES.bocSchedule}">The Bank published the 2026 schedule</a> on August 6, 2025. There are eight fixed announcement dates. Four of them, January, April, July, and October, also release the Monetary Policy Report. The other four are an announcement without that report. The Bank can still move between dates. It treats that as exceptional. The schedule is the ordinary calendar. The same policy-rate page posts the 2027 dates. The first of those is January 27, 2027.`,
-        `December 9 is next. A fixed renewal follows that week's funding cost, not the overnight rate. The <a href="/guides/2026-mortgage-renewal-playbook/">renewal playbook</a> is the shopping window. The <a href="/tools/renewal-offer-checker/">renewal offer checker</a> places one offer against rates self-reported by Canadian borrowers online. It does not predict December.`,
+        `<a href="${SOURCES.bocPolicy}">The Bank of Canada policy-rate schedule</a> sets eight fixed announcement dates in 2027. Four of them — January, April, July, and October — also release the Monetary Policy Report. The other four are an announcement without that report. The Bank can still move between dates, though it treats unscheduled moves as exceptional.`,
+        `January 27, 2027 is next. A fixed renewal follows that week's Government of Canada bond yields and funding cost, not the overnight rate alone. Check our <a href="/mortgage-market-drivers/">mortgage market drivers tracker</a> for live 5-year bond yields, use the <a href="/guides/2026-mortgage-renewal-playbook/">renewal playbook</a> for your shopping window, and run your renewal letter through the <a href="/tools/renewal-offer-checker/">renewal offer checker</a>.`,
       ],
       table: {
-        caption: "Bank of Canada fixed announcement dates for 2026. Decision time is 9:45 a.m. Eastern.",
+        caption: "Bank of Canada fixed announcement dates for 2027. Decision time is 9:45 a.m. Eastern.",
         headers: ["Date", "What is published"],
         rows: d.dates,
       },
@@ -79,12 +79,13 @@ export const bankOfCanadaMortgage: InDepthGuide = {
       id: "history",
       heading: "The target at each recent announcement",
       paragraphs: [
-        `<a href="${SOURCES.bocPolicy}">The policy-rate page</a> is the source. October 28, 2026 is the first change since October 29, 2025. Valet series V39079 showed 2.50% from October 29, the day after the announcement. Bank Rate and the deposit rate are in the sources, for September 2 and October 28 only.`,
+        `<a href="${SOURCES.bocPolicy}">The policy-rate page</a> is the source. After holding at 2.25% through September 2026, the Bank raised the target twice in late 2026 — to 2.50% on October 28 and to ${pct(d.policy)} on December 9, 2026. Valet series V39079 prints each change on the business day after the announcement.`,
       ],
       table: {
         caption: "Recent overnight targets from the Bank of Canada policy-rate page.",
         headers: ["Announcement", "Target", "Change"],
         rows: [
+          ["December 9, 2026", "2.75%", "+0.25"],
           ["October 28, 2026", "2.50%", "+0.25"],
           ["September 2, 2026", "2.25%", "No change"],
           ["July 15, 2026", "2.25%", "No change"],
@@ -122,33 +123,31 @@ export const bankOfCanadaMortgage: InDepthGuide = {
       id: "fixed",
       heading: "Why fixed rates follow bonds instead",
       paragraphs: [
-        `A lender funding a five-year fixed mortgage is promising a rate for five years. The cost of that promise tracks the five-year Government of Canada bond, plus a spread for the lender's own funding, the cost of securitization or deposits, and the risk of the loan. The overnight rate can sit still while that bond yield moves. The September 2, 2026 announcement said long-term bond yields had moved up globally, including in Canada, even as the target was held. The release did not print a yield. This page will not invent one. The fact that matters for a borrower is the direction the Bank itself reported: funding costs for longer terms rose during a hold.`,
+        `A lender funding a five-year fixed mortgage is promising a rate for five years. The cost of that promise tracks the five-year Government of Canada bond, plus a spread for the lender's own funding, the cost of securitization or deposits, and the risk of the loan. The overnight rate can sit still while that bond yield moves. See our live <a href="/mortgage-market-drivers/">5-year GoC bond yield and fixed-rate spread dashboard</a> to track where lender funding costs sit before an announcement.`,
         `That is why a fixed special on the <a href="/rates/5-year-fixed/">5-year fixed</a> table can change on a Tuesday when the Bank's next meeting is weeks away, and why it can change again on the morning of a hold. Insured and uninsured specials do not have to move together. A high-ratio loan can be sold into a different funding program than an uninsured one. Check both columns on the <a href="/rates/insured/">insured</a> and <a href="/rates/uninsured/">uninsured</a> pages. The <a href="/guides/posted-vs-discounted-mortgage-rates/">posted versus discounted guide</a> explains why the posted rate, which feeds many break penalties, is a third number again.`,
-        `Variable borrowers feel the decision in prime. Fixed borrowers who are already signed feel nothing until renewal, unless they break the term. Fixed borrowers who are shopping feel the bond market immediately. If your maturity is December 9, get the fixed quote before the morning of the announcement and ask how long it is good for. The October increase will not rewind a quote that was repriced last week. The <a href="/tools/cmhc-insurance-calculator/">CMHC calculator</a> does not belong in this decision unless the mortgage you are signing is a new high-ratio purchase. A renewal of a loan that is already insured does not generate a new premium.`,
+        `Variable borrowers feel the decision in prime. Fixed borrowers who are already signed feel nothing until renewal, unless they break the term. Fixed borrowers who are shopping feel the bond market immediately. If your renewal falls near January 27, 2027, lock a written rate hold before the morning of the announcement and ask whether it includes a float-down. The <a href="/tools/cmhc-insurance-calculator/">CMHC calculator</a> does not belong in this decision unless the mortgage you are signing is a new high-ratio purchase. A renewal of a loan that is already insured does not generate a new premium.`,
       ],
     },
     {
       id: "day",
       heading: "How to read the morning of a decision",
       paragraphs: [
-        `Start with the three rates in the first paragraph of the release, and with the date of the next announcement in the information note. Then read one sentence on inflation and one on growth, because those are what the Bank says it will watch. Skip any sentence that tells you what the Bank will do on December 9. The October 28 release said there could be a need to raise the policy rate further, and that Governing Council would proceed carefully. That is not a path for your payment.`,
+        `Start with the three rates in the first paragraph of the release, and with the date of the next announcement in the information note. Then read one sentence on inflation and one on growth, because those are what the Bank says it will watch. Skip any headline that treats a forecast as a guarantee. Even when Governing Council signals caution, bond markets and lender pricing desks react to the nuance in the Monetary Policy Report.`,
         `If you have an adjustable mortgage, multiply the change in prime, once your lender announces it, by the balance and divide by 12 for a rough monthly interest change. The payment change is close to that on a long amortization and a bit different on a short one, because principal is in the payment too. The calculator is the exact figure. If you have a fixed-payment variable mortgage, ask whether the new rate is still under the trigger printed in your disclosure. If you have a fixed term with years left, the decision does not reprice you. If you are renewing or buying, open the rate tables after the lender has had a day to move prime, and open them for fixed rates without waiting.`,
         `The <a href="/guides/banks-vs-monoline-lenders-vs-credit-unions/">lender comparison</a> matters on decision day because a monoline and a bank do not post on the same clock. A credit union is not bound by OSFI's guideline the way a federal bank is, and its prime can be its own. The contract you sign still has to say which index it uses. Bring the index, the discount, the payment rule, and the trigger to the conversation. Leave the overnight rate in the press release.`,
-        `A HELOC does not wait for renewal. Interest on the amount you have drawn moves with prime, once the lender changes prime. Undrawn room does not accrue interest, so a headline overstates the bill when the limit is large and the balance is small. <a href="${SOURCES.fcacHeloc}">FCAC's HELOC page</a> describes the product. The <a href="/guides/mortgage-renewal-vs-refinance-vs-heloc/">renewal, refinance, and HELOC guide</a> is the choice between that limit and a new amortizing loan. Prime on this site is ${pct(d.prime)} after the October 28 increase. A margin of prime plus 1.00 is an example, not a posted HELOC grid, and it would price at ${pct(d.prime + 1)} on that prime. The commitment names the margin.`,
+        `A HELOC does not wait for renewal. Interest on the amount you have drawn moves with prime, once the lender changes prime. Undrawn room does not accrue interest, so a headline overstates the bill when the limit is large and the balance is small. <a href="${SOURCES.fcacHeloc}">FCAC's HELOC page</a> describes the product. The <a href="/guides/mortgage-renewal-vs-refinance-vs-heloc/">renewal, refinance, and HELOC guide</a> is the choice between that limit and a new amortizing loan. Prime on this site is ${pct(d.prime)} after the December 9, 2026 increase. A margin of prime plus 1.00 is an example, not a posted HELOC grid, and it would price at ${pct(d.prime + 1)} on that prime. The commitment names the margin.`,
       ],
     },
     {
       id: "sources",
       heading: "Sources",
       paragraphs: [
-        "The current target, the Bank Rate, the deposit rate, and the next date are the October 28, 2026 release. The September 2 figures are that earlier hold. The history table is the policy-rate page. The eight dates are the Bank's 2026 schedule. Trigger-rate duties are FCAC's. The payment arithmetic uses this site's monthly formula.",
+        "The current target, Bank Rate, deposit rate, and history table come from the Bank of Canada policy-rate page. The eight 2027 dates come from the Bank's published 2027 announcement schedule. Trigger-rate duties are FCAC's. The payment arithmetic uses this site's monthly formula.",
       ],
       listAfter: 0,
       items: [
-        `<a href="${SOURCES.bocOct}">Bank of Canada, October 28, 2026</a>. Target ${pct(d.policy)}. Bank Rate ${pct(d.bankRate)}. Deposit rate ${pct(d.depositRate)}. Next announcement December 9, 2026. Next Monetary Policy Report January 27, 2027.`,
-        `<a href="${SOURCES.boc}">Bank of Canada, September 2, 2026</a>. Target 2.25%. Bank Rate 2.50%. Deposit rate 2.20%.`,
-        `<a href="${SOURCES.bocPolicy}">Policy interest rate</a>, including the decisions in the table above and the note that a change takes effect the next day.`,
-        `<a href="${SOURCES.bocSchedule}">2026 announcement schedule</a>, published August 6, 2025.`,
+        `<a href="${SOURCES.bocPolicy}">Bank of Canada Policy Interest Rate</a>. Target ${pct(d.policy)} (effective December 10, 2026). Bank Rate ${pct(d.bankRate)}. Deposit rate ${pct(d.depositRate)}. Next announcement and Monetary Policy Report: January 27, 2027.`,
+        `<a href="${SOURCES.bocOct}">Bank of Canada, October 28, 2026</a>. Target raised to 2.50% from the September 2 hold at 2.25%.`,
         `<a href="${SOURCES.fcacTrigger}">FCAC on trigger rates</a> and <a href="${SOURCES.fcacVariableBox}">the variable-rate disclosure</a>.`,
       ],
     },
@@ -156,28 +155,25 @@ export const bankOfCanadaMortgage: InDepthGuide = {
   faqs: [
     {
       question: "Does a Bank of Canada hold freeze my variable payment?",
-      answer:
-        "A hold freezes the part of the payment that comes from prime, if the lender does not change prime on its own. The October 28, 2026 decision was not a hold. It raised the target to 2.50%. Big-bank prime on this site is 4.70%, the target plus 2.20%. The Bank of Canada does not publish that prime. A decision does not freeze a fixed-rate quote.",
+      answer: `A hold freezes the part of the payment that comes from prime, if the lender does not change prime on its own. Following the December 9, 2026 hike, the overnight target is ${pct(d.policy)} and big-bank prime on this site is ${pct(d.prime)} (target plus ${pct(d.spread)}). The Bank of Canada does not publish prime, and a hold never freezes fixed-rate quotes.`,
     },
     {
-      question: "Will my fixed mortgage rate fall if the Bank changes the overnight rate on December 9?",
+      question: "Will my fixed mortgage rate move if the Bank changes the overnight rate on January 27, 2027?",
       answer:
-        "Not by an automatic link. A five-year fixed special is priced off longer-term funding, which tracks Government of Canada bond yields. The October 28, 2026 release said advanced-economy sovereign bond yields are higher. Shop the fixed table. Do not subtract the overnight rate from your renewal letter.",
+        "Not by an automatic link. A five-year fixed special is priced off longer-term funding, which tracks 5-year Government of Canada bond yields. Bond yields often move before or even opposite to the overnight decision based on the Monetary Policy Report guidance. Shop the fixed table directly rather than subtracting the overnight rate from your renewal offer.",
     },
     {
       question: "What is a trigger rate in one sentence?",
-      answer:
-        "It is the contract rate at which your fixed payment only covers interest. Above it, unpaid interest is added to the balance. FCAC says the lender has to disclose that rate on a fixed-payment variable mortgage. The illustration on this page, about 6.24% on one RBC special, is not your trigger.",
+      answer: `It is the contract rate at which your fixed payment only covers interest. Above it, unpaid interest is added to the balance. FCAC says the lender has to disclose that rate on a fixed-payment variable mortgage. The illustration on this page (${pct(d.triggerRate)} on one RBC special) is not your personal contract trigger.`,
     },
     {
-      question: "How many times can the Bank change the overnight rate in 2026?",
+      question: "How many times can the Bank change the overnight rate in 2027?",
       answer:
-        "Eight scheduled announcements: January 28, March 18, April 29, June 10, July 15, September 2, October 28, and December 9. January, April, July, and October include the Monetary Policy Report. An unscheduled move is possible and rare. Through September 2 the target was held at 2.25%. On October 28 it was raised to 2.50%. The next date is December 9.",
+        "There are eight scheduled announcements in 2027: January 27, March 3, April 28, June 2, July 21, September 8, October 27, and December 8. January, April, July, and October also include the Monetary Policy Report. Unscheduled moves are possible but rare.",
     },
     {
       question: "Are the variable medians the same thing as prime minus a discount?",
-      answer:
-        "The 3.55% median is self-reported by Canadian borrowers online, as an effective rate, not as a discount. The RBC special used in the trigger example is prime minus 0.60, or 3.85%, from the rate file. A reported median and a lender special are not an average of each other.",
+      answer: `No. The ${REPORTED_VARIABLE} median is self-reported by Canadian borrowers online as an effective contract rate, not a prime discount. The RBC special used in the trigger example is ${pct(d.rate)} (${pct(d.prime)} prime minus ${pct(d.discount)}) from the advertised rate file. A reported median and an advertised special are separate datasets.`,
     },
   ],
 };

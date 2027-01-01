@@ -11,11 +11,11 @@ import {
 export const firstTimeBuyerPrograms: InDepthGuide = {
   slug: "first-time-home-buyer-programs-canada",
   path: "/guides/first-time-home-buyer-programs-canada/",
-  metaTitle: "First-Time Home Buyer Programs in Canada (2026) | Latest Mortgage Rates",
+  metaTitle: "First-Time Home Buyer Programs in Canada (2027) | Latest Mortgage Rates",
   description:
     "FHSA, the Home Buyers' Plan, the first-time GST/HST rebate on new homes, the home buyers' amount, 30-year insured amortizations, and land transfer tax relief by province, with the dollars worked out.",
   keywords:
-    "first-time home buyer Canada 2026, FHSA, Home Buyers Plan, GST rebate new home, land transfer tax rebate, 30-year insured mortgage",
+    "first-time home buyer Canada 2027, FHSA, Home Buyers Plan, GST rebate new home, land transfer tax rebate, 30-year insured mortgage",
   cardTitle: "First-time home buyer programs",
   cardDescription:
     "FHSA, the Home Buyers' Plan, the new-home GST/HST rebate, provincial transfer taxes, and who can still get a 30-year insured amortization.",

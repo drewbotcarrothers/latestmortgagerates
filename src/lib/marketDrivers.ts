@@ -44,10 +44,10 @@ export interface MarketDriversSnapshot {
 
 export const UPCOMING_BOC_DATES_2027 = [
   "January 27, 2027",
-  "March 10, 2027",
-  "April 14, 2027",
+  "March 3, 2027",
+  "April 28, 2027",
   "June 2, 2027",
-  "July 14, 2027",
+  "July 21, 2027",
   "September 8, 2027",
   "October 27, 2027",
   "December 8, 2027",

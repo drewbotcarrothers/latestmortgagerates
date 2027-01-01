@@ -4,6 +4,7 @@ import { november2026Report } from "../lib/november2026Report";
 import { yearInReview2026Report } from "../lib/yearInReview2026";
 import { bondYieldsBlogPost } from "../lib/bondYieldArticle";
 import { fixedVariablePost, trendPost } from "../lib/dataLedPosts";
+import { bocJan2027PreviewPost } from "../lib/bocJan2027Preview";
 
 export interface BlogPost {
   slug: string;
@@ -24,6 +25,7 @@ export interface BlogPost {
   noIndex?: boolean;
 }
 
+const bocJan2027Preview = bocJan2027PreviewPost();
 const decemberReport = december2026Report();
 const novemberReport = november2026Report();
 const octoberReport = october2026Report();
@@ -33,6 +35,21 @@ const trend = trendPost();
 const fixedVariable = fixedVariablePost();
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: bocJan2027Preview.slug,
+    title: bocJan2027Preview.title,
+    excerpt: bocJan2027Preview.excerpt,
+    content: bocJan2027Preview.content,
+    author: bocJan2027Preview.author,
+    authorTitle: bocJan2027Preview.authorTitle,
+    date: bocJan2027Preview.date,
+    updatedDate: bocJan2027Preview.updatedDate,
+    category: bocJan2027Preview.category,
+    tags: bocJan2027Preview.tags,
+    readTime: bocJan2027Preview.readTime,
+    featured: bocJan2027Preview.featured,
+    image: bocJan2027Preview.image,
+  },
   {
     slug: yearInReview.slug,
     title: yearInReview.title,

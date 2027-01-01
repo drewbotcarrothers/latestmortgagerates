@@ -34,9 +34,9 @@ const paymentGap = heldPayment - floatedPayment;
 export const rateHold: InDepthGuide = {
   slug: "mortgage-rate-hold-canada",
   path: "/guides/mortgage-rate-hold-canada/",
-  metaTitle: "Mortgage Rate Holds in Canada (2026): 120 Days and Float-Downs",
+  metaTitle: "Mortgage Rate Holds in Canada (2027): 120 Days and Float-Downs",
   description:
-    "How Canadian mortgage rate holds work in 2026: the RBC, TD, and BMO windows, when a hold is honoured, how a float-down works, and why a renewal statement is a different promise.",
+    "How Canadian mortgage rate holds work in 2027: the RBC, TD, and BMO windows, when a hold is honoured, how a float-down works, and why a renewal statement is a different promise.",
   keywords:
     "mortgage rate hold Canada, 120 day rate hold, mortgage pre-approval rate guarantee, float down mortgage rate, rate hold at renewal Canada",
   cardTitle: "Mortgage rate holds",
