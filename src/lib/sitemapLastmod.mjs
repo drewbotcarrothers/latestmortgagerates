@@ -60,6 +60,10 @@ function parseBlogDates(root, communityAsOf) {
   return dates;
 }
 
+const STATIC_PAGE_LASTMOD = new Map([
+  ["/housing-market-forecast-2027/", "2027-01-01T00:00:00.000Z"],
+]);
+
 /**
  * Resolve a truthful sitemap `lastmod` ISO string for `pathname`, or `undefined`
  * when a static/evergreen page does not have a live data timestamp.
@@ -91,6 +95,9 @@ export function createSitemapLastmodResolver(root = process.cwd()) {
     if (path === "/blog/") {
       const newest = [...blogDates.values()].sort().pop();
       return newest ?? rateLastMod;
+    }
+    if (STATIC_PAGE_LASTMOD.has(path)) {
+      return STATIC_PAGE_LASTMOD.get(path);
     }
     return undefined;
   };

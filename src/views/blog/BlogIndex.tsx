@@ -179,6 +179,18 @@ export default function BlogPage() {
             description="Use these rate hubs alongside our guides — then run the numbers with a calculator."
           />
           <div className="card-default p-6">
+            <h2 className="text-xl font-bold text-slate-900 mb-2">2027 housing forecast</h2>
+            <p className="text-slate-600 mb-4">
+              Whether Canadian home prices are more likely to rise or fall in 2027, scored across eight factors.
+            </p>
+            <a
+              href="/housing-market-forecast-2027/"
+              className="text-teal-700 font-medium hover:underline"
+            >
+              Open the 2027 housing price forecast scorecard
+            </a>
+          </div>
+          <div className="card-default p-6">
             <h2 className="text-xl font-bold text-slate-900 mb-2">Mortgage calculators</h2>
             <p className="text-slate-600 mb-4">Free tools to estimate payments, affordability, closing costs, and qualification.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">

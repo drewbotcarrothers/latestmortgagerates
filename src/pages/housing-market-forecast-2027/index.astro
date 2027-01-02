@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import YouTubeEmbed from "../../components/YouTubeEmbed.astro";
+import Footer from "../../components/Footer";
+import Page from "../../views/data/HousingForecast2027Page";
+import { articleJsonLd } from "../../lib/articleSchema";
+import {
+  HOUSING_FORECAST_DESCRIPTION,
+  HOUSING_FORECAST_MODIFIED,
+  HOUSING_FORECAST_PUBLISHED,
+  HOUSING_FORECAST_TITLE,
+  HOUSING_FORECAST_URL,
+  housingFaqJsonLd,
+} from "../../lib/housingForecast2027";
+
+// Published YouTube video.
+const YOUTUBE_VIDEO_ID = "BnerVZMXVh4";
+
+const article = articleJsonLd({
+  headline: "Will Canadian home prices go up or down in 2027?",
+  description: HOUSING_FORECAST_DESCRIPTION,
+  datePublished: HOUSING_FORECAST_PUBLISHED,
+  dateModified: HOUSING_FORECAST_MODIFIED,
+  url: HOUSING_FORECAST_URL,
+});
+const faq = housingFaqJsonLd();
+---
+
+<BaseLayout
+  title={`${HOUSING_FORECAST_TITLE} | Latest Mortgage Rates`}
+  description={HOUSING_FORECAST_DESCRIPTION}
+  canonical={HOUSING_FORECAST_URL}
+  keywords="Canadian home prices 2027, housing forecast 2027, will home prices go up, CREA forecast, condo prices 2027"
+  ogType="article"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(article)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faq)} />
+  <Page client:load videoId={YOUTUBE_VIDEO_ID} showFooter={false} />
+  {/* Published housing forecast video. */}
+  {YOUTUBE_VIDEO_ID ? (
+    <div class="mx-auto max-w-7xl px-4 pb-10">
+      <YouTubeEmbed
+        videoId={YOUTUBE_VIDEO_ID}
+        heading="Watch: We Checked the 2027 Home Price Forecasts"
+        caption="The scorecard behind this page, from Latest Mortgage Rates."
+        title="We Checked the 2027 Home Price Forecasts"
+        name="We Checked the 2027 Home Price Forecasts"
+        uploadDate="2027-01-02"
+        thumbnailUrl={`https://i.ytimg.com/vi/${YOUTUBE_VIDEO_ID}/hqdefault.jpg`}
+        description="Nationally, Canadian home prices are more likely to edge up than fall in 2027, by about 1% to 2%."
+      />
+    </div>
+  ) : null}
+  <Footer />
+</BaseLayout>

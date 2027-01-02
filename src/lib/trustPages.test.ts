@@ -107,6 +107,7 @@ describe("trust pages and search metadata", () => {
       "/rate-changes/",
       "/mortgage-break-costs/",
       "/mortgage-rate-forecast-2027/",
+      "/housing-market-forecast-2027/",
       "/reports/discount-by-bank/",
       "/rate-data/",
       "/lenders/",

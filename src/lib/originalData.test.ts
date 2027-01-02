@@ -337,6 +337,7 @@ describe("original-data copy", () => {
     walk(join(root, "src/pages/mortgage-break-costs"));
     walk(join(root, "src/pages/rate-changes"));
     walk(join(root, "src/pages/mortgage-rate-forecast-2027"));
+    walk(join(root, "src/pages/housing-market-forecast-2027"));
     walk(join(root, "src/pages/rate-data"));
     walk(join(root, "src/pages/mortgage-rate-history"));
     walk(join(root, "src/pages/embed"));
