@@ -45,7 +45,7 @@ describe("2027 housing forecast scorecard", () => {
     assert.match(page, /canonical=\{HOUSING_FORECAST_URL\}/);
     assert.match(page, /articleJsonLd/);
     assert.match(page, /housingFaqJsonLd/);
-    assert.match(page, /const YOUTUBE_VIDEO_ID = ""/);
+    assert.match(page, /const YOUTUBE_VIDEO_ID = "BnerVZMXVh4"/);
     assert.match(page, /YouTubeEmbed/);
     assert.match(view, /about \$662,000/);
     assert.match(view, /Insured \(under 20% down\)/);
