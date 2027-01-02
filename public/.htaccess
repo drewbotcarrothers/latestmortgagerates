@@ -86,3 +86,13 @@ RewriteRule ^glossary/closing-costs/?$ /tools/closing-costs-calculator/ [R=301,L
 #   POST https://reach.hostinger.com/api/v1/forms/<id>/submit
 #   POST https://reach.hostinger.com/api/v1/forms/<id>/impression (parent page; preflight OPTIONS)
 # If a CSP is added later, allow those origins on script-src, frame-src, connect-src, and img-src.
+
+# Cache policy: keep HTML, JSON rate feeds, and sitemaps fresh behind Hostinger hCDN while caching static assets.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|json|xml)$">
+    Header set Cache-Control "public, max-age=60, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(js|css|svg|png|jpg|jpeg|webp|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
