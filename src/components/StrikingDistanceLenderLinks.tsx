@@ -4,7 +4,7 @@ interface StrikingDistanceLenderLinksProps {
   heading?: string;
   intro?: string;
   className?: string;
-  variant?: "card" | "plain";
+  variant?: "card" | "plain" | "items";
 }
 
 export default function StrikingDistanceLenderLinks({
@@ -13,6 +13,20 @@ export default function StrikingDistanceLenderLinks({
   className = "",
   variant = "card",
 }: StrikingDistanceLenderLinksProps) {
+  if (variant === "items") {
+    return (
+      <>
+        {STRIKING_DISTANCE_LENDER_LINKS.map((link) => (
+          <li key={link.href}>
+            <a href={link.href} className={`text-slate-700 transition hover:text-teal-800 hover:underline ${className}`.trim()}>
+              {link.anchor}
+            </a>
+          </li>
+        ))}
+      </>
+    );
+  }
+
   if (variant === "plain") {
     return (
       <div className={className}>
