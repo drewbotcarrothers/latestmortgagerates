@@ -1,10 +1,11 @@
 "use client";
 
+import { computeMonthlyPayment, formatShortPrincipal } from "@/lib/homepageEngagement";
 import { INSURED_UNINSURED_EXPLANATION, mortgageTypeShortLabel } from "@/lib/mortgageTypeCopy";
-import { termChipLabel } from "@/lib/homepageRates";
+import { PAYMENT_PRINCIPAL, termChipLabel } from "@/lib/homepageRates";
 import LenderLogo from "./LenderLogo";
 
-interface Rate {
+export interface TableRate {
   lender_name: string;
   lender_slug: string;
   term_months: number;
@@ -14,11 +15,14 @@ interface Rate {
 }
 
 interface RateComparisonTableProps {
-  rates: Rate[];
+  rates: TableRate[];
   summary: string;
   showAllLabel: string | null;
+  principal?: number;
+  selectedCompareSlugs?: readonly string[];
+  onToggleCompare?: (rate: TableRate) => void;
   onShowAll: () => void;
-  onLenderClick: (rate: Rate) => void;
+  onLenderClick: (rate: TableRate) => void;
 }
 
 function typeBadge(type: string) {
@@ -51,26 +55,43 @@ function downBadge(type: string) {
   );
 }
 
+function formatWholeMonthly(amount: number): string {
+  return `$${Math.round(amount).toLocaleString("en-CA")}/mo`;
+}
+
 function RateRow({
   rate,
+  principal,
+  isCompared,
+  compareDisabled,
+  onToggleCompare,
   onLenderClick,
   layout,
 }: {
-  rate: Rate;
-  onLenderClick: (rate: Rate) => void;
+  rate: TableRate;
+  principal: number;
+  isCompared: boolean;
+  compareDisabled: boolean;
+  onToggleCompare?: (rate: TableRate) => void;
+  onLenderClick: (rate: TableRate) => void;
   layout: "table" | "card";
 }) {
   const href = `/lenders/${rate.lender_slug}/`;
   const term = termChipLabel(rate.term_months);
+  const estMonthly = formatWholeMonthly(computeMonthlyPayment(principal, rate.rate));
+
   if (layout === "card") {
     return (
-      <div className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 border-b border-slate-200 px-2 py-3">
+      <div className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 border-b border-slate-200 px-2 py-3">
         <a href={href} onClick={() => onLenderClick(rate)} className="inline-flex min-w-0 items-center gap-2 font-semibold text-slate-900">
           <LenderLogo lenderSlug={rate.lender_slug} size="sm" showText={false} loading="lazy" />
           <span className="truncate">{rate.lender_name}</span>
         </a>
-        <div className="text-right text-[1.0625rem] font-extrabold tabular-nums tracking-tight text-emerald-700">
-          {rate.rate.toFixed(2)}%
+        <div className="text-right">
+          <div className="text-[1.0625rem] font-extrabold tabular-nums tracking-tight text-emerald-700">
+            {rate.rate.toFixed(2)}%
+          </div>
+          <div className="text-[11px] font-medium tabular-nums text-slate-500">~{estMonthly}</div>
         </div>
         <div className="flex flex-wrap gap-1.5">
           <span className="inline-flex items-center rounded-full border border-slate-200 px-2 py-0.5 text-xs text-slate-600">
@@ -78,13 +99,30 @@ function RateRow({
           </span>
           {downBadge(rate.mortgage_type)}
         </div>
-        <a
-          href={href}
-          onClick={() => onLenderClick(rate)}
-          className="justify-self-end rounded-lg border border-cyan-200 bg-teal-50 px-3 py-1.5 text-[0.8125rem] font-semibold text-cyan-900 hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600"
-        >
-          View
-        </a>
+        <div className="flex items-center justify-end gap-1.5">
+          {onToggleCompare ? (
+            <button
+              type="button"
+              disabled={compareDisabled && !isCompared}
+              aria-pressed={isCompared}
+              onClick={() => onToggleCompare(rate)}
+              className={`rounded-lg border px-2 py-1.5 text-xs font-semibold transition ${
+                isCompared
+                  ? "border-slate-900 bg-slate-900 text-white"
+                  : "border-slate-200 bg-white text-slate-600 hover:border-slate-400 disabled:opacity-40"
+              }`}
+            >
+              {isCompared ? "Pinned" : "Compare"}
+            </button>
+          ) : null}
+          <a
+            href={href}
+            onClick={() => onLenderClick(rate)}
+            className="rounded-lg border border-cyan-200 bg-teal-50 px-3 py-1.5 text-[0.8125rem] font-semibold text-cyan-900 hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600"
+          >
+            View
+          </a>
+        </div>
       </div>
     );
   }
@@ -110,14 +148,34 @@ function RateRow({
       <td className="px-4 py-3 text-[1.0625rem] font-extrabold tabular-nums tracking-tight text-emerald-700">
         {rate.rate.toFixed(2)}%
       </td>
+      <td className="px-4 py-3 text-sm font-semibold tabular-nums text-slate-700">
+        {estMonthly}
+      </td>
       <td className="px-4 py-3">
-        <a
-          href={href}
-          onClick={() => onLenderClick(rate)}
-          className="inline-flex items-center rounded-lg border border-cyan-200 bg-teal-50 px-3 py-1.5 text-[0.8125rem] font-semibold text-cyan-900 hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600"
-        >
-          View
-        </a>
+        <div className="flex items-center gap-2">
+          {onToggleCompare ? (
+            <button
+              type="button"
+              disabled={compareDisabled && !isCompared}
+              aria-pressed={isCompared}
+              onClick={() => onToggleCompare(rate)}
+              className={`inline-flex items-center rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 ${
+                isCompared
+                  ? "border-slate-900 bg-slate-900 text-white"
+                  : "border-slate-200 bg-white text-slate-600 hover:border-slate-400 hover:text-slate-900 disabled:opacity-40"
+              }`}
+            >
+              {isCompared ? "✓ Pinned" : "+ Compare"}
+            </button>
+          ) : null}
+          <a
+            href={href}
+            onClick={() => onLenderClick(rate)}
+            className="inline-flex items-center rounded-lg border border-cyan-200 bg-teal-50 px-3 py-1.5 text-[0.8125rem] font-semibold text-cyan-900 hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600"
+          >
+            View
+          </a>
+        </div>
       </td>
     </tr>
   );
@@ -127,9 +185,14 @@ export default function RateComparisonTable({
   rates,
   summary,
   showAllLabel,
+  principal = PAYMENT_PRINCIPAL,
+  selectedCompareSlugs = [],
+  onToggleCompare,
   onShowAll,
   onLenderClick,
 }: RateComparisonTableProps) {
+  const compareFull = selectedCompareSlugs.length >= 2;
+
   return (
     <div>
       <div className="hidden md:block">
@@ -141,13 +204,14 @@ export default function RateComparisonTable({
               <th scope="col" className="px-4 py-2.5">Term / Type</th>
               <th scope="col" className="px-4 py-2.5">Down payment</th>
               <th scope="col" className="px-4 py-2.5">Rate</th>
+              <th scope="col" className="px-4 py-2.5">Est. Monthly ({formatShortPrincipal(principal)})</th>
               <th scope="col" className="px-4 py-2.5">Action</th>
             </tr>
           </thead>
           <tbody>
             {rates.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-4 py-10 text-center text-slate-500">
+                <td colSpan={6} className="px-4 py-10 text-center text-slate-500">
                   No rates match these filters.
                 </td>
               </tr>
@@ -156,6 +220,10 @@ export default function RateComparisonTable({
                 <RateRow
                   key={`${rate.lender_slug}-${rate.term_months}-${rate.rate_type}-${rate.mortgage_type}-${rate.rate}-${index}`}
                   rate={rate}
+                  principal={principal}
+                  isCompared={selectedCompareSlugs.includes(rate.lender_slug)}
+                  compareDisabled={compareFull}
+                  onToggleCompare={onToggleCompare}
                   layout="table"
                   onLenderClick={onLenderClick}
                 />
@@ -173,6 +241,10 @@ export default function RateComparisonTable({
             <RateRow
               key={`m-${rate.lender_slug}-${rate.term_months}-${rate.rate_type}-${rate.mortgage_type}-${rate.rate}-${index}`}
               rate={rate}
+              principal={principal}
+              isCompared={selectedCompareSlugs.includes(rate.lender_slug)}
+              compareDisabled={compareFull}
+              onToggleCompare={onToggleCompare}
               layout="card"
               onLenderClick={onLenderClick}
             />

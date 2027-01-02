@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import GuideCTA from "@/components/GuideCTA";
 import InsuranceStatusNote from "@/components/InsuranceStatusNote";
 import RenewalGradeCard from "@/components/community/RenewalGradeCard";
@@ -39,6 +39,18 @@ export default function RenewalOfferChecker() {
   const [rateType, setRateType] = useState<RateType>("fixed");
   const [insured, setInsured] = useState<InsuredChoice>("uninsured");
   const [rateText, setRateText] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const qRate = params.get("rate")?.trim();
+    if (qRate && Number.isFinite(Number(qRate)) && Number(qRate) > 0 && Number(qRate) < 20) {
+      setRateText(qRate);
+    }
+    const qType = params.get("type")?.trim();
+    if (qType === "fixed" || qType === "variable") {
+      setRateType(qType);
+    }
+  }, []);
 
   const offerRate = Number(rateText);
   const ready = rateText.trim() !== "" && Number.isFinite(offerRate) && offerRate > 0 && offerRate < 20;
