@@ -209,7 +209,7 @@ describe("homepage content background", () => {
     assert.match(home, /<div className="bg-white">/);
     assert.doesNotMatch(home, /dark:bg-slate-9/);
     assert.match(home, /hero-gradient/);
-    assert.match(home, /<Footer \/>/);
+    assert.match(home, /<Footer\b/);
   });
 });
 
