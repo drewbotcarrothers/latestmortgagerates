@@ -1,9 +1,11 @@
-
+import type { ReactNode } from "react";
 import { lenderCountLabel } from "@/lib/lenderCount";
 import { INSURED_SHORT_LABEL, UNINSURED_SHORT_LABEL } from "@/lib/mortgageTypeCopy";
 
 interface FooterProps {
   showDisclaimer?: boolean;
+  tone?: "dark" | "grey";
+  topSlot?: ReactNode;
 }
 
 // Inline SVG icons
@@ -72,9 +74,10 @@ const youtubeChannel = {
   label: "YouTube",
 } as const;
 
-export default function Footer({ showDisclaimer = true }: FooterProps) {
+export default function Footer({ showDisclaimer = true, tone = "dark", topSlot }: FooterProps) {
   const currentYear = new Date().getFullYear();
-  
+  const isGrey = tone === "grey";
+
   const navItems = [
     { href: "/", label: "Current Rates", icon: HomeIcon },
     { href: "/real-mortgage-rates/", label: "Real Mortgage Rates", icon: TrendIcon },
@@ -90,43 +93,97 @@ export default function Footer({ showDisclaimer = true }: FooterProps) {
     { href: "/methodology/", label: "Rate Methodology", icon: LibraryIcon },
   ];
 
+  const wrapperClass = isGrey
+    ? "border-t border-slate-200 bg-slate-100 text-slate-700"
+    : "bg-slate-900 text-slate-300";
+  const headingClass = isGrey ? "font-semibold text-slate-900 mb-4" : "font-semibold text-white mb-4";
+  const linkClass = isGrey
+    ? "text-slate-600 hover:text-teal-700 transition-colors text-sm"
+    : "text-slate-400 hover:text-teal-400 transition-colors text-sm";
+  const navLinkClass = isGrey
+    ? "group flex items-center gap-2 text-slate-600 hover:text-teal-700 transition-all duration-200 text-sm"
+    : "group flex items-center gap-2 text-slate-400 hover:text-teal-400 transition-all duration-200 text-sm";
+  const iconMutedClass = isGrey
+    ? "text-slate-400 group-hover:text-teal-700 transition-colors"
+    : "text-slate-500 group-hover:text-teal-400 transition-colors";
+  const dividerClass = isGrey ? "border-slate-200" : "border-slate-800";
+
   return (
-    <footer className="bg-slate-900 text-slate-300">
-      {/* Trust Banner */}
-      <div className="bg-gradient-to-r from-slate-800 to-slate-900 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex flex-wrap items-center justify-center gap-6 text-sm">
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
-              <span className="text-slate-400">{lenderCountLabel} Lenders Compared</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-teal-500"></div>
-              <span className="text-slate-400">Updated Twice Daily</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-amber-500"></div>
-              <span className="text-slate-400">100% Free & Independent</span>
+    <footer className={wrapperClass}>
+      {/* Trust Banner (separate bar on dark footer; integrated cleanly on grey footer) */}
+      {!isGrey ? (
+        <div className="bg-gradient-to-r from-slate-800 to-slate-900 border-b border-slate-800">
+          <div className="max-w-7xl mx-auto px-4 py-4">
+            <div className="flex flex-wrap items-center justify-center gap-6 text-sm">
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
+                <span className="text-slate-400">{lenderCountLabel} Lenders Compared</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 rounded-full bg-teal-500"></div>
+                <span className="text-slate-400">Updated Twice Daily</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 rounded-full bg-amber-500"></div>
+                <span className="text-slate-400">100% Free & Independent</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      ) : null}
 
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className={`${isGrey ? "max-w-6xl px-4 sm:px-6 py-14" : "max-w-7xl px-4 py-12"} mx-auto`}>
+        {/* Optional merged directory / top content inside the same section */}
+        {topSlot ? (
+          <div className={`mb-10 border-b ${dividerClass} pb-10`}>
+            {topSlot}
+          </div>
+        ) : null}
+
+        {isGrey ? (
+          <div className={`mb-8 flex flex-wrap items-center justify-center gap-6 border-b ${dividerClass} pb-6 text-xs font-medium text-slate-600`}>
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true" />
+              <span>{lenderCountLabel} Lenders Compared</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-teal-600" aria-hidden="true" />
+              <span>Updated Twice Daily</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-amber-500" aria-hidden="true" />
+              <span>100% Free &amp; Independent</span>
+            </div>
+          </div>
+        ) : null}
+
         {/* Disclaimer */}
         {showDisclaimer && (
-          <div className="mb-10 p-5 bg-amber-500/10 rounded-xl border border-amber-500/20">
+          <div
+            className={
+              isGrey
+                ? "mb-10 rounded-xl border border-amber-200 bg-amber-50/80 p-5"
+                : "mb-10 p-5 bg-amber-500/10 rounded-xl border border-amber-500/20"
+            }
+          >
             <div className="flex items-start gap-3">
-              <div className="p-1.5 bg-amber-500/20 rounded-lg mt-0.5">
-                <svg className="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className={isGrey ? "p-1.5 bg-amber-100 rounded-lg mt-0.5" : "p-1.5 bg-amber-500/20 rounded-lg mt-0.5"}>
+                <svg
+                  className={isGrey ? "w-5 h-5 text-amber-700" : "w-5 h-5 text-amber-400"}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                 </svg>
               </div>
               <div>
-                <h4 className="font-semibold text-amber-200 mb-1">Important Disclaimer</h4>
-                <p className="text-sm text-amber-200/80 leading-relaxed">
-                  The information on this website is for educational purposes only and does not constitute financial advice. 
-                  Rates are subject to change without notice. Always verify current rates with lenders and consult with a qualified 
+                <h4 className={isGrey ? "font-semibold text-amber-950 mb-1" : "font-semibold text-amber-200 mb-1"}>
+                  Important Disclaimer
+                </h4>
+                <p className={isGrey ? "text-sm text-amber-900/80 leading-relaxed" : "text-sm text-amber-200/80 leading-relaxed"}>
+                  The information on this website is for educational purposes only and does not constitute financial advice.
+                  Rates are subject to change without notice. Always verify current rates with lenders and consult with a qualified
                   mortgage professional before making financial decisions.
                 </p>
               </div>
@@ -147,14 +204,16 @@ export default function Footer({ showDisclaimer = true }: FooterProps) {
                 className="rounded-lg"
               />
               <div>
-                <h3 className="font-bold text-white text-lg">LatestMortgageRates.ca</h3>
+                <h3 className={isGrey ? "font-bold text-slate-900 text-lg" : "font-bold text-white text-lg"}>
+                  LatestMortgageRates.ca
+                </h3>
               </div>
             </div>
-            <p className="text-sm text-slate-400 mb-4">
-              Compare mortgage rates from Canada's top lenders. Making home financing transparent and accessible since 2025.
+            <p className={isGrey ? "text-sm text-slate-600 mb-4" : "text-sm text-slate-400 mb-4"}>
+              Compare mortgage rates from Canada&apos;s top lenders. Making home financing transparent and accessible since 2025.
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
+              <span className={isGrey ? "inline-flex items-center gap-1.5 text-xs text-slate-500" : "inline-flex items-center gap-1.5 text-xs text-slate-500"}>
                 <MapPinIcon />
                 Canada
               </span>
@@ -162,46 +221,51 @@ export default function Footer({ showDisclaimer = true }: FooterProps) {
                 href={youtubeChannel.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-teal-400 transition-colors"
+                className={isGrey ? "inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-teal-700 transition-colors" : "inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-teal-400 transition-colors"}
               >
                 <YouTubeIcon />
                 {youtubeChannel.label}
               </a>
             </div>
             {/* Google "Add to favorites" button (standard JavaScript implementation).
-                The library is loaded by BaseLayout. Dark theme to match this footer.
+                The library is loaded by BaseLayout.
                 https://developers.google.com/search/docs/appearance/favorites */}
             {/* dangerouslySetInnerHTML keeps React from reconciling the button Google injects. */}
             <div className="mt-4" data-favorites-button>
-              <div
-                google-add-preferred-source-btn=""
-                data-theme="dark"
-                dangerouslySetInnerHTML={{ __html: "" }}
-              />
+              {isGrey ? (
+                <div
+                  google-add-preferred-source-btn=""
+                  data-theme="light"
+                  dangerouslySetInnerHTML={{ __html: "" }}
+                />
+              ) : (
+                <div
+                  google-add-preferred-source-btn=""
+                  data-theme="dark"
+                  dangerouslySetInnerHTML={{ __html: "" }}
+                />
+              )}
             </div>
           </div>
-          
+
           {/* Navigation */}
           <div>
-            <h4 className="font-semibold text-white mb-4">Quick Links</h4>
+            <h4 className={headingClass}>Quick Links</h4>
             <ul className="space-y-2.5">
               {navItems.map((item) => (
                 <li key={item.label}>
-                  <a 
-                    href={item.href} 
-                    className="group flex items-center gap-2 text-slate-400 hover:text-teal-400 transition-all duration-200 text-sm"
-                  >
-                    <span className="text-slate-500 group-hover:text-teal-400 transition-colors"><item.icon /></span>
+                  <a href={item.href} className={navLinkClass}>
+                    <span className={iconMutedClass}><item.icon /></span>
                     {item.label}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
-          
+
           {/* Popular Lenders */}
           <div>
-            <h4 className="font-semibold text-white mb-4">Top Lenders</h4>
+            <h4 className={headingClass}>Top Lenders</h4>
             <ul className="space-y-2.5">
               {[
                 { href: "/lenders/", label: "All lenders" },
@@ -217,20 +281,17 @@ export default function Footer({ showDisclaimer = true }: FooterProps) {
                 { href: "/lenders/truenorth/", label: "True North Mortgage" },
               ].map((item) => (
                 <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="text-slate-400 hover:text-teal-400 transition-colors text-sm"
-                  >
+                  <a href={item.href} className={linkClass}>
                     {item.label}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
-          
+
           {/* Resources */}
           <div>
-            <h4 className="font-semibold text-white mb-4">Resources</h4>
+            <h4 className={headingClass}>Resources</h4>
             <ul className="space-y-2.5">
               {[
                 { href: "/rates/5-year-fixed/", label: "5-Year Fixed Rates" },
@@ -254,10 +315,7 @@ export default function Footer({ showDisclaimer = true }: FooterProps) {
                 { href: "/widget/", label: "Free Rate Widget" },
               ].map((item) => (
                 <li key={item.href}>
-                  <a 
-                    href={item.href} 
-                    className="text-slate-400 hover:text-teal-400 transition-colors text-sm"
-                  >
+                  <a href={item.href} className={linkClass}>
                     {item.label}
                   </a>
                 </li>
@@ -267,7 +325,7 @@ export default function Footer({ showDisclaimer = true }: FooterProps) {
 
           {/* More Canadian tools */}
           <div>
-            <h4 className="font-semibold text-white mb-4">More Canadian tools</h4>
+            <h4 className={headingClass}>More Canadian tools</h4>
             <ul className="space-y-2.5">
               {portfolioSites.map((site) => (
                 <li key={site.href}>
@@ -275,7 +333,7 @@ export default function Footer({ showDisclaimer = true }: FooterProps) {
                     href={site.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-slate-400 hover:text-teal-400 transition-colors text-sm"
+                    className={linkClass}
                   >
                     {site.label}
                   </a>
@@ -283,74 +341,51 @@ export default function Footer({ showDisclaimer = true }: FooterProps) {
               ))}
             </ul>
           </div>
-          
+
           {/* Legal */}
           <div>
-            <h4 className="font-semibold text-white mb-4">Legal</h4>
+            <h4 className={headingClass}>Legal</h4>
             <ul className="space-y-2.5">
               <li>
-                <a href="/about/" className="text-slate-400 hover:text-teal-400 transition-colors text-sm">
-                  About
-                </a>
+                <a href="/about/" className={linkClass}>About</a>
               </li>
               <li>
-                <a href="/editorial-policy/" className="text-slate-400 hover:text-teal-400 transition-colors text-sm">
-                  Editorial policy
-                </a>
+                <a href="/editorial-policy/" className={linkClass}>Editorial policy</a>
               </li>
               <li>
-                <a href="/contact/" className="text-slate-400 hover:text-teal-400 transition-colors text-sm">
-                  Contact
-                </a>
+                <a href="/contact/" className={linkClass}>Contact</a>
               </li>
               <li>
-                <a href="/disclaimer/" className="text-slate-400 hover:text-teal-400 transition-colors text-sm">
-                  Disclaimer
-                </a>
+                <a href="/disclaimer/" className={linkClass}>Disclaimer</a>
               </li>
               <li>
-                <a 
-                  href="/privacy/" 
-                  className="text-slate-400 hover:text-teal-400 transition-colors text-sm"
-                >
-                  Privacy Policy
-                </a>
+                <a href="/privacy/" className={linkClass}>Privacy Policy</a>
               </li>
               <li>
-                <a 
-                  href="/terms/" 
-                  className="text-slate-400 hover:text-teal-400 transition-colors text-sm"
-                >
-                  Terms of Service
-                </a>
+                <a href="/terms/" className={linkClass}>Terms of Service</a>
               </li>
               <li>
-                <a 
-                  href="/unsubscribed/" 
-                  className="text-slate-400 hover:text-teal-400 transition-colors text-sm"
-                >
-                  Unsubscribe
-                </a>
+                <a href="/unsubscribed/" className={linkClass}>Unsubscribe</a>
               </li>
             </ul>
           </div>
         </div>
-        
+
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-slate-800">
+        <div className={`pt-8 border-t ${dividerClass}`}>
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <nav aria-label="Site information" className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm">
-              <a href="/about/" className="text-slate-400 hover:text-teal-400">About</a>
-              <a href="/editorial-policy/" className="text-slate-400 hover:text-teal-400">Editorial policy</a>
-              <a href="/contact/" className="text-slate-400 hover:text-teal-400">Contact</a>
-              <a href="/disclaimer/" className="text-slate-400 hover:text-teal-400">Disclaimer</a>
-              <a href="/privacy/" className="text-slate-400 hover:text-teal-400">Privacy</a>
-              <a href="/terms/" className="text-slate-400 hover:text-teal-400">Terms</a>
+              <a href="/about/" className={linkClass}>About</a>
+              <a href="/editorial-policy/" className={linkClass}>Editorial policy</a>
+              <a href="/contact/" className={linkClass}>Contact</a>
+              <a href="/disclaimer/" className={linkClass}>Disclaimer</a>
+              <a href="/privacy/" className={linkClass}>Privacy</a>
+              <a href="/terms/" className={linkClass}>Terms</a>
             </nav>
             <p className="text-center text-sm text-slate-500">
               © {currentYear} LatestMortgageRates.ca - All rights reserved.
             </p>
-            <p className="text-center text-xs text-slate-600 max-w-xl">
+            <p className={isGrey ? "text-center text-xs text-slate-500 max-w-xl" : "text-center text-xs text-slate-600 max-w-xl"}>
               Not affiliated with any bank or mortgage lender. Rates are for comparison purposes only.
               Lender names and logos are trademarks of their respective owners, used for identification only.
               No endorsement is implied.

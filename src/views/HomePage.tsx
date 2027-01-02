@@ -488,19 +488,82 @@ export default function Home() {
 
           <AdUnit format="display" className="mt-10" />
         </div>
+      </div>
 
-        {/* BAND 5 — Quiet Editorial Directory (3 Balanced Columns, 100% of SEO Links Preserved) */}
-        <section
-          aria-labelledby="directory-heading"
-          className="scroll-mt-20 border-t border-slate-200/80 bg-slate-50"
+      {/* Floating Sticky 2-Lender Compare Pill */}
+      {comparePicks.length > 0 ? (
+        <div
+          role="region"
+          aria-label="Selected lenders to compare"
+          className="fixed bottom-4 left-1/2 z-40 w-[calc(100%-2rem)] max-w-4xl -translate-x-1/2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-white shadow-2xl"
         >
-          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="font-semibold text-teal-300">Compare ({comparePicks.length}/2):</span>
+              {comparePicks.map((pick) => (
+                <span
+                  key={tableRateKey(pick)}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2 py-1 text-xs font-medium text-white"
+                >
+                  {pick.lender_name} ({pick.rate.toFixed(2)}%)
+                  <button
+                    type="button"
+                    aria-label={`Remove ${pick.lender_name}`}
+                    onClick={() => handleToggleCompare(pick)}
+                    className="text-slate-300 hover:text-white"
+                  >
+                    ×
+                  </button>
+                </span>
+              ))}
+              {compareSpreadBps != null ? (
+                <span className="whitespace-nowrap font-semibold text-emerald-300">
+                  {compareSpreadBps === 0 ? "Same rate" : `${compareSpreadBps} bps spread`}
+                </span>
+              ) : (
+                <span className="text-slate-400">Pick 1 more lender</span>
+              )}
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setComparePicks([])}
+                className="text-xs font-medium text-slate-400 hover:text-white"
+              >
+                Clear
+              </button>
+              {comparePicks.length === 2 ? (
+                <a
+                  href={comparePairHref}
+                  onClick={() =>
+                    trackEvent("lender_compare_launch", {
+                      lender_a: comparePicks[0].lender_slug,
+                      lender_b: comparePicks[1].lender_slug,
+                      spread_bps: compareSpreadBps ?? 0,
+                      destination: comparePairHref,
+                    })
+                  }
+                  className="whitespace-nowrap rounded-lg bg-teal-500 px-3.5 py-1.5 text-xs font-bold text-slate-950 transition hover:bg-teal-400"
+                >
+                  Compare {comparePicks[0].lender_name} vs {comparePicks[1].lender_name} →
+                </a>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {/* BAND 5 — Unified Grey Directory + Footer */}
+      <Footer
+        tone="grey"
+        topSlot={
+          <div aria-labelledby="directory-heading" className="scroll-mt-20">
             <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <h2 id="directory-heading" className="text-lg font-bold tracking-tight text-slate-900">
                   Browse Canadian mortgage data
                 </h2>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-1 text-sm text-slate-600">
                   Every rate page, head-to-head lender matchup, city guide, and open JSON feed.
                 </p>
               </div>
@@ -587,73 +650,8 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </section>
-      </div>
-
-      {/* Floating Sticky 2-Lender Compare Pill */}
-      {comparePicks.length > 0 ? (
-        <div
-          role="region"
-          aria-label="Selected lenders to compare"
-          className="fixed bottom-4 left-1/2 z-40 w-[calc(100%-2rem)] max-w-4xl -translate-x-1/2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-white shadow-2xl"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-semibold text-teal-300">Compare ({comparePicks.length}/2):</span>
-              {comparePicks.map((pick) => (
-                <span
-                  key={tableRateKey(pick)}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2 py-1 text-xs font-medium text-white"
-                >
-                  {pick.lender_name} ({pick.rate.toFixed(2)}%)
-                  <button
-                    type="button"
-                    aria-label={`Remove ${pick.lender_name}`}
-                    onClick={() => handleToggleCompare(pick)}
-                    className="text-slate-300 hover:text-white"
-                  >
-                    ×
-                  </button>
-                </span>
-              ))}
-              {compareSpreadBps != null ? (
-                <span className="whitespace-nowrap font-semibold text-emerald-300">
-                  {compareSpreadBps === 0 ? "Same rate" : `${compareSpreadBps} bps spread`}
-                </span>
-              ) : (
-                <span className="text-slate-400">Pick 1 more lender</span>
-              )}
-            </div>
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setComparePicks([])}
-                className="text-xs font-medium text-slate-400 hover:text-white"
-              >
-                Clear
-              </button>
-              {comparePicks.length === 2 ? (
-                <a
-                  href={comparePairHref}
-                  onClick={() =>
-                    trackEvent("lender_compare_launch", {
-                      lender_a: comparePicks[0].lender_slug,
-                      lender_b: comparePicks[1].lender_slug,
-                      spread_bps: compareSpreadBps ?? 0,
-                      destination: comparePairHref,
-                    })
-                  }
-                  className="whitespace-nowrap rounded-lg bg-teal-500 px-3.5 py-1.5 text-xs font-bold text-slate-950 transition hover:bg-teal-400"
-                >
-                  Compare {comparePicks[0].lender_name} vs {comparePicks[1].lender_name} →
-                </a>
-              ) : null}
-            </div>
-          </div>
-        </div>
-      ) : null}
-
-      <Footer />
+        }
+      />
     </main>
   );
 }
