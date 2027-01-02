@@ -33,63 +33,18 @@ export default function PaymentHook({
   const [mode, setMode] = useState<"fixed" | "variable">("fixed");
 
   const activeRate = mode === "variable" && variableOption ? variableOption.rate : hook.rate;
-  const activeLender = mode === "variable" && variableOption ? variableOption.lenderName : hook.lenderName;
-  const activeMortgageType =
-    mode === "variable" && variableOption ? variableOption.mortgageTypeLabel : hook.mortgageTypeLabel;
   const activeRateLabel = `${activeRate.toFixed(2)}%`;
   const monthly = computeMonthlyPayment(principal, activeRate, hook.years);
   const monthlyLabel = formatCad(monthly);
 
   return (
-    <aside
-      aria-label="Interactive sample monthly payment"
-      className="relative z-10 -mt-8 rounded-[14px] border border-slate-200 bg-white p-4 shadow-md sm:p-5"
+    <div
+      aria-label="Interactive monthly payment estimate"
+      className="flex flex-col gap-3 border-b border-slate-200 pb-4 lg:flex-row lg:items-center lg:justify-between lg:gap-4"
     >
-      <div className="flex flex-col items-stretch justify-between gap-4 lg:flex-row lg:items-center">
-        <div className="flex min-w-0 items-start gap-3.5">
-          <div
-            className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-[10px] bg-cyan-50 text-cyan-800"
-            aria-hidden="true"
-          >
-            <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3 10.5 12 4l9 6.5M5 10v9h14v-9M9 19v-5h6v5" />
-            </svg>
-          </div>
-          <div className="min-w-0">
-            <p className="text-[1.0625rem] font-semibold leading-snug tracking-tight text-slate-900">
-              On a {formatCad(principal).replace(".00", "")} mortgage{" "}
-              <span className="whitespace-nowrap">({hook.years}-yr amort.)</span>,{" "}
-              <a
-                href="/tools/mortgage-calculator/"
-                onClick={() => onCalculatorClick("hero")}
-                className="rounded-sm font-extrabold text-cyan-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600"
-              >
-                {activeRateLabel}
-              </a>{" "}
-              is ~
-              <strong className="whitespace-nowrap font-extrabold tabular-nums text-cyan-800">
-                {monthlyLabel}/mo
-              </strong>
-            </p>
-            <p className="mt-1 text-xs text-slate-500">
-              Lowest published 5-year {mode} from {activeLender}, {activeMortgageType}. Canadian semi-annual
-              compounding. Updates table payments below.
-            </p>
-          </div>
-        </div>
-
-        <a
-          href="/tools/mortgage-calculator/"
-          onClick={() => onCalculatorClick("payment_hook")}
-          className="btn-primary w-full shrink-0 sm:w-auto"
-        >
-          Full calculator →
-        </a>
-      </div>
-
-      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-100 pt-3">
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Mortgage amount presets">
-          <span className="mr-1 text-xs font-semibold text-slate-500">Mortgage size:</span>
+      <div className="flex flex-wrap items-center gap-2.5 lg:flex-nowrap">
+        <div className="flex items-center gap-1" role="group" aria-label="Mortgage amount presets">
+          <span className="mr-1 whitespace-nowrap text-xs font-medium text-slate-500">Mortgage size</span>
           {PAYMENT_PRESETS.map((preset) => {
             const active = principal === preset;
             return (
@@ -101,10 +56,10 @@ export default function PaymentHook({
                   onPrincipalChange(preset);
                   onInteract?.({ control: "preset", principal: preset, rateType: mode });
                 }}
-                className={`rounded-full px-2.5 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 ${
+                className={`rounded-md px-2.5 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
                   active
-                    ? "bg-slate-900 text-white shadow-sm"
-                    : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-cyan-300 hover:bg-cyan-50/60"
+                    ? "bg-slate-900 text-white"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200/80"
                 }`}
               >
                 {formatShortPrincipal(preset)}
@@ -114,7 +69,7 @@ export default function PaymentHook({
         </div>
 
         {variableOption ? (
-          <div className="inline-flex rounded-full border border-slate-200 bg-slate-50 p-0.5" role="group" aria-label="Rate type">
+          <div className="inline-flex shrink-0 rounded-md bg-slate-100 p-0.5" role="group" aria-label="Rate type">
             {(["fixed", "variable"] as const).map((option) => {
               const active = mode === option;
               return (
@@ -126,17 +81,41 @@ export default function PaymentHook({
                     setMode(option);
                     onInteract?.({ control: "rate_type", principal, rateType: option });
                   }}
-                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 ${
-                    active ? "bg-teal-700 text-white shadow-sm" : "text-slate-600 hover:text-slate-900"
+                  className={`rounded px-2.5 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
+                    active ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  5-Yr {option === "fixed" ? "Fixed" : "Variable"}
+                  {option === "fixed" ? "Fixed" : "Variable"}
                 </button>
               );
             })}
           </div>
         ) : null}
       </div>
-    </aside>
+
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 sm:text-sm lg:flex-nowrap">
+        <span className="whitespace-nowrap">
+          Lowest 5-yr {mode} (
+          <a
+            href="/tools/mortgage-calculator/"
+            onClick={() => onCalculatorClick("hero")}
+            className="font-semibold text-slate-900 hover:text-teal-700 hover:underline"
+          >
+            {activeRateLabel}
+          </a>
+          ):{" "}
+          <strong className="font-bold tabular-nums text-slate-900">~{monthlyLabel}/mo</strong>
+          <span className="ml-1 text-xs text-slate-400">({hook.years}-yr)</span>
+        </span>
+        <span className="hidden text-slate-300 lg:inline" aria-hidden="true">·</span>
+        <a
+          href="/tools/mortgage-calculator/"
+          onClick={() => onCalculatorClick("payment_hook")}
+          className="whitespace-nowrap text-xs font-semibold text-teal-700 hover:text-teal-900 hover:underline"
+        >
+          Full calculator →
+        </a>
+      </div>
+    </div>
   );
 }

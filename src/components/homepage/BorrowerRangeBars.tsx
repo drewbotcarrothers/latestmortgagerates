@@ -13,10 +13,10 @@ interface BorrowerRangeBarsProps {
 }
 
 const GRADE_BADGE_STYLES: Record<InlineRenewalGrade["tone"], string> = {
-  emerald: "border-emerald-200 bg-emerald-50 text-emerald-900",
-  teal: "border-teal-200 bg-teal-50 text-teal-900",
-  amber: "border-amber-200 bg-amber-50 text-amber-950",
-  rose: "border-rose-200 bg-rose-50 text-rose-900",
+  emerald: "border-emerald-200 bg-emerald-50/70 text-emerald-950",
+  teal: "border-teal-200 bg-teal-50/70 text-teal-950",
+  amber: "border-amber-200 bg-amber-50/70 text-amber-950",
+  rose: "border-rose-200 bg-rose-50/70 text-rose-950",
 };
 
 const GRADE_PILL_STYLES: Record<InlineRenewalGrade["tone"], string> = {
@@ -70,157 +70,175 @@ export default function BorrowerRangeBars({
   return (
     <section
       aria-labelledby="getting-heading"
-      className="mt-6 rounded-2xl border border-slate-200 bg-white px-4 py-4 shadow-sm sm:px-6"
+      className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12"
     >
-      <div className="flex flex-wrap items-end justify-between gap-x-7 gap-y-3">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.08em] text-slate-500">What Canadians are actually getting</p>
-          <h2 id="getting-heading" className="mt-1.5 text-xl font-bold tracking-tight text-slate-900">
-            Published specials versus borrower-reported medians
-          </h2>
-          <p className="mt-1.5 text-[0.8125rem] text-slate-500">
-            Last 30 days · aggregates {communityRates.attribution}
-          </p>
+      {/* Left 7 columns: clean range tracks directly on the slate band */}
+      <div className="lg:col-span-7">
+        <p className="text-xs font-semibold uppercase tracking-[0.08em] text-teal-700">
+          What Canadians are actually getting
+        </p>
+        <h2 id="getting-heading" className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900">
+          Published specials vs. borrower-reported medians
+        </h2>
+        <p className="mt-1.5 text-sm text-slate-600">
+          Last 30 days · aggregates {communityRates.attribution}.{" "}
+          <a href="/real-mortgage-rates/" className="font-medium text-teal-700 hover:underline">
+            Explore full dataset →
+          </a>
+        </p>
+
+        <div className="mt-7 space-y-7">
+          {bars.map((bar) => {
+            const gap = big5GapLabel(bar.gap);
+            return (
+              <article key={bar.rateType} aria-label={`${bar.title} range`}>
+                <div className="mb-2 flex items-baseline justify-between gap-3">
+                  <div className="flex flex-wrap items-baseline gap-2.5">
+                    <h3 className="text-base font-bold tracking-tight text-slate-900">{bar.title}</h3>
+                    {bar.reported ? (
+                      <span className="text-sm text-slate-600">
+                        Median{" "}
+                        <strong className="text-base font-extrabold tabular-nums text-teal-800">
+                          {bar.reported.label}
+                        </strong>{" "}
+                        <span className="text-xs text-slate-500">
+                          (n={bar.reported.n}
+                          {bar.reported.smallSample ? ", small sample" : ""})
+                        </span>
+                      </span>
+                    ) : null}
+                  </div>
+                  {gap ? <p className="text-right text-xs font-semibold text-emerald-700">{gap}</p> : null}
+                </div>
+
+                <div className="relative py-1">
+                  <div className="h-2 rounded-full bg-gradient-to-r from-emerald-400 via-slate-300 to-rose-300" />
+                  {bar.markerPercent != null ? (
+                    <div
+                      className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-teal-700 shadow-sm ring-2 ring-teal-700/25"
+                      style={{ left: `${bar.markerPercent}%` }}
+                      title={`${bar.reported?.label ?? ""} borrower-reported median`}
+                    />
+                  ) : null}
+                </div>
+
+                <div className="mt-2 flex justify-between gap-4 text-xs text-slate-500">
+                  <div>
+                    <strong className="font-bold tabular-nums text-slate-900">
+                      {bar.lowestLabel ?? "—"}
+                    </strong>{" "}
+                    lowest published
+                  </div>
+                  <div className="text-right">
+                    <strong className="font-bold tabular-nums text-slate-900">
+                      {bar.big5Label ?? "—"}
+                    </strong>{" "}
+                    Big Five posted
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
-        <a
-          href="/tools/renewal-offer-checker/"
-          onClick={onRenewalClick}
-          className="max-w-sm text-sm font-semibold leading-snug text-cyan-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600"
-        >
-          Got a renewal offer? Check if it beats what Canadians are getting →
-        </a>
       </div>
 
-      <div className="mt-4 grid gap-5">
-        {bars.map((bar) => {
-          const gap = big5GapLabel(bar.gap);
-          return (
-            <article key={bar.rateType} aria-label={`${bar.title} range`}>
-              <div className="mb-1.5 flex items-baseline justify-between gap-3">
-                <h3 className="text-[0.9375rem] font-bold tracking-tight text-slate-900">{bar.title}</h3>
-                {gap ? <p className="text-right text-[0.8125rem] font-bold text-emerald-700">{gap}</p> : null}
-              </div>
-              {bar.reported ? (
-                <p className="mb-2.5 flex flex-wrap items-baseline gap-2">
-                  <span
-                    className="inline-block h-2.5 w-2.5 self-center rounded-full bg-cyan-600 shadow-[0_0_0_3px_white,0_0_0_5px_#0891b2]"
-                    aria-hidden="true"
-                  />
-                  <strong className="text-xl font-extrabold tabular-nums tracking-tight text-cyan-800">
-                    {bar.reported.label}
-                  </strong>
-                  <span className="text-[0.8125rem] font-medium text-slate-600">
-                    Borrower-reported median (n={bar.reported.n}
-                    {bar.reported.smallSample ? ", small sample" : ""})
-                  </span>
-                </p>
-              ) : (
-                <p className="mb-2.5 text-sm text-slate-500">Not enough 30-day reports to publish a median.</p>
-              )}
-              <div className="relative">
-                <div className="h-2.5 rounded-full bg-gradient-to-r from-emerald-300 via-slate-200 to-red-300" />
-                {bar.markerPercent != null ? (
-                  <div
-                    className="absolute top-1/2 h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white bg-cyan-600 shadow-[0_0_0_2px_#0891b2,0_2px_6px_rgba(15,23,42,0.18)]"
-                    style={{ left: `${bar.markerPercent}%` }}
-                    title={`${bar.reported?.label ?? ""} borrower-reported median`}
-                  />
-                ) : null}
-              </div>
-              <div className="mt-2.5 flex justify-between gap-4 text-xs leading-snug text-slate-500">
-                <div>
-                  <strong className="block text-[0.9375rem] font-extrabold tabular-nums tracking-tight text-slate-900">
-                    {bar.lowestLabel ?? "—"}
-                  </strong>
-                  Lowest published special
-                </div>
-                <div className="text-right">
-                  <strong className="block text-[0.9375rem] font-extrabold tabular-nums tracking-tight text-slate-900">
-                    {bar.big5Label ?? "—"}
-                  </strong>
-                  Big Five posted median
-                </div>
-              </div>
-            </article>
-          );
-        })}
-      </div>
+      {/* Right 5 columns: elevated focal-point Renewal Offer Grader card */}
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm lg:col-span-5">
+        <p className="text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">
+          Renewal check
+        </p>
+        <h3 className="mt-1 text-lg font-bold tracking-tight text-slate-900">
+          Instant Renewal Offer Check
+        </h3>
+        <p className="mt-1 text-sm text-slate-600">
+          Enter your bank&apos;s quoted 5-year rate to see if it beats what Canadians actually signed this month.
+        </p>
 
-      {/* Inline 1-field Renewal Offer Grader */}
-      <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50/90 p-3.5 sm:p-4">
-        <form onSubmit={handleGradeSubmit} className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="min-w-0">
-            <label htmlFor="inline-offer-rate" className="block text-sm font-bold text-slate-900">
-              Instant Renewal Offer Check
-            </label>
-            <p className="text-xs text-slate-600">
-              Enter your lender&apos;s quoted 5-year rate to grade it against Canada&apos;s 30-day median right here.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <select
-              aria-label="Offer rate type"
-              value={offerType}
-              onChange={(event) => {
-                const next = event.target.value as "fixed" | "variable";
-                setOfferType(next);
-              }}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-800 focus:border-teal-600 focus:outline-none"
-            >
-              <option value="fixed">5-Yr Fixed</option>
-              <option value="variable">5-Yr Variable</option>
-            </select>
-            <div className="relative">
-              <input
-                id="inline-offer-rate"
-                type="number"
-                inputMode="decimal"
-                step="0.01"
-                min="1.5"
-                max="12"
-                placeholder="e.g. 4.69"
-                value={offerInput}
-                onChange={(event) => setOfferInput(event.target.value)}
-                className="w-28 rounded-lg border border-slate-300 bg-white py-2 pl-3 pr-7 text-sm font-semibold tabular-nums text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-teal-600 focus:outline-none"
-              />
-              <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">
-                %
-              </span>
+        <form onSubmit={handleGradeSubmit} className="mt-5 space-y-3">
+          <div className="grid grid-cols-2 gap-2.5">
+            <div>
+              <label htmlFor="inline-offer-type" className="mb-1 block text-xs font-medium text-slate-600">
+                Rate type
+              </label>
+              <select
+                id="inline-offer-type"
+                aria-label="Offer rate type"
+                value={offerType}
+                onChange={(event) => setOfferType(event.target.value as "fixed" | "variable")}
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:border-teal-600 focus:outline-none"
+              >
+                <option value="fixed">5-Yr Fixed</option>
+                <option value="variable">5-Yr Variable</option>
+              </select>
             </div>
-            <button
-              type="submit"
-              className="rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600"
-            >
-              Grade my offer
-            </button>
+            <div>
+              <label htmlFor="inline-offer-rate" className="mb-1 block text-xs font-medium text-slate-600">
+                Quoted rate
+              </label>
+              <div className="relative">
+                <input
+                  id="inline-offer-rate"
+                  type="number"
+                  inputMode="decimal"
+                  step="0.01"
+                  min="1.5"
+                  max="12"
+                  placeholder="4.69"
+                  value={offerInput}
+                  onChange={(event) => setOfferInput(event.target.value)}
+                  className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-3 pr-7 text-sm font-semibold tabular-nums text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-teal-600 focus:outline-none"
+                />
+                <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">
+                  %
+                </span>
+              </div>
+            </div>
           </div>
+
+          <button
+            type="submit"
+            className="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+          >
+            Grade my offer
+          </button>
         </form>
 
         {gradeResult ? (
           <div
-            className={`mt-3 flex flex-col justify-between gap-3 rounded-xl border p-3 sm:flex-row sm:items-center ${GRADE_BADGE_STYLES[gradeResult.tone]}`}
+            className={`mt-4 rounded-xl border p-3.5 ${GRADE_BADGE_STYLES[gradeResult.tone]}`}
             role="status"
           >
             <div className="flex items-start gap-3">
               <span
-                className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-base font-extrabold ${GRADE_PILL_STYLES[gradeResult.tone]}`}
+                className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-extrabold ${GRADE_PILL_STYLES[gradeResult.tone]}`}
               >
                 {gradeResult.grade}
               </span>
               <div className="min-w-0">
-                <p className="text-sm font-bold">{gradeResult.headline}</p>
-                <p className="mt-0.5 text-xs opacity-90">{gradeResult.detail}</p>
+                <p className="text-sm font-bold leading-snug">{gradeResult.headline}</p>
+                <p className="mt-1 text-xs opacity-90">{gradeResult.detail}</p>
               </div>
             </div>
             <a
               href={gradeResult.checkerHref}
               onClick={onRenewalClick}
-              className="shrink-0 rounded-lg bg-white px-3 py-2 text-center text-xs font-bold text-slate-900 shadow-sm ring-1 ring-slate-300 transition hover:bg-slate-50"
+              className="mt-3 inline-flex text-xs font-semibold text-slate-900 underline hover:text-teal-800"
             >
-              Full breakdown &amp; grade card →
+              Get full breakdown &amp; shareable grade card →
             </a>
           </div>
-        ) : null}
+        ) : (
+          <p className="mt-4 text-xs text-slate-500">
+            Want to include your bank, term, and insured status?{" "}
+            <a
+              href="/tools/renewal-offer-checker/"
+              onClick={onRenewalClick}
+              className="font-semibold text-teal-700 hover:underline"
+            >
+              Open full Renewal Offer Checker →
+            </a>
+          </p>
+        )}
       </div>
     </section>
   );

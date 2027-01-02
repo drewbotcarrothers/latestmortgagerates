@@ -20,9 +20,11 @@ const MONTHS = [
 
 export default function RenewalAlertTrigger({
   className = "",
+  variant = "dark",
   onDownload,
 }: {
   className?: string;
+  variant?: "dark" | "light";
   onDownload?: (meta: { renewalYear: number; renewalMonth: number; targetRate: string }) => void;
 }) {
   const [month, setMonth] = useState(6);
@@ -49,6 +51,96 @@ export default function RenewalAlertTrigger({
     setDownloaded(true);
     window.setTimeout(() => setDownloaded(false), 3000);
   };
+
+  if (variant === "light") {
+    return (
+      <section className={`rounded-2xl border border-slate-200 bg-white p-6 ${className}`.trim()}>
+        <p className="text-xs font-semibold uppercase tracking-[0.08em] text-teal-700">
+          Free calendar reminder
+        </p>
+        <h3 className="mt-1 text-lg font-bold tracking-tight text-slate-900">
+          120-Day Renewal Rate-Hold Alert
+        </h3>
+        <p className="mt-1 text-xs leading-relaxed text-slate-600">
+          Pick your renewal month to find the exact day you can lock a competing 120-day rate hold — and save a free calendar alert (.ics).
+        </p>
+
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div>
+            <label htmlFor="rem-month-light" className="mb-1 block text-xs font-medium text-slate-600">
+              Renewal month
+            </label>
+            <select
+              id="rem-month-light"
+              value={month}
+              onChange={(e) => setMonth(Number(e.target.value))}
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+            >
+              {MONTHS.map((m) => (
+                <option key={m.value} value={m.value}>
+                  {m.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="rem-year-light" className="mb-1 block text-xs font-medium text-slate-600">
+              Renewal year
+            </label>
+            <select
+              id="rem-year-light"
+              value={year}
+              onChange={(e) => setYear(Number(e.target.value))}
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+            >
+              {[2027, 2028, 2029, 2030, 2031].map((y) => (
+                <option key={y} value={y}>
+                  {y}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="rem-target-light" className="mb-1 block text-xs font-medium text-slate-600">
+              Target rate (%)
+            </label>
+            <input
+              id="rem-target-light"
+              inputMode="decimal"
+              value={targetRate}
+              onChange={(e) => setTargetRate(e.target.value)}
+              placeholder="4.25"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm tabular-nums text-slate-900 focus:border-teal-600 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div className="mt-4 flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 sm:flex-row sm:items-center">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-700">
+              {win.windowAlreadyOpen ? "120-day window open now" : "120-day rate-hold date"}
+            </p>
+            <p className="text-base font-bold text-slate-900">{win.shopStartFormatted}</p>
+            <p className="text-xs text-slate-500">
+              {win.windowAlreadyOpen
+                ? `Start locking competing holds for ${win.renewalFormatted}.`
+                : `${win.daysUntilShopWindow} days away · before ${win.renewalFormatted} maturity`}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleDownloadIcs}
+            className="shrink-0 rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800"
+          >
+            {downloaded ? "✓ Calendar File Saved (.ics)" : "Add 120-Day Alert (.ics)"}
+          </button>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
