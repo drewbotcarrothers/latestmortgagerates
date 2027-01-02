@@ -5,7 +5,10 @@ import { INSURED_SHORT_LABEL, UNINSURED_SHORT_LABEL } from "@/lib/mortgageTypeCo
 interface FooterProps {
   showDisclaimer?: boolean;
   tone?: "dark" | "grey";
-  topSlot?: ReactNode;
+  utilitySlot?: ReactNode;
+  lenderExtrasSlot?: ReactNode;
+  comparisonsSlot?: ReactNode;
+  directoryNotesSlot?: ReactNode;
 }
 
 // Inline SVG icons
@@ -74,9 +77,282 @@ const youtubeChannel = {
   label: "YouTube",
 } as const;
 
-export default function Footer({ showDisclaimer = true, tone = "dark", topSlot }: FooterProps) {
+const unifiedRateLinks = [
+  { href: "/rates/5-year-fixed/", label: "5-Year Fixed Rates" },
+  { href: "/rates/3-year-fixed/", label: "3-Year Fixed Rates" },
+  { href: "/rates/variable/", label: "Variable Mortgage Rates" },
+  { href: "/rates/insured/", label: INSURED_SHORT_LABEL },
+  { href: "/rates/uninsured/", label: UNINSURED_SHORT_LABEL },
+  { href: "/rates/renewal/", label: "Mortgage Renewal Rates" },
+  { href: "/rates/refinance/", label: "Refinance Rates" },
+  { href: "/rates/ontario/", label: "Ontario Mortgage Rates" },
+  { href: "/rates/bc/", label: "BC Mortgage Rates" },
+  { href: "/rates/alberta/", label: "Alberta Mortgage Rates" },
+  { href: "/rates/quebec/", label: "Quebec Mortgage Rates" },
+] as const;
+
+const unifiedLenderLinks = [
+  { href: "/lenders/rbc/", label: "RBC Royal Bank" },
+  { href: "/lenders/td/", label: "TD Bank" },
+  { href: "/lenders/scotiabank/", label: "Scotiabank" },
+  { href: "/lenders/bmo/", label: "BMO" },
+  { href: "/lenders/cibc/", label: "CIBC" },
+  { href: "/lenders/truenorth/", label: "True North Mortgage" },
+] as const;
+
+export default function Footer({
+  showDisclaimer = true,
+  tone = "dark",
+  utilitySlot,
+  lenderExtrasSlot,
+  comparisonsSlot,
+  directoryNotesSlot,
+}: FooterProps) {
   const currentYear = new Date().getFullYear();
   const isGrey = tone === "grey";
+
+  if (isGrey) {
+    const colHeadingClass = "text-xs font-semibold uppercase tracking-[0.08em] text-slate-500";
+    const colLinkClass = "text-slate-700 transition hover:text-teal-800 hover:underline";
+
+    return (
+      <footer className="border-t border-slate-300/80 bg-slate-200/75 text-slate-700">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+          {/* Header Row: Brand, trust summary, and quick utilities */}
+          <div className="flex flex-col gap-5 border-b border-slate-300/80 pb-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex items-start gap-3.5">
+              <img
+                src="/logo.png"
+                alt="Latest Mortgage Rates Canada"
+                width={42}
+                height={42}
+                loading="lazy"
+                className="mt-0.5 rounded-lg"
+              />
+              <div>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <h2 className="text-base font-bold tracking-tight text-slate-900">
+                    LatestMortgageRates.ca
+                  </h2>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
+                    {lenderCountLabel} Lenders · Updated Twice Daily · Free &amp; Independent
+                  </span>
+                </div>
+                <p className="mt-1 text-sm text-slate-600">
+                  Compare Canadian mortgage rates, lender matchups, calculators, and open rate data.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 text-xs font-semibold">
+              {utilitySlot}
+              <a
+                href={youtubeChannel.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-slate-700 transition hover:text-teal-800"
+              >
+                <YouTubeIcon />
+                {youtubeChannel.label}
+              </a>
+              <div data-favorites-button>
+                <div
+                  google-add-preferred-source-btn=""
+                  data-theme="light"
+                  dangerouslySetInnerHTML={{ __html: "" }}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Unified 4-Column Link Directory */}
+          <div className="grid grid-cols-2 gap-x-8 gap-y-8 py-9 lg:grid-cols-4">
+            {/* Column 1: Mortgage Rates */}
+            <div>
+              <h3 className={colHeadingClass}>Mortgage Rates</h3>
+              <ul className="mt-3 space-y-2 text-sm">
+                {unifiedRateLinks.map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href} className={colLinkClass}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Column 2: Top Lenders */}
+            <div>
+              <h3 className={colHeadingClass}>Top Lenders</h3>
+              <ul className="mt-3 space-y-2 text-sm">
+                {unifiedLenderLinks.map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href} className={colLinkClass}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+                {lenderExtrasSlot}
+                <li className="pt-0.5">
+                  <a href="/lenders/" className="font-semibold text-teal-800 hover:underline">
+                    All lenders →
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 3: Compare & Calculators */}
+            <div>
+              <h3 className={colHeadingClass}>Compare &amp; Calculators</h3>
+              <ul className="mt-3 space-y-2 text-sm">
+                <li>
+                  <a href="/compare/fixed-vs-variable/" className={colLinkClass}>
+                    Fixed vs Variable
+                  </a>
+                </li>
+                <li>
+                  <a href="/compare/insured-vs-uninsured/" className={colLinkClass}>
+                    Insured vs Uninsured
+                  </a>
+                </li>
+                {comparisonsSlot}
+                <li className="pt-1">
+                  <a href="/tools/mortgage-calculator/" className={colLinkClass}>
+                    Mortgage Calculator
+                  </a>
+                </li>
+                <li>
+                  <a href="/tools/renewal-offer-checker/" className={colLinkClass}>
+                    Renewal Offer Checker
+                  </a>
+                </li>
+                <li>
+                  <a href="/tools/stress-test-qualifier/" className={colLinkClass}>
+                    Stress Test Qualifier
+                  </a>
+                </li>
+                <li className="pt-0.5">
+                  <a href="/tools/" className="font-semibold text-teal-800 hover:underline">
+                    All calculators →
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 4: Research & Guides */}
+            <div>
+              <h3 className={colHeadingClass}>Research &amp; Guides</h3>
+              <ul className="mt-3 space-y-2 text-sm">
+                <li>
+                  <a href="/real-mortgage-rates/" className={colLinkClass}>
+                    Real Borrower Rates
+                  </a>
+                </li>
+                <li>
+                  <a href="/trends/" className={colLinkClass}>
+                    Rate Trends
+                  </a>
+                </li>
+                <li>
+                  <a href="/rate-data/" className={colLinkClass}>
+                    Rate Data &amp; Open Feed
+                  </a>
+                </li>
+                <li>
+                  <a href="/mortgage-market-drivers/" className={colLinkClass}>
+                    BoC &amp; Bond Drivers
+                  </a>
+                </li>
+                <li>
+                  <a href="/mortgage-renewal-wave-tracker/" className={colLinkClass}>
+                    Renewal Wave Tracker
+                  </a>
+                </li>
+                <li>
+                  <a href="/income-needed-to-buy-a-home-canada/" className={colLinkClass}>
+                    Income Needed by City
+                  </a>
+                </li>
+                <li>
+                  <a href="/guides/negotiate-mortgage-rate/" className={colLinkClass}>
+                    Negotiate Your Rate
+                  </a>
+                </li>
+                <li className="text-slate-600">
+                  <a href="/guides/" className={colLinkClass}>Guides</a>
+                  {" · "}
+                  <a href="/blog/" className={colLinkClass}>News</a>
+                  {" · "}
+                  <a href="/glossary/" className={colLinkClass}>Glossary</a>
+                </li>
+                <li className="text-slate-600">
+                  <a href="/methodology/" className={colLinkClass}>Methodology</a>
+                  {" · "}
+                  <a href="/press/" className={colLinkClass}>Press</a>
+                  {" · "}
+                  <a href="/widget/" className={colLinkClass}>Widget</a>
+                </li>
+                <li>
+                  <a
+                    href="/mortgage-guide/?utm_source=site&utm_medium=footer&utm_campaign=mortgage_guide&utm_content=footer"
+                    className={colLinkClass}
+                  >
+                    Mortgage Toolkit ($29)
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Compact Cities, Data Notes & Sibling Sites Strip */}
+          <div className="space-y-2.5 border-t border-slate-300/80 py-6 text-xs leading-relaxed text-slate-600">
+            {directoryNotesSlot}
+            <p>
+              <span className="font-semibold text-slate-700">More Canadian tools:</span>{" "}
+              {portfolioSites.map((site, index) => (
+                <span key={site.href}>
+                  {index > 0 ? " · " : ""}
+                  <a
+                    href={site.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-slate-700 transition hover:text-teal-800 hover:underline"
+                  >
+                    {site.label}
+                  </a>
+                </span>
+              ))}
+            </p>
+          </div>
+
+          {/* Bottom Legal & Disclaimer Bar */}
+          <div className="space-y-3 border-t border-slate-300/80 pt-6">
+            {showDisclaimer ? (
+              <p className="text-xs leading-relaxed text-slate-600">
+                <strong className="font-semibold text-slate-700">Disclaimer:</strong> Educational information only, not financial advice.
+                Rates change without notice — verify current quotes directly with lenders and consult a qualified mortgage professional before making financial decisions.
+              </p>
+            ) : null}
+            <div className="flex flex-col gap-3 text-xs text-slate-600 md:flex-row md:items-center md:justify-between">
+              <nav aria-label="Site information" className="flex flex-wrap gap-x-4 gap-y-1.5">
+                <a href="/about/" className={colLinkClass}>About</a>
+                <a href="/editorial-policy/" className={colLinkClass}>Editorial policy</a>
+                <a href="/contact/" className={colLinkClass}>Contact</a>
+                <a href="/disclaimer/" className={colLinkClass}>Disclaimer</a>
+                <a href="/privacy/" className={colLinkClass}>Privacy</a>
+                <a href="/terms/" className={colLinkClass}>Terms</a>
+                <a href="/unsubscribed/" className={colLinkClass}>Unsubscribe</a>
+              </nav>
+              <p className="text-slate-500">
+                © {currentYear} LatestMortgageRates.ca · Not affiliated with any bank or lender.
+              </p>
+            </div>
+          </div>
+        </div>
+      </footer>
+    );
+  }
 
   const navItems = [
     { href: "/", label: "Current Rates", icon: HomeIcon },
@@ -93,83 +369,43 @@ export default function Footer({ showDisclaimer = true, tone = "dark", topSlot }
     { href: "/methodology/", label: "Rate Methodology", icon: LibraryIcon },
   ];
 
-  const wrapperClass = isGrey
-    ? "border-t border-slate-300/80 bg-slate-200/75 text-slate-700"
-    : "bg-slate-900 text-slate-300";
-  const headingClass = isGrey ? "font-semibold text-slate-900 mb-4" : "font-semibold text-white mb-4";
-  const linkClass = isGrey
-    ? "text-slate-700 hover:text-teal-800 transition-colors text-sm"
-    : "text-slate-400 hover:text-teal-400 transition-colors text-sm";
-  const navLinkClass = isGrey
-    ? "group flex items-center gap-2 text-slate-700 hover:text-teal-800 transition-all duration-200 text-sm"
-    : "group flex items-center gap-2 text-slate-400 hover:text-teal-400 transition-all duration-200 text-sm";
-  const iconMutedClass = isGrey
-    ? "text-slate-500 group-hover:text-teal-800 transition-colors"
-    : "text-slate-500 group-hover:text-teal-400 transition-colors";
-  const dividerClass = isGrey ? "border-slate-300/80" : "border-slate-800";
+  const wrapperClass = "bg-slate-900 text-slate-300";
+  const headingClass = "font-semibold text-white mb-4";
+  const linkClass = "text-slate-400 hover:text-teal-400 transition-colors text-sm";
+  const navLinkClass = "group flex items-center gap-2 text-slate-400 hover:text-teal-400 transition-all duration-200 text-sm";
+  const iconMutedClass = "text-slate-500 group-hover:text-teal-400 transition-colors";
+  const dividerClass = "border-slate-800";
 
   return (
     <footer className={wrapperClass}>
-      {/* Trust Banner (separate bar on dark footer; integrated cleanly on grey footer) */}
-      {!isGrey ? (
-        <div className="bg-gradient-to-r from-slate-800 to-slate-900 border-b border-slate-800">
-          <div className="max-w-7xl mx-auto px-4 py-4">
-            <div className="flex flex-wrap items-center justify-center gap-6 text-sm">
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
-                <span className="text-slate-400">{lenderCountLabel} Lenders Compared</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-teal-500"></div>
-                <span className="text-slate-400">Updated Twice Daily</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-amber-500"></div>
-                <span className="text-slate-400">100% Free & Independent</span>
-              </div>
+      {/* Trust Banner */}
+      <div className="bg-gradient-to-r from-slate-800 to-slate-900 border-b border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 py-4">
+          <div className="flex flex-wrap items-center justify-center gap-6 text-sm">
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
+              <span className="text-slate-400">{lenderCountLabel} Lenders Compared</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-teal-500"></div>
+              <span className="text-slate-400">Updated Twice Daily</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-amber-500"></div>
+              <span className="text-slate-400">100% Free & Independent</span>
             </div>
           </div>
         </div>
-      ) : null}
+      </div>
 
-      <div className={`${isGrey ? "max-w-6xl px-4 sm:px-6 py-14" : "max-w-7xl px-4 py-12"} mx-auto`}>
-        {/* Optional merged directory / top content inside the same section */}
-        {topSlot ? (
-          <div className={`mb-10 border-b ${dividerClass} pb-10`}>
-            {topSlot}
-          </div>
-        ) : null}
-
-        {isGrey ? (
-          <div className={`mb-8 flex flex-wrap items-center justify-center gap-6 border-b ${dividerClass} pb-6 text-xs font-medium text-slate-600`}>
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true" />
-              <span>{lenderCountLabel} Lenders Compared</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-teal-600" aria-hidden="true" />
-              <span>Updated Twice Daily</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-amber-500" aria-hidden="true" />
-              <span>100% Free &amp; Independent</span>
-            </div>
-          </div>
-        ) : null}
-
+      <div className="max-w-7xl mx-auto px-4 py-12">
         {/* Disclaimer */}
         {showDisclaimer && (
-          <div
-            className={
-              isGrey
-                ? "mb-10 rounded-xl border border-amber-200 bg-amber-50/80 p-5"
-                : "mb-10 p-5 bg-amber-500/10 rounded-xl border border-amber-500/20"
-            }
-          >
+          <div className="mb-10 p-5 bg-amber-500/10 rounded-xl border border-amber-500/20">
             <div className="flex items-start gap-3">
-              <div className={isGrey ? "p-1.5 bg-amber-100 rounded-lg mt-0.5" : "p-1.5 bg-amber-500/20 rounded-lg mt-0.5"}>
+              <div className="p-1.5 bg-amber-500/20 rounded-lg mt-0.5">
                 <svg
-                  className={isGrey ? "w-5 h-5 text-amber-700" : "w-5 h-5 text-amber-400"}
+                  className="w-5 h-5 text-amber-400"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -178,10 +414,10 @@ export default function Footer({ showDisclaimer = true, tone = "dark", topSlot }
                 </svg>
               </div>
               <div>
-                <h4 className={isGrey ? "font-semibold text-amber-950 mb-1" : "font-semibold text-amber-200 mb-1"}>
+                <h4 className="font-semibold text-amber-200 mb-1">
                   Important Disclaimer
                 </h4>
-                <p className={isGrey ? "text-sm text-amber-900/80 leading-relaxed" : "text-sm text-amber-200/80 leading-relaxed"}>
+                <p className="text-sm text-amber-200/80 leading-relaxed">
                   The information on this website is for educational purposes only and does not constitute financial advice.
                   Rates are subject to change without notice. Always verify current rates with lenders and consult with a qualified
                   mortgage professional before making financial decisions.
@@ -204,16 +440,16 @@ export default function Footer({ showDisclaimer = true, tone = "dark", topSlot }
                 className="rounded-lg"
               />
               <div>
-                <h3 className={isGrey ? "font-bold text-slate-900 text-lg" : "font-bold text-white text-lg"}>
+                <h3 className="font-bold text-white text-lg">
                   LatestMortgageRates.ca
                 </h3>
               </div>
             </div>
-            <p className={isGrey ? "text-sm text-slate-600 mb-4" : "text-sm text-slate-400 mb-4"}>
+            <p className="text-sm text-slate-400 mb-4">
               Compare mortgage rates from Canada&apos;s top lenders. Making home financing transparent and accessible since 2025.
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span className={isGrey ? "inline-flex items-center gap-1.5 text-xs text-slate-500" : "inline-flex items-center gap-1.5 text-xs text-slate-500"}>
+              <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
                 <MapPinIcon />
                 Canada
               </span>
@@ -221,7 +457,7 @@ export default function Footer({ showDisclaimer = true, tone = "dark", topSlot }
                 href={youtubeChannel.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={isGrey ? "inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-teal-700 transition-colors" : "inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-teal-400 transition-colors"}
+                className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-teal-400 transition-colors"
               >
                 <YouTubeIcon />
                 {youtubeChannel.label}
@@ -232,19 +468,11 @@ export default function Footer({ showDisclaimer = true, tone = "dark", topSlot }
                 https://developers.google.com/search/docs/appearance/favorites */}
             {/* dangerouslySetInnerHTML keeps React from reconciling the button Google injects. */}
             <div className="mt-4" data-favorites-button>
-              {isGrey ? (
-                <div
-                  google-add-preferred-source-btn=""
-                  data-theme="light"
-                  dangerouslySetInnerHTML={{ __html: "" }}
-                />
-              ) : (
-                <div
-                  google-add-preferred-source-btn=""
-                  data-theme="dark"
-                  dangerouslySetInnerHTML={{ __html: "" }}
-                />
-              )}
+              <div
+                google-add-preferred-source-btn=""
+                data-theme="dark"
+                dangerouslySetInnerHTML={{ __html: "" }}
+              />
             </div>
           </div>
 
@@ -385,7 +613,7 @@ export default function Footer({ showDisclaimer = true, tone = "dark", topSlot }
             <p className="text-center text-sm text-slate-500">
               © {currentYear} LatestMortgageRates.ca - All rights reserved.
             </p>
-            <p className={isGrey ? "text-center text-xs text-slate-500 max-w-xl" : "text-center text-xs text-slate-600 max-w-xl"}>
+            <p className="text-center text-xs text-slate-600 max-w-xl">
               Not affiliated with any bank or mortgage lender. Rates are for comparison purposes only.
               Lender names and logos are trademarks of their respective owners, used for identification only.
               No endorsement is implied.

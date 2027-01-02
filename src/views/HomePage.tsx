@@ -75,20 +75,6 @@ interface Rate {
   scraped_at?: string;
 }
 
-const RATE_HUB_DIRECTORY = [
-  { href: "/rates/5-year-fixed/", label: "5-Year Fixed Rates" },
-  { href: "/rates/3-year-fixed/", label: "3-Year Fixed Rates" },
-  { href: "/rates/variable/", label: "Variable Mortgage Rates" },
-  { href: "/rates/insured/", label: "Insured Rates (<20% down)" },
-  { href: "/rates/uninsured/", label: "Uninsured Rates (20%+ down)" },
-  { href: "/rates/renewal/", label: "Mortgage Renewal Rates" },
-  { href: "/rates/refinance/", label: "Refinance Rates" },
-  { href: "/rates/ontario/", label: "Ontario Mortgage Rates" },
-  { href: "/rates/bc/", label: "BC Mortgage Rates" },
-  { href: "/rates/alberta/", label: "Alberta Mortgage Rates" },
-  { href: "/rates/quebec/", label: "Quebec Mortgage Rates" },
-];
-
 export default function Home() {
   const [filters, setFilters] = useState<HomepageFilters>(DEFAULT_HOMEPAGE_FILTERS);
   const [showAll, setShowAll] = useState(false);
@@ -102,7 +88,7 @@ export default function Home() {
   const bars = useMemo(() => buildRangeBars(), []);
   const payment = useMemo(() => buildPaymentHook(), []);
   const marketPulse = useMemo(() => buildMarketPulse(), []);
-  const topComparisons = useMemo(() => COMPARISONS.slice(0, 8), []);
+  const topComparisons = useMemo(() => COMPARISONS.slice(0, 4), []);
 
   const lowestVariableOption = useMemo(() => {
     const pool = (ratesData as Rate[]).filter(
@@ -553,103 +539,48 @@ export default function Home() {
         </div>
       ) : null}
 
-      {/* BAND 5 — Unified Grey Directory + Footer */}
+      {/* BAND 5 — Unified Grey Footer & Directory */}
       <Footer
         tone="grey"
-        topSlot={
-          <div aria-labelledby="directory-heading" className="scroll-mt-20">
-            <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h2 id="directory-heading" className="text-lg font-bold tracking-tight text-slate-900">
-                  Browse Canadian mortgage data
-                </h2>
-                <p className="mt-1 text-sm text-slate-600">
-                  Every rate page, head-to-head lender matchup, city guide, and open JSON feed.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-4 text-xs font-semibold">
-                <a
-                  href="/api/rates.json"
-                  download="mortgage-rates.json"
-                  onClick={() => trackEvent("rate_data_download", { format: "json", source: "homepage" })}
-                  className="text-slate-700 hover:text-teal-700 hover:underline"
-                >
-                  Download JSON feed ↓
+        utilitySlot={
+          <>
+            <a
+              href="/api/rates.json"
+              download="mortgage-rates.json"
+              onClick={() => trackEvent("rate_data_download", { format: "json", source: "homepage" })}
+              className="text-slate-700 transition hover:text-teal-800 hover:underline"
+            >
+              Download JSON ↓
+            </a>
+            <SocialShare
+              url="https://latestmortgagerates.ca"
+              title="Latest Mortgage Rates Canada"
+              description={`Compare ${ratesData.length} mortgage rates from ${lenders.length} Canadian lenders. Borrower reports are ${communityRates.attribution}.`}
+            />
+          </>
+        }
+        lenderExtrasSlot={<StrikingDistanceLenderLinks variant="items" />}
+        comparisonsSlot={
+          <>
+            {topComparisons.map((page) => (
+              <li key={page.slug}>
+                <a href={compareHref(page.slug)} className="text-slate-700 transition hover:text-teal-800 hover:underline">
+                  {page.left.shortName} vs {page.right.shortName}
                 </a>
-                <SocialShare
-                  url="https://latestmortgagerates.ca"
-                  title="Latest Mortgage Rates Canada"
-                  description={`Compare ${ratesData.length} mortgage rates from ${lenders.length} Canadian lenders. Borrower reports are ${communityRates.attribution}.`}
-                />
-              </div>
-            </div>
-
-            <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
-              {/* Column 1: Rate Hubs */}
-              <div>
-                <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">
-                  Rate hubs by term &amp; province
-                </h3>
-                <ul className="mt-3 space-y-2 text-sm">
-                  {RATE_HUB_DIRECTORY.map((link) => (
-                    <li key={link.href}>
-                      <a href={link.href} className="text-slate-700 transition hover:text-teal-700 hover:underline">
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Column 2: Lender Pages & Head-to-Head Matchups */}
-              <div>
-                <StrikingDistanceLenderLinks variant="plain" heading="Canadian lender rates" />
-                <h3 className="mt-6 text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">
-                  Popular comparisons
-                </h3>
-                <ul className="mt-3 grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2 sm:gap-x-4">
-                  {topComparisons.map((page) => (
-                    <li key={page.slug}>
-                      <a href={compareHref(page.slug)} className="text-slate-700 transition hover:text-teal-700 hover:underline">
-                        {page.left.shortName} vs {page.right.shortName}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-3 text-sm">
-                  <a href={COMPARE_INDEX_HREF} className="font-semibold text-teal-700 hover:underline">
-                    All {COMPARISONS.length} comparisons →
-                  </a>
-                </p>
-              </div>
-
-              {/* Column 3: Cities, History & Methodology */}
-              <div>
-                <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">
-                  Cities, calculators &amp; data
-                </h3>
-                <div className="mt-3 space-y-3 text-sm">
-                  <DiscoveryLinks />
-                  <IndexingLinks />
-                  <p className="text-slate-600">
-                    Read our{" "}
-                    <a href="/methodology/" className="font-medium text-teal-700 hover:underline">
-                      methodology
-                    </a>
-                    ,{" "}
-                    <a href="/real-mortgage-rates/" className="font-medium text-teal-700 hover:underline">
-                      real borrower-reported rates
-                    </a>
-                    , or{" "}
-                    <a href="/press/" className="font-medium text-teal-700 hover:underline">
-                      press &amp; data brief hub
-                    </a>
-                    .
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+              </li>
+            ))}
+            <li>
+              <a href={COMPARE_INDEX_HREF} className="font-semibold text-teal-800 hover:underline">
+                All {COMPARISONS.length} comparisons →
+              </a>
+            </li>
+          </>
+        }
+        directoryNotesSlot={
+          <>
+            <DiscoveryLinks className="text-xs text-slate-600" />
+            <IndexingLinks className="text-xs text-slate-600" />
+          </>
         }
       />
     </main>
