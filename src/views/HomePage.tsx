@@ -88,7 +88,10 @@ export default function Home() {
   const bars = useMemo(() => buildRangeBars(), []);
   const payment = useMemo(() => buildPaymentHook(), []);
   const marketPulse = useMemo(() => buildMarketPulse(), []);
-  const topComparisons = useMemo(() => COMPARISONS.slice(0, 4), []);
+  const topComparisons = useMemo(
+    () => COMPARISONS.filter((page) => page.kind === "lender").slice(0, 4),
+    [],
+  );
 
   const lowestVariableOption = useMemo(() => {
     const pool = (ratesData as Rate[]).filter(
@@ -541,7 +544,6 @@ export default function Home() {
 
       {/* BAND 5 — Unified Grey Footer & Directory */}
       <Footer
-        tone="grey"
         utilitySlot={
           <>
             <a

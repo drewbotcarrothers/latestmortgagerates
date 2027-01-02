@@ -13,7 +13,7 @@ test("layout loads Google's favorites library once, async, on indexable pages", 
   assert.match(layout, /\{!noIndex && \(\s*<script async src="https:\/\/news\.google\.com\/swg\/js\/v1\/publisher\.js">/);
 });
 
-test("footer renders the google-add-preferred-source-btn container with the dark theme", () => {
+test("footer renders the google-add-preferred-source-btn container with the light theme", () => {
   assert.match(footer, /google-add-preferred-source-btn=""/);
-  assert.match(footer, /data-theme="dark"/);
+  assert.match(footer, /data-theme="light"/);
 });
