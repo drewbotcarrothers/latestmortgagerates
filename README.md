@@ -21,7 +21,7 @@ Rates are scraped once daily at 6 AM ET from first-party bank sources. CIBC, TD,
 - React islands (filters, calculators, theme, charts)
 - TypeScript
 - Tailwind CSS
-- Hostinger FTP static hosting (`dist/`)
+- Hostinger explicit FTPS static hosting (`dist/`)
 
 ## Local Development
 
@@ -69,13 +69,13 @@ See `SCRAPER_UPDATE_STATUS.md` for current live vs fallback lender notes and `WO
 
 ### 1. Push to GitHub
 
-Pushes to `master` run `.github/workflows/ci-cd.yml` (GitHub-hosted Ubuntu): install, `astro build`, FTP `dist/` to Hostinger.
+Pushes to `master` run `.github/workflows/ci-cd.yml` (GitHub-hosted Ubuntu): install, `astro build`, explicit FTPS of `dist/` to Hostinger.
 
-The scrape workflow (`.github/workflows/scrape-and-deploy.yml`) runs on `[self-hosted, macOS, lmr-home]`. It uses Homebrew Python/Node (`.github/scripts/setup-self-hosted-macos.sh`) — **do not** use `actions/setup-python` or `actions/setup-node` on that Mac (`/Users/runner` toolcache). After scraping it runs `npm ci` + `npm run build` (Astro) and FTPs `dist/`.
+The scrape workflow (`.github/workflows/scrape-and-deploy.yml`) runs on `[self-hosted, macOS, lmr-home]`. It uses Homebrew Python/Node (`.github/scripts/setup-self-hosted-macos.sh`) — **do not** use `actions/setup-python` or `actions/setup-node` on that Mac (`/Users/runner` toolcache). After scraping it runs `npm ci` + `npm run build` (Astro) and uploads `dist/` over explicit FTPS.
 
-Those two production `npm run build` steps pass `PUBLIC_GUIDE_FOLDER_URL` and `PUBLIC_GUIDE_DOWNLOAD_URL` from GitHub Actions repository variables. Hostinger Node environment variables do not apply to this static FTP deploy. Keep the variables set (values stay out of the repo; see `.env.example`). A `master` rebuild is required after they change before `/mortgage-guide/thank-you/` shows the download links.
+Those two production `npm run build` steps pass `PUBLIC_GUIDE_FOLDER_URL` and `PUBLIC_GUIDE_DOWNLOAD_URL` from GitHub Actions repository variables. Hostinger Node environment variables do not apply to this static FTPS deploy. Keep the variables set (values stay out of the repo; see `.env.example`). A `master` rebuild is required after they change before `/mortgage-guide/thank-you/` shows the download links.
 
-After merging an Astro/FTP path change, re-run **Scrape Rates & Deploy** on `master` (`RUNNER.md`). FTP attempt 1 should complete green; the 2-minute retry is skipped unless attempt 1 actually failed.
+After merging an Astro/FTPS path change, re-run **Scrape Rates & Deploy** on `master` (`RUNNER.md`). FTPS attempt 1 should complete green; the 2-minute retry is skipped unless attempt 1 actually failed. Hostinger stops accepting plain FTP on 6 January 2027; deploys use `protocol: ftps` on port 21 with the existing `SFTP_*` secrets.
 
 ### 2. Add GitHub Secrets
 
@@ -83,8 +83,8 @@ Go to **Settings > Secrets and variables > Actions** and add:
 
 | Secret | Description |
 |--------|-------------|
-| `SFTP_HOST` | Your Hostinger SFTP hostname (e.g., `ftp.yourdomain.com`) |
-| `SFTP_USERNAME` | Your Hostinger SFTP username |
+| `SFTP_HOST` | Hostinger FTP hostname or IP (same value as before; protocol is explicit FTPS) |
+| `SFTP_USERNAME` | Hostinger FTP username |
 | `SFTP_PASSWORD` | FTP password |
 | `REMOTE_PATH` | Target directory (e.g., `/public_html/` or `/public_html/rates/`) |
 | `SCRAPER_PROXY_URL` | Optional residential proxy for live BMO (see `WORKFLOW_SECRETS.md`) |

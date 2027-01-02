@@ -14,14 +14,19 @@ The following secrets are **REQUIRED** for the scrape-and-deploy workflow to fun
 | `SFTP_USERNAME` | FTP username | `user@example.com` |
 | `SFTP_PASSWORD` | FTP password | `********` |
 
-**⚠️ CRITICAL:** The secret names contain `SFTP_` but the protocol is **PLAIN FTP** (not SFTP, not FTPS). This is for historical compatibility.
+**⚠️ CRITICAL:** The secret names contain `SFTP_` for historical compatibility. The deploy protocol is **explicit FTPS** (FTP over TLS), not SSH/SFTP and not plain FTP.
 
 ## Protocol Configuration
 
-**ALWAYS USE PLAIN FTP:**
-- `protocol: ftp`
+From 6 January 2027 Hostinger accepts only encrypted FTP. Use explicit FTPS:
+
+- `protocol: ftps` (AUTH TLS on the control channel)
 - `port: 21`
-- **DO NOT** use `ftps`, `ftps-legacy`, or `sftp`
+- `security: loose` — the FTP certificate is `*.hstgr.io`, so hostname checks fail when `SFTP_HOST` is the site domain, `ftp.latestmortgagerates.ca`, or an IP
+- Keep the existing `SFTP_HOST`, `SFTP_USERNAME`, and `SFTP_PASSWORD` values
+- **DO NOT** use `protocol: ftp` (plain FTP stops working on 6 January 2027)
+- **DO NOT** use `ftps-legacy` (implicit TLS; that is what failed in March 2026 when it was pointed at port 21)
+- **DO NOT** use `sftp` (SSH on port 22 / Hostinger's SSH port; different protocol and credentials path)
 
 ### Self-hosted runner (primary BMO path)
 
@@ -87,28 +92,30 @@ Each email includes:
 ## Where Used
 
 ### FTP Secrets
-These secrets are referenced in `.github/workflows/scrape-and-deploy.yml`:
+These secrets are referenced in `.github/workflows/scrape-and-deploy.yml` and `.github/workflows/ci-cd.yml`:
 
 ```yaml
-- name: Deploy to Hostinger (FTP)
+- name: Deploy to Hostinger (FTPS)
   uses: SamKirkland/FTP-Deploy-Action@v4.3.5
   with:
     server: ${{ secrets.SFTP_HOST }}
     username: ${{ secrets.SFTP_USERNAME }}
     password: ${{ secrets.SFTP_PASSWORD }}
     port: 21
-    protocol: ftp
+    protocol: ftps
+    security: loose
     local-dir: ./dist/
     # Do not set dangerous-clean-slate: true — it wipes Hostinger extras.
-    # API JSON is emitted as flat files so FTP can overwrite Next.js leftovers.
+    # API JSON is emitted as flat files so FTPS can overwrite Next.js leftovers.
 ```
 
 ## History
 
+- **2027-01-01**: Switched production deploys to explicit `ftps` on port 21 ahead of Hostinger's 6 January 2027 plain-FTP cutoff. Secret names, host, and target folder stay the same.
 - **2026-09-15**: BMO live path is Safari TLS impersonation + Playwright WebKit against first-party public-data JSON. Proxy remains optional. See `RUNNER.md`.
 - **2026-09-15**: Scrape job uses Homebrew Python 3.11 + Node 22 on `lmr-home` (not `actions/setup-python`, which requires `/Users/runner`). Astro 7 needs Node ≥ 22.12. See `RUNNER.md`.
 - **2026-09-15**: Scrape job moved to self-hosted Mac (`lmr-home`). Proxy secrets remain optional fallback; home ISP IP is the primary live-BMO path. See `RUNNER.md`.
-- **2026-03-21**: Changed to plain `ftp` protocol on port 21 per Hostinger requirements
+- **2026-03-21**: Changed to plain `ftp` protocol on port 21 after `ftps-legacy` on port 21 and `sftp` on port 22 failed
 - **2026-03-21**: Briefly tried `sftp` (port 22) and `ftps-legacy` but reverted to plain FTP
 - **2026-03-18**: Changed from `FTP_*` to `SFTP_*` to match existing GitHub secrets
 - Secrets configured in: GitHub Repo → Settings → Secrets and variables → Actions
@@ -116,8 +123,9 @@ These secrets are referenced in `.github/workflows/scrape-and-deploy.yml`:
 ## Critical Rules
 
 1. **Secret names stay as `SFTP_*`** - Do not rename them in GitHub
-2. **Protocol stays as `ftp`** - Do not change to `sftp` or `ftps`
-3. **Port stays as `21`** - Do not change to `22`
+2. **Protocol stays as `ftps`** - Explicit FTP over TLS. Do not use plain `ftp`, `ftps-legacy`, or `sftp`
+3. **Port stays as `21`** - Explicit FTPS uses the same port as plain FTP
+4. **`security` stays `loose`** unless `SFTP_HOST` is a `*.hstgr.io` hostname that matches the FTP certificate
 
 ## If Secrets Need to Change
 
@@ -135,7 +143,13 @@ If you need to update the secret values:
 → The secret values are incorrect. Verify the FTP credentials with your hosting provider (Hostinger).
 
 **Error: "SSL routines:ssl3_get_record:wrong version number"**
-→ You tried to use FTPS/SFTP. Revert to plain `ftp` protocol on port 21.
+→ The client spoke implicit TLS (`ftps-legacy`) to port 21. Use `protocol: ftps` (explicit AUTH TLS) on port 21.
+
+**Error: "550 SSL/TLS required on the control channel"**
+→ The client is still using plain FTP. Set `protocol: ftps`.
+
+**Error: certificate / hostname mismatch**
+→ Hostinger's FTP certificate is `*.hstgr.io`. Keep `security: loose` unless `SFTP_HOST` is a matching `*.hstgr.io` name.
 
 **Error: "FTPError: 550 api/version/index.html: Not a directory"**
 → Next.js left `api/version` as a **file**. The failed Astro FTP created `api/rates/` as a **directory**. Do not upload `api/version/index.html` or a file named `api/rates`. Canonical files are `api/version.json` and `api/rates.json`. Do not set `dangerous-clean-slate: true` on the whole site. After merge, re-run **Scrape Rates & Deploy**; FTP attempt 1 should complete green.

@@ -61,7 +61,7 @@ jobs:
         run: npm run build
         env:
           # GitHub Actions repository variables. Hostinger Node env does not
-          # apply to this static FTP deploy. Do not put the URLs in the repo.
+          # apply to this static FTPS deploy. Do not put the URLs in the repo.
           PUBLIC_GUIDE_FOLDER_URL: ${{ vars.PUBLIC_GUIDE_FOLDER_URL }}
           PUBLIC_GUIDE_DOWNLOAD_URL: ${{ vars.PUBLIC_GUIDE_DOWNLOAD_URL }}
 
@@ -89,14 +89,19 @@ jobs:
 
       # Flat api/*.json files overwrite Next.js leftovers; do not use
       # dangerous-clean-slate (would wipe Hostinger public_html extras).
+      # Hostinger requires explicit FTPS (FTP over TLS) from 6 Jan 2027.
+      # protocol ftps is AUTH TLS on port 21. Do not use ftp, ftps-legacy, or sftp.
+      # The FTP certificate is *.hstgr.io, so keep security: loose unless
+      # SFTP_HOST is a hostname on that certificate.
       - name: Deploy to Hostinger
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.SFTP_HOST }}
           username: ${{ secrets.SFTP_USERNAME }}
           password: ${{ secrets.SFTP_PASSWORD }}
-          protocol: ftp
+          protocol: ftps
           port: 21
+          security: loose
           local-dir: ./dist/
           server-dir: ./
           timeout: 60000
