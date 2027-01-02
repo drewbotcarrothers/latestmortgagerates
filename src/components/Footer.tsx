@@ -94,19 +94,19 @@ export default function Footer({ showDisclaimer = true, tone = "dark", topSlot }
   ];
 
   const wrapperClass = isGrey
-    ? "border-t border-slate-200 bg-slate-100 text-slate-700"
+    ? "border-t border-slate-300/80 bg-slate-200/75 text-slate-700"
     : "bg-slate-900 text-slate-300";
   const headingClass = isGrey ? "font-semibold text-slate-900 mb-4" : "font-semibold text-white mb-4";
   const linkClass = isGrey
-    ? "text-slate-600 hover:text-teal-700 transition-colors text-sm"
+    ? "text-slate-700 hover:text-teal-800 transition-colors text-sm"
     : "text-slate-400 hover:text-teal-400 transition-colors text-sm";
   const navLinkClass = isGrey
-    ? "group flex items-center gap-2 text-slate-600 hover:text-teal-700 transition-all duration-200 text-sm"
+    ? "group flex items-center gap-2 text-slate-700 hover:text-teal-800 transition-all duration-200 text-sm"
     : "group flex items-center gap-2 text-slate-400 hover:text-teal-400 transition-all duration-200 text-sm";
   const iconMutedClass = isGrey
-    ? "text-slate-400 group-hover:text-teal-700 transition-colors"
+    ? "text-slate-500 group-hover:text-teal-800 transition-colors"
     : "text-slate-500 group-hover:text-teal-400 transition-colors";
-  const dividerClass = isGrey ? "border-slate-200" : "border-slate-800";
+  const dividerClass = isGrey ? "border-slate-300/80" : "border-slate-800";
 
   return (
     <footer className={wrapperClass}>
